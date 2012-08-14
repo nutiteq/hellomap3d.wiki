@@ -6,9 +6,9 @@ Most common online map layer type, for "google maps" style tiled map sources. Yo
 ## MBTilesMapLayer 
 Read offline maps from MBTiles format database file via SQLite.
 ## PackagedMapLayer 
-Put map tiles to /res/raw/t<z>_<x>_<y>.png files for offline usage, so they are bundled with the app. Easy to set up, but there are limits how big .apk file can become (officially 50MB, but many users would already hate so big installer) , so you can put limited number of map tiles there in practise.
+Put map tiles to /res/raw/t**z**\_**x**\_**y**.png files for offline usage, so they are bundled with the app. Easy to set up, but there are limits how big .apk file can become (officially 50MB, but many users would already hate so big installer) , so you can put limited number of map tiles there in practise.
 ## StoredMapLayer 
-Special format coming from MGMaps application (MGM). Similar to MBTiles in principle, but instead of sqlite uses set of files. Provided for legacy support reasons, for new apps we suggest MBTiles instead.
+Special format coming from the vintage MGMaps application (MGM). Similar to MBTiles in principle, but instead of sqlite uses set of files. Provided for legacy support reasons, for new apps we suggest MBTiles instead.
 ## MapsforgeMapLayer
 Experimental layer which uses Mapsforge - free offline vector-based map rendering system as map tile source. As Mapsforge uses efficient vector format for data storage, then data packages are significantly smaller than with e.g. MBTiles, and you have some other vector advantages like possibility to restyle offline maps, and make some queries (e.g. have interactive POI layer) on same dataset.
 
