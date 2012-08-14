@@ -313,13 +313,12 @@ public class DownloadOsmPoiOnlineTileTask implements Task {
 
 }
 
-}}}
+```
 
-=== TileUtils.java ===
+## TileUtils.java
 
 
-{{{
-#!java
+```java
 
 package com.nutiteq.app.layers;
 
