@@ -13,14 +13,14 @@ If you upgrade from [Nutiteq Map API 1.x](http://www.nutiteq.com/map-api) then b
 * GIT client running and basic usage knowledge
 
 ##  Try it out right away (for the impatient)
-Go ahead and try. Clone this project, it has basic map viewing and all the needed libraries included.
+Clone this project, compile it with Android SDK and run it on Android device (not emulator). It has basic map viewing and required 3rd party libraries included.
 
 See this video to get an idea what to expect: http://youtu.be/WzqpEBjx6jg
 
 ##  Getting started step by step
 ###   Preparations
 
-1. Clone HelloMap project as given above. You will need some files from it. 
+1. Clone the HelloMap3D project. You will need some files from it. 
 2. Create new Android project. Set Android SDK level 8 as minimum
 3. Give minimum permissions in AndroidManifest.xml: **android.permission.INTERNET** to read maps online
 4. Copy some useful resource files and libraries from the demo project to your project. Take all files to same folders of your project: **res/drawable/** and **libs/**
