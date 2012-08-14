@@ -4,7 +4,6 @@
 ```java
     @Override
     public Object onRetainNonConfigurationInstance() {
-        Log.debug("onRetainNonConfigurationInstance");
         return this.mapView.getComponents();
     }
 ```
