@@ -12,10 +12,15 @@ If you upgrade from [Nutiteq Map API 1.x](http://www.nutiteq.com/map-api) then b
 * Basic knowledge about Android app development
 * GIT client running and basic usage knowledge
 
-##  Try it out right away (for the impatient)
+##  Try it out right away
 Clone this project, compile it with Android SDK and run it on Android device (not emulator). It has basic map viewing and required 3rd party libraries included.
 
 See this video to get an idea what to expect: http://youtu.be/WzqpEBjx6jg
+
+You can get also one of following basic map apps from Google Play Store:
+* [Offline Maps 3D](https://play.google.com/store/apps/details?id=com.nutiteq.app.nutimap3d)
+* [Offline map for Barcelona MWC](https://play.google.com/store/apps/details?id=com.nutiteq.mwcmap2010)
+* [MWC Map for Real3D](https://play.google.com/store/apps/details?id=com.nutiteq.mwcmap.real3d) - for LG 3D display devices
 
 ##  Getting started step by step
 ###   Preparations
