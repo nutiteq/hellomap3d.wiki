@@ -1,4 +1,4 @@
-Following code snippet adds one polygon with height, we call them 3D polygons. It is fine to render basic buildings boxes. Of course for real building models you need more complex tools, if you need them - just ask in our email list.
+Following code snippet adds one polygon with height, we call them 3D polygons. It is fine to render basic buildings boxes. Of course the photo-realistic building models you need more complex tools, if you need them - just drop an email to the email list or nutiteq@nutiteq.com.
 
 ```java
         // ++ add one 3DPolygon object
