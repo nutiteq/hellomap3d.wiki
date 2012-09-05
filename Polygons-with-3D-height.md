@@ -19,3 +19,5 @@ Following code snippet adds one polygon with height, we call them 3D polygons. I
         polygon3DLayer.add(building3D);
         mapView.getLayers().addLayer(polygon3DLayer);
 ```
+
+![Screenshot with the 3D building polygon](https://dl.dropbox.com/u/3573333/device-2012-09-05-145010.png)
