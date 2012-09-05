@@ -1,4 +1,4 @@
-Following code snippet adds one polygon with height, we call them 3D polygons. It is fine to render basic buildings boxes. Of course the photo-realistic building models you need more complex tools, if you need them - just drop an email to the email list or nutiteq@nutiteq.com.
+Following code snippet adds one polygon with height, we call them 3D polygons. It is fine to render basic buildings boxes. Of course the photo-realistic building models you need more complex tools. We have these too but the problem is from where to get the content. OSM does not have it. So if you have content and need real 3D model tools - please drop an email to the email list or nutiteq@nutiteq.com
 
 ```java
         // ++ add one 3DPolygon object
