@@ -84,6 +84,7 @@ After this, if you are lucky, you can start the application on your phone and it
 * [[GPSAnimation|Show animated GPS location]]
 * [[BasicConfiguration|Set MapView options]] - caching and other options for smoother UX
 * [[HandleFlip|Handle device orientation change]], so map view is not reset
+* Setting [[Constraints]] to map manipulation (zoom, area, tilt, rotation)
 * But where is the 3D? [[Polygon3D is simplest object to get started with 3D world|Polygons-with-3D-height]]
 * Short overview of [[AdvancedLayers|other included layers]] 
 * Take look to JavaDoc package nutiteq-3dlib-preview-javadoc.zip, found in root of sample application project. Check out MapView methods first of all, then Options and different Geometries which require Style definitions.
