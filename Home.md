@@ -91,6 +91,7 @@ After this, if you are lucky, you can start the application on your phone and it
 
 ## Advanced tasks
 * [[CustomMarkerLayer|Custom Vector layer with Markers]] - sample custom layer with Marker objects. Data is loaded on-line, based on tiles (so it is cacheable in both server and client side).
+* [[Limited area map]] - sometimes it is useful to have map for limited region, specifically to solve tile matching inaccuracies under highest zoom levels.
 
 ## Possible problems and limitations
 * All resource images should be prepared as square with size of power of 2 to be compatible with maximum number of devices: 8x8, 16x16,32x32 etc. Some functions do fix (resize) the image automatically, but not all (yet).
