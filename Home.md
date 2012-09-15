@@ -89,9 +89,10 @@ After this, if you are lucky, you can start the application on your phone and it
 * Short overview of [[AdvancedLayers|other included layers]] 
 * Take look to JavaDoc package nutiteq-3dlib-preview-javadoc.zip, found in root of sample application project. Check out MapView methods first of all, then Options and different Geometries which require Style definitions.
 
-## Advanced tasks
+## Advanced tasks/layers
 * [[CustomMarkerLayer|Custom Vector layer with Markers]] - sample custom layer with Marker objects. Data is loaded on-line, based on tiles (so it is cacheable in both server and client side).
 * [[Limited area map]] - sometimes it is useful to have map for limited region, specifically to solve tile matching inaccuracies under highest zoom levels.
+* [[WMS map]] - useful for GIS people. It requests WMS map by tiles, so you can have server-side caching in addition to client caching (which is done for tiles anyway).
 
 ## Possible problems and limitations
 * All resource images should be prepared as square with size of power of 2 to be compatible with maximum number of devices: 8x8, 16x16,32x32 etc. Some functions do fix (resize) the image automatically, but not all (yet).
