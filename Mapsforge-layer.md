@@ -29,4 +29,4 @@ Note that the .map files files in Mapsforge FTP site seem to be not updated, so 
 
 ![Mapsforge map with 3D POI Markers](https://dl.dropbox.com/u/3573333/mapsforge3d-device-2012-09-17-140213.png)
 
- And this can be fixed: you can have layer of POI points as MarkerLayer, reading data from MapsForge database (same file you already have), also placename captions as separate TextLayer, so you have texts always horizontally. You could even load building polygons from .map file and show them as clickable Polygon3D objects with height. Will it all work in the mobile? Probably not, but you can try to optimize it and see where the limits will be.
+ And this can be fixed: you can have layer of POI points as **MarkerLayer**, reading data from MapsForge database (same file you already have), also placename captions as separate **TextLayer**, so you have texts always horizontally. You could even load building polygons from .map file and show them as clickable **Polygon3D** objects with height. I plan to add guides for this here too.
