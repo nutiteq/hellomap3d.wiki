@@ -2,8 +2,11 @@ Mapsforge (www.mapsforge.org) is open source vector map rendering library. Vecto
 
 ## Map generation
 Mapsforge generates map based on same 256-pixel map tiles in EPSG:3857 as common online map sources, therefore we can use this instead of loading map tiles online. There is already implementation of Mapsforge map layer built into SDK. For using it as base map layer you need to define rendering theme/style (as xml file) and map data source (.map file). So the steps would be:
+
 1. Copy both data .map file and theme .xml files to the /mnt/sdcard folder. You can just take your home country .map file from [Mapsforge FTP site](http://ftp.mapsforge.org/) and RenderTheme files from [Mapsforge repository](http://code.google.com/p/mapsforge/source/browse/#svn%2Ftrunk%2Fmapsforge-render-theme%2Fsrc%2Fmain%2Fresources%2Fosmarender). For real application you probably want to create a proper manager/downloader for these. 
+
 2. Add [mapsforge.jar](http://code.google.com/p/mapsforge/downloads/detail?name=mapsforge-map-0.3.0-jar-with-dependencies.jar&can=2&q=) to the _libs_ folder of your project
+
 3. Add following to your code to add map layer
 ```
 try {
@@ -17,7 +20,7 @@ try {
 }
 ```
 
-Run your app, and make sure you are in location which is covered by the .map file. You should see map tiles rendered on the fly. It is not probably faster than online tiles, maybe even slower, but whole country map fits to your pocket.
+4. Run your app, and make sure you are in location which is covered by the .map file. You should see map tiles rendered on the fly. It is not probably faster than online tiles, maybe even slower, but whole country map fits to your pocket.
 
 Note that the .map files files in Mapsforge FTP site seem to be not updated, so you may want to generate your own ones from OpenStreetMap country extracts (suggested source: http://download.geofabrik.de) using osmosis plugin. Or even create your own .map file converter for your custom sources.
 
