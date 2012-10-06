@@ -50,8 +50,8 @@ So my main.xml would be:
 ```
 
 3. To have nice sample I created a **Wikipedia place layer**, which uses Geonames Wikipedia web service. It fetches data based on BBOX, using two classes:
-* [WikipediaLayer.java](https://gist.github.com/3845668)
-* [WikipediaTask.java](https://gist.github.com/3845673) 
+ * [WikipediaLayer.java](https://gist.github.com/3845668)
+ * [WikipediaTask.java](https://gist.github.com/3845673) 
 
 4. **Add the layer to map**, define nice markers. 
 Remember to add also some image (I use Wikipedia logo) as **wikipedia_logo.png** file to res/drawable
@@ -65,9 +65,9 @@ Remember to add also some image (I use Wikipedia logo) as **wikipedia_logo.png**
 ```
 
 5. Now **create a MapListener** which gets map object (Marker) and usual label presses. This listener has following functions:
-* Initialize WebView for Activity. Note that this needs to be re-called for every activity creation (orientation flip), as you have new activity there.
-* When user clicks a map (not an object), then popup is hidden.
-* When user clicks map Marker or Label then fill WebView with HTML describing object content and make WebView visible.
+ * Initialize WebView for Activity. Note that this needs to be re-called for every activity creation (orientation flip), as you have new activity there.
+ * When user clicks a map (not an object), then popup is hidden.
+ * When user clicks map Marker or Label then fill WebView with HTML describing object content and make WebView visible.
 
 Here is the code: [LabelOverlayListener.java](https://gist.github.com/3845722)
 
@@ -91,3 +91,7 @@ Here is the code: [LabelOverlayListener.java](https://gist.github.com/3845722)
             getMapView().setComponents(new Components());
         }
 ```
+
+8. The result should look like following:
+
+![Wikipedia Marker with HTML label](https://dl.dropbox.com/u/3573333/3d/wiki_label.png)
