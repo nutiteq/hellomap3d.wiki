@@ -55,7 +55,7 @@ So my main.xml would be:
 
 4. **Add the layer to map**, define nice markers. 
 Remember to add also some image (I use Wikipedia logo) as **wikipedia_logo.png** file to res/drawable
-```
+```java
         Bitmap wikiMarker = UnscaledBitmapLoader.decodeResource(getResources(), R.drawable.wikipedia_logo);
         MarkerStyle wikiStyle = MarkerStyle.builder().setBitmap(wikiMarker).setColor(Color.WHITE).setSize(0.2f).build();
 
@@ -72,12 +72,12 @@ Remember to add also some image (I use Wikipedia logo) as **wikipedia_logo.png**
 Here is the code: [LabelOverlayListener.java](https://gist.github.com/3845722)
 
 6. Add the listener to MapView:
-```
+```java
  getMapView().getOptions().setMapListener(new LabelOverlayListener(this));
 ```
 
 7. To live over context changes / Activity recreations inform the listener also about new activity. It is just one line in Activity onCreate(), here it is with context:
-```
+```java
         // device rotation state restore, saved in
         // onRetainNonConfigurationInstance()
         Components retainObject = (Components) getLastNonConfigurationInstance();
