@@ -94,6 +94,7 @@ After this, if you are lucky, you can start the application on your phone and it
 * [[Limited area map]] - sometimes it is useful to have map for limited region, specifically to solve tile matching inaccuracies under highest zoom levels.
 * [[WMS map layer]] - useful for GIS people. It requests WMS map by tiles, so you can have server-side caching in addition to client caching (which is done for tiles anyway).
 * [[Mapsforge layer]] - use [Mapsforge](http://code.google.com/p/mapsforge/) open source library to generate maps from offline vector data.
+* [[Use View for Label]] - how to add view to map which looks like a balloon label.
 
 ## Possible problems and limitations
 * All resource images should be prepared as square with size of power of 2 to be compatible with maximum number of devices: 8x8, 16x16,32x32 etc. Some functions do fix (resize) the image automatically, but not all (yet).
