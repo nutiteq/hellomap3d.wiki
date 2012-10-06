@@ -1,6 +1,6 @@
 Simple map object labels are essentially bitmaps. You can detect click on them, and draw inside whatever you need, but this is it. If you need more complex data, maybe multiple buttons in the object label, then you can use Android standard Layout tools for it. Here is a basic sample
 
-1. Use RelativeLayout for your map view. This gives you possibility to add other views to any location on top of map.
+1. **Use RelativeLayout for your map view**. This gives you possibility to add other views to any location on top of map.
 So my main.xml would be:
 ```
 <?xml version="1.0" encoding="utf-8"?>
@@ -17,7 +17,7 @@ So my main.xml would be:
 </RelativeLayout>
 ```
 
-2. Add a view to this layout, I use here WebView which can have HTML. It is nested to another RelativeLayout, so you can position it freely on screen:
+2. **Add a view to this layout**, I use here WebView which can have HTML. It is nested to another RelativeLayout, so you can position it freely on screen:
 ```
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -43,6 +43,7 @@ So my main.xml would be:
         android:layout_height="match_parent"
         android:layout_alignParentLeft="true"
         android:layout_alignParentTop="true"
+        android:visibility="gone" 
 />
 </RelativeLayout>
 </RelativeLayout>
@@ -52,7 +53,7 @@ So my main.xml would be:
 * [WikipediaLayer.java](https://gist.github.com/3845668)
 * [WikipediaTask.java](https://gist.github.com/3845673) 
 
-4. Add the layer to map, define nice markers. 
+4. **Add the layer to map**, define nice markers. 
 Remember to add also some image (I use Wikipedia logo) as **wikipedia_logo.png** file to res/drawable
 ```
         Bitmap wikiMarker = UnscaledBitmapLoader.decodeResource(getResources(), R.drawable.wikipedia_logo);
@@ -63,4 +64,30 @@ Remember to add also some image (I use Wikipedia logo) as **wikipedia_logo.png**
         mapView.getLayers().addLayer(wikipediaLayer);
 ```
 
-5. 
+5. Now **create a MapListener** which gets map object (Marker) and usual label presses. This listener has following functions:
+* Initialize WebView for Activity. Note that this needs to be re-called for every activity creation (orientation flip), as you have new activity there.
+* When user clicks a map (not an object), then popup is hidden.
+* When user clicks map Marker or Label then fill WebView with HTML describing object content and make WebView visible.
+
+Here is the code: [LabelOverlayListener.java](https://gist.github.com/3845722)
+
+6. Add the listener to MapView:
+```
+ getMapView().getOptions().setMapListener(new LabelOverlayListener(this));
+```
+
+7. To live over context changes / Activity recreations inform the listener also about new activity. It is just one line in Activity onCreate(), here it is with context:
+```
+        // device rotation state restore, saved in
+        // onRetainNonConfigurationInstance()
+        Components retainObject = (Components) getLastNonConfigurationInstance();
+        if (retainObject != null) {
+            getMapView().setComponents(retainObject);
+// Following line is added to handle overlay label updates:
+            ((LabelOverlayListener) getMapView().getOptions().getMapListener()).initWebView(this);
+            getMapView().startMapping();
+            return;
+        } else {
+            getMapView().setComponents(new Components());
+        }
+```
