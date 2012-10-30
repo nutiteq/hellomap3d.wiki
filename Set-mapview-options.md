@@ -59,3 +59,12 @@ Here are some optional, but useful additional configurations.
         // tilt means perspective view. Default is 90 degrees for "normal" 2D map view, minimum allowed is 30 degrees.
         mapView.setTilt(35.0f);
 ```
+
+* **Reduce rendering.** There are two view rendering modes: RENDERMODE_CONTINUOUSLY (which is default) and RENDERMODE_WHEN_DIRTY (re-renders screen only if requested). The default option uses more CPU as re-rendering is done for every drawing cycle. It is suggested to use RENDERMODE_WHEN_DIRTY always for tested production apps.
+```java
+  mapView.setRenderMode(GLSurfaceView.RENDERMODE_WHEN_DIRTY);
+  //  Forcing rendering as follows may be needed when after adding/changing objects on MapView
+  // is not automatically refreshed. It can be called from any thread
+  mapView.requestRender();
+
+```
