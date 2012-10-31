@@ -7,30 +7,35 @@ To add Vector objects you need to:
 Note that all the Geometry objects are immutable (except DynamicMarker).
 
 ## Define styles
-```
+```java
         // define minimum zoom for vector style visibility. If 0, then objects are visible with any zoom.
         int minZoom = 10;
+
+        // load bitmaps for vector elements. You can get the images from Hellomap3D project res/drawable
+        // these are simple anti-aliased bitmaps which can change colour, should be good for most cases
+        Bitmap pointMarker = UnscaledBitmapLoader.decodeResource(getResources(), R.drawable.point);
+        Bitmap lineMarker = UnscaledBitmapLoader.decodeResource(getResources(), R.drawable.line);
 
         // set styles for all 3 object types: point, line and polygon
         StyleSet<PointStyle> pointStyleSet = new StyleSet<PointStyle>();
         PointStyle pointStyle = PointStyle.builder().setBitmap(pointMarker).setSize(0.1f).setColor(Color.GREEN).build();
         pointStyleSet.setZoomStyle(minZoom,pointStyle);
 
-        // we reuse here pointStyle for Line. This is used for line caps, useful for nicer polylines
+        // We reuse here pointStyle for Line. This is used for line caps, useful for nicer polylines
+        // Also do not forget to set Bitmap for Line. This allows to have fancy styles for lines.
         StyleSet<LineStyle> lineStyleSet = new StyleSet<LineStyle>();
         lineStyleSet.setZoomStyle(minZoom, LineStyle.builder().setBitmap(lineMarker).setWidth(0.1f).setColor(Color.GREEN).setPointStyle(pointStyle).build());
-
         PolygonStyle polygonStyle = PolygonStyle.builder().setColor(Color.BLUE).build();
         StyleSet<PolygonStyle> polygonStyleSet = new StyleSet<PolygonStyle>(null);
         polygonStyleSet.setZoomStyle(minZoom, polygonStyle);
 ```
-
-## Create objects with static data
-        // define 2 lines as WGS84 coordinates. 
+## Create objects with some predefined coordinates
+```java
+        // define 2 lines as WGS84 coordinates in an array.
         double[][][] lCoordss = {{{0,0},{0,51},{22,51}},{{2,2},{2,50},{24,50}}};
 
-        // create line (polyline really) with these coordinates
-        // if your line is in basemap projection coordinates, do not use conversion
+        // create two lines with these coordinates
+        // if your line is in basemap projection coordinates, no need to use conversion
         for(double[][] lCoords:lCoordss){
             ArrayList<ImmutableMapPos> lPoses =  new ArrayList<ImmutableMapPos>();
             for(double[] coord:lCoords){
@@ -38,10 +43,10 @@ Note that all the Geometry objects are immutable (except DynamicMarker).
             }
             geomLayer.add(new Line(lPoses, new DefaultLabel("Line "+ (i++)), lineStyleSet, null));
         }
-
+```
 
 ## Create layer and add to map
-```
+```java
    GeometryLayer geomLayer = new GeometryLayer(proj);
    mapView.getLayers().addLayer(geomLayer);
 ```
