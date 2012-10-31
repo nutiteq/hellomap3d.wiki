@@ -50,6 +50,27 @@ Note that all the Geometry objects are immutable (except DynamicMarker).
 ```
 ## Create and add Polygon
  It is very similar to Line case, except first and last coordinate must match, and you need to use PolygonStyle instead of LineStyle. Polygon can also have one or more holes.
+```java
+        // add polygon with a hole. Inner hole coordinates must be entirely within.
+        double[][] pCoordsOuter = {{0,0},{0,51},{22,51},{0,0}}; // outer ring
+        double[][] pCoordsInner = {{1,10},{1,50},{10,50},{1,10}}; // inner ring
+
+        ArrayList<ImmutableMapPos> outerPoses =  new ArrayList<ImmutableMapPos>();
+        for(double[] coord:pCoordsOuter){
+          outerPoses.add(this.proj.fromWgs84((float)coord[0],(float)coord[1]));
+        }
+
+        ArrayList<ImmutableMapPos> innerPoses =  new ArrayList<ImmutableMapPos>();
+        for(double[] coord:pCoordsInner){
+            innerPoses.add(this.proj.fromWgs84((float)coord[0],(float)coord[1]));
+        }
+        // we need to create List of holes, as one polygon can have several holes
+        // here we have just one. You can have nil there also.
+        List<List<ImmutableMapPos>> holes =  new ArrayList<List<ImmutableMapPos>>();
+        holes.add(innerPoses);
+        
+        geomLayer.add(new Polygon(outerPoses, holes, new DefaultLabel("Polygon"), polygonStyleSet, null));
+```
 
 ## Create layer and add to map
 ```java
