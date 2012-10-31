@@ -29,7 +29,11 @@ Note that all the Geometry objects are immutable (except DynamicMarker).
         StyleSet<PolygonStyle> polygonStyleSet = new StyleSet<PolygonStyle>(null);
         polygonStyleSet.setZoomStyle(minZoom, polygonStyle);
 ```
-## Create objects with some predefined coordinates
+## Create Point and add to layer
+```java
+    geomLayer.add(new Point(this.proj.fromWgs84(20.465881f,44.809122f),  new DefaultLabel("Zagreb"), pointStyle, null));
+```
+## Create Lines with some predefined coordinates
 ```java
         // define 2 lines as WGS84 coordinates in an array.
         double[][][] lCoordss = {{{0,0},{0,51},{22,51}},{{2,2},{2,50},{24,50}}};
@@ -41,9 +45,11 @@ Note that all the Geometry objects are immutable (except DynamicMarker).
             for(double[] coord:lCoords){
                 lPoses.add(this.proj.fromWgs84((float)coord[0],(float)coord[1]));
             }
-            geomLayer.add(new Line(lPoses, new DefaultLabel("Line "+ (i++)), lineStyleSet, null));
+            geomLayer.add(new Line(lPoses, new DefaultLabel("Line", lineStyleSet, null));
         }
 ```
+## Create and add Polygon
+ It is very similar to Line case, except first and last coordinate must match, and you need to use PolygonStyle instead of LineStyle. Polygon can also have one or more holes.
 
 ## Create layer and add to map
 ```java
