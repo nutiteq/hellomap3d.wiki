@@ -45,7 +45,7 @@ Note that all the Geometry objects are immutable (except DynamicMarker).
             for(double[] coord:lCoords){
                 lPoses.add(this.proj.fromWgs84((float)coord[0],(float)coord[1]));
             }
-            geomLayer.add(new Line(lPoses, new DefaultLabel("Line", lineStyleSet, null));
+            geomLayer.add(new Line(lPoses, new DefaultLabel("Line"), lineStyleSet, null));
         }
 ```
 ## Create and add Polygon
