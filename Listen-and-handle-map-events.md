@@ -62,11 +62,16 @@ public class MapEventListener extends MapListener {
     public void onBackgroundTasksStarted() {
         // This method is called when mapping library is performing relatively long lasting operations.
         // This is good place to show some progress indicator.
+        // NOTE: in order to make title progress bar work, place
+        // requestWindowFeature(Window.FEATURE_INDETERMINATE_PROGRESS)
+        // just before setContentView call in your Activity's onCreate method.
+        activity.setProgressBarIndeterminateVisibility(true);
     }
 
     @Override
     public void onBackgroundTasksFinished() {
         // This method is called when mapping library has finished all long lasting operations.
+        activity.setProgressBarIndeterminateVisibility(false);
     }
 }
 
