@@ -1,4 +1,3 @@
-
 As you can see in the list Map Listener methods there are various events what MapView can provide to the application: general view manipulation, clicking on objects and marker labels, and even drawing events (which will be useful for custom drawing like GPS animation).
 
 1. **Create Map Listener Class.** Here we define minimal MapEventListener.java. It has two additions: it shows Toast messages for clicks to a marker, and it takes Activity in constructor to be able to show the Toasts.
@@ -46,24 +45,28 @@ public class MapEventListener extends MapListener {
     @Override
     public void onVectorElementClicked(VectorElement vectorElement, boolean longClick) {
         Toast.makeText(activity, "onVectorElementClicked "+((DefaultLabel) vectorElement.getLabel()).getTitle()+" longClick: "+longClick, Toast.LENGTH_SHORT).show();
-
     }
 
     // Map View manipulation handlers
     @Override
     public void onMapClicked(final float x, final float y, final boolean longClick) {
-        // NB! this event is not called from UI thread, so we need following trick to show Toast
-        // x and y are in base map projection, we convert them to the familiar WGS84 
-        activity.runOnUiThread(new Runnable() {
-            public void run() {
-                Toast.makeText(activity, "onMapClicked "+(new EPSG3857()).toWgs84(x, y).x+" "+(new EPSG3857()).toWgs84(x, y).y+" longClick: "+longClick, Toast.LENGTH_SHORT).show();
-            }
-        });
+        Toast.makeText(activity, "onMapClicked "+(new EPSG3857()).toWgs84(x, y).x+" "+(new EPSG3857()).toWgs84(x, y).y+" longClick: "+longClick, Toast.LENGTH_SHORT).show();
     }
 
     @Override
     public void onMapMoved() {
-        // this method is also called from non-UI thread
+    }
+
+    // Progress indication handlers
+    @Override
+    public void onBackgroundTasksStarted() {
+        // This method is called when mapping library is performing relatively long lasting operations.
+        // This is good place to show some progress indicator.
+    }
+
+    @Override
+    public void onBackgroundTasksFinished() {
+        // This method is called when mapping library has finished all long lasting operations.
     }
 }
 
