@@ -1,0 +1,1 @@
+You can customise marker pop-up labels (balloons) by setting custom content (texture) to them. See source of the basic default label with 1 or 2 lines [DefaultLabel.java](https://gist.github.com/3798924) to have idea about API of Label and how this can be implemented.
