@@ -1,4 +1,4 @@
-Simple map object labels (DefaultLabel class) provide limited features (labels are essentially bitmaps). You can set their text, detect click on them, but this is it. For more complex case, you can use ViewLabel class  to embed any Android view into the label. Probably the most useful case would be to embed WebView into the label. Here is a small example how to configure such label:
+Simple map object labels (DefaultLabel class) provide limited features (labels are essentially bitmaps). You can set their text, detect click on them, but this is it. For more complex case, you can use ViewLabel class  to embed any Android view into the label. Probably the most useful case would be to embed WebView into the label. Here is a small example how to configure such a label:
 
 ```java
 
