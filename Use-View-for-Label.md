@@ -1,4 +1,21 @@
-Simple map object labels are essentially bitmaps. You can detect click on them, and draw inside whatever you need, but this is it. If you need more complex data, maybe multiple buttons in the object label, then you can use Android standard Layout tools for it. Here is a basic sample
+Simple map object labels (DefaultLabel class) provide limited features (labels are essentially bitmaps). You can detect click on them, and draw inside whatever you need, but this is it. For more complex case, you can use ViewLabel class that can be used to embed any Android view into the label. Probably the most useful case would be to embed WebView into the label. Here is a small example how to configure such label:
+
+```java
+
+        WebView webView = new WebView(this); 
+        webView.getSettings().setJavaScriptEnabled(true);
+        webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, String url) {
+               return super.shouldOverrideUrlLoading(view, url);
+            }
+        });
+        webView.layout(0, 0, 400, 300);
+        webView.loadUrl("http://www.android.com");
+        Label label = new ViewLabel("Android!", webView, new Handler());
+```
+
+If you need more complex data, maybe multiple buttons in the object label, then you can use Android standard Layout tools for it. Here is a basic sample
 
 1. **Use RelativeLayout for your map view**. This gives you possibility to add other views to any location on top of map.
 So my main.xml would be:
