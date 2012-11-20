@@ -1,21 +1,28 @@
-Simple map object labels (DefaultLabel class) provide limited features (labels are essentially bitmaps). You can set their text, detect click on them, but this is it. For more complex case, you can use ViewLabel class  to embed any Android view into the label. Probably the most useful case would be to embed WebView into the label. Here is a small example how to configure such a label:
+Simple map object labels (DefaultLabel class) provide limited features (labels are essentially bitmaps). You can set their text, detect click on them, but this is it. For more complex case, you can use ViewLabel class  to embed any Android view into the label. Probably the most useful case would be to embed WebView into the label. There are several ways how to accomplish this.
+
+## Use ViewLabel
+
+ViewLabel takes takes Android view (e.g. WebView) as argument, and you can in principle use any Views here.
 
 ```java
-
         WebView webView = new WebView(this); 
         webView.getSettings().setJavaScriptEnabled(true);
+        // to force opening URLs in same view, not in Android Browser
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, String url) {
                return super.shouldOverrideUrlLoading(view, url);
             }
         });
+        // It is important to set size, exception will come otherwise
         webView.layout(0, 0, 400, 300);
         webView.loadUrl("http://www.android.com");
         Label label = new ViewLabel("Android!", webView, new Handler());
 ```
 
-If you need more complex data, maybe multiple buttons in the object label, then you can use Android standard Layout tools for it. Here is a basic sample
+## Use Android standard Layout tools 
+
+You can also add new view to your screen and control the contents from MapListener events (click on vector object, or click on Label).
 
 1. **Use RelativeLayout for your map view**. This gives you possibility to add other views to any location on top of map.
 So my main.xml would be:
