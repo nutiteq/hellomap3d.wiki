@@ -165,6 +165,15 @@ public class MyLocationCircle {
     public void onCreate(Bundle savedInstanceState) {
      ...
 
+        // Set rendering to continous mode, so MyLocation.draw will be called regularly
+        mapView.setRenderMode(GLSurfaceView.RENDERMODE_CONTINUOUSLY);
+
+     ...
+
+        mapView.startMapping();
+
+     ...
+
         // add GPS My Location functionality 
         MyLocationCircle locationCircle = new MyLocationCircle();
         mapListener.setLocationCircle(locationCircle);
