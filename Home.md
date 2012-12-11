@@ -9,8 +9,8 @@ If you upgrade from [Nutiteq Map API 1.x](http://www.nutiteq.com/map-api) then b
 
 ##  Downloads
 
-* [nutiteq-3dsdk-1.0.28pre.jar](https://github.com/nutiteq/hellomap3d/raw/master/HelloMap3D/libs/nutiteq-3dsdk-1.0.28pre.jar) - SDK
-* [nutiteq-3dlib-preview-javadoc.zip](https://github.com/nutiteq/hellomap3d/blob/master/HelloMap3D/nutiteq-3dlib-preview-javadoc.zip) - API Javadoc
+* [nutiteq-3dsdk-1.0.38pre.jar](https://github.com/nutiteq/hellomap3d/raw/master/HelloMap3D/libs/nutiteq-3dsdk-1.0.28pre.jar) - SDK
+* [nutiteq-3dlib-1.0.38-javadoc.zip](https://github.com/nutiteq/hellomap3d/blob/master/HelloMap3D/nutiteq-3dlib-preview-javadoc.zip) - API Javadoc
 
 ##  Prerequisities
 * Android SDK installed and running
