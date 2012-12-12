@@ -11,8 +11,7 @@ So the steps are:
 ```java
         // define style for 3D to define minimum zoom = 0 
         ModelStyle modelStyle = ModelStyle.builder().build();
-        StyleSet<ModelStyle> modelStyleSet = new StyleSet<ModelStyle>(null);
-        modelStyleSet.setZoomStyle(0, modelStyle);
+        StyleSet<ModelStyle> modelStyleSet = new StyleSet<ModelStyle>(modelStyle);
         
         // add real layer
         NMLModelDbLayer modelLayer = new NMLModelDbLayer(new EPSG3857(),
