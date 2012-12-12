@@ -2,7 +2,7 @@ Nutiteq SDK supports also 3D models on map.
 
 NB! **Model must be quite simple** to fit to device memory. Best if they are 5 walls with textures, especially if you want to have bigger regions like whole city. Most models you can find from http://sketchup.google.com/3dwarehouse/ are way too nice and complicated, have hundreds of thousands or millions vertexes and you will see OutOfMemory exceptions.
 
-Nutiteq SDK uses own internal format (NML) to keep 3D models, the data is highly pre-processed to optimise mobile rendering speed and reduce memory usage in general zoom levels. Nutiteq provides command-line converter tool for KMZ/Collada models which can be exported from Trimple Sketchup or downloaded from the 3D Warehouse. If you are interested, **please contact nutiteq@nutiteq.com**. We can do free test/sample conversions for you. In principle you can also build 3D models with code, using com.nutiteq.nmlpackage classes, but usually converter approach is more practical.
+Nutiteq SDK uses own internal format (NML) to keep 3D models, the data is highly pre-processed to optimise mobile rendering speed and reduce memory usage in general zoom levels. Nutiteq provides command-line converter tool for KMZ/Collada models which can be exported from Trimple Sketchup or downloaded from the 3D Warehouse. If you are interested, **please contact nutiteq@nutiteq.com to have free test/sample conversions** with your models. In principle you can also build 3D models with code, using com.nutiteq.nmlpackage classes, but usually converter approach is more practical.
 
 So the steps are:
  1. Make sure that you have SDK nutiteq-3dsdk-1.0.38pre.jar and protobuf-java-2.4.1-lite.jar in your project libs folder
