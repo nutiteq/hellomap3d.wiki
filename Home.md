@@ -91,9 +91,13 @@ After this, if you are lucky, you can start the application on your phone and it
 * [[HandleFlip|Handle device orientation change]], so map view is not reset
 * Setting [[Constraints]] to map manipulation (zoom, area, tilt, rotation)
 * [[VectorObjects]] - Add lines, polygons and points to map
-* But where is the 3D? [[Polygon3D is simplest object to get started with 3D world|Polygons-with-3D-height]]
 * Short overview of [[AdvancedLayers|other included layers]] 
 * Take look to JavaDoc package nutiteq-3dlib-preview-javadoc.zip, found in root of sample application project. Check out MapView methods first of all, then Options and different Geometries which require Style definitions.
+
+## 3D specific
+* [[Polygon3D is simplest object to get started with 3D world|Polygons-with-3D-height]]
+* [[NMLModelDbLayer enables to include KMZ/Collada models to map|NML-3D-Models-map-layer]]
+
 
 ## Advanced tasks/layers
 * [[CustomMarkerLayer|Custom Vector layer with Markers]] - sample custom layer with Marker objects. Data is loaded on-line, based on tiles (so it is cacheable in both server and client side).
