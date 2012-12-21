@@ -4,7 +4,7 @@ By default SDK is in evaluation mode with Nutiteq logo and evaluation text. But 
 
 For replacing logo to OSM one you need to:
 
-1. [Register your app for OSM license](http://aws-lb.nutiteq.ee/licence_sdk2/) and get N**utiteq SDK OSM license SDK key**
+1. [Register your app for OSM license](http://aws-lb.nutiteq.ee/licence_sdk2/) and get **Nutiteq SDK OSM license SDK key**
 2. Add following code with your key:
 
 ```java
