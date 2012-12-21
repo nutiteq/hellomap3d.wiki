@@ -98,7 +98,7 @@ After this, if you are lucky, you can start the application on your phone and it
 ## 3D specific
 * [[Polygon3D is simplest object to get started with 3D world|Polygons-with-3D-height]]
 * [[NMLModelDbLayer enables to include KMZ/Collada models to map|NML-3D-Models-map-layer]]
-
+* [[OpenStreetMap buildings in 3D|OSM-3D-Android]]
 
 ## Advanced tasks/layers
 * [[CustomMarkerLayer|Custom Vector layer with Markers]] - sample custom layer with Marker objects. Data is loaded on-line, based on tiles (so it is cacheable in both server and client side).
