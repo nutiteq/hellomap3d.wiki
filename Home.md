@@ -92,7 +92,6 @@ After this, if you are lucky, you can start the application on your phone and it
 * [[HandleFlip|Handle device orientation change]], so map view is not reset
 * Setting [[Constraints]] to map manipulation (zoom, area, tilt, rotation)
 * [[VectorObjects]] - Add lines, polygons and points to map
-* Short overview of [[AdvancedLayers|other included layers]] 
 * Take look to JavaDoc package nutiteq-3dlib-preview-javadoc.zip, found in root of sample application project. Check out MapView methods first of all, then Options and different Geometries which require Style definitions.
 
 ## 3D specific
@@ -108,6 +107,7 @@ After this, if you are lucky, you can start the application on your phone and it
 * [[OGR layer]] - use [OGR library](http://www.gdal.org/ogr/) to read vector data from variety of file formats like ESRI Shapefiles, S-57, SDTS, Mapinfo mid/mif and TAB
 * [[Custom Label]] - how to customise label balloons
 * [[Use View for Label]] - how to add view to map which looks like a balloon label.
+* Short overview of [[AdvancedLayers|other included layers]] 
 
 ## Possible problems and limitations
 * All resource images should be prepared as square with size of power of 2 to be compatible with maximum number of devices: 8x8, 16x16,32x32 etc. Some functions do fix (resize) the image automatically, but not all (yet).
