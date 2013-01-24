@@ -105,6 +105,7 @@ After this, if you are lucky, you can start the application on your phone and it
 * [[Mapsforge layer]] - use [Mapsforge](http://code.google.com/p/mapsforge/) open source library to generate maps from offline vector data.
 * [[GDAL layer]] - use [GDAL library](http://www.gdal.org/) to read raster data from wide range of different data formats (GeoTIFF, 
 * [[OGR layer]] - use [OGR library](http://www.gdal.org/ogr/) to read vector data from variety of file formats like ESRI Shapefiles, S-57, SDTS, Mapinfo mid/mif and TAB
+* [[Combined tile sources]] - combination of offline (packaged) map and online tiles
 * [[Custom Label]] - how to customise label balloons
 * [[Use View for Label]] - how to add view to map which looks like a balloon label.
 * Short overview of [[AdvancedLayers|other included layers]] 
