@@ -92,7 +92,7 @@ After this, if you are lucky, you can start the application on your phone and it
 * [[HandleFlip|Handle device orientation change]], so map view is not reset
 * Setting [[Constraints]] to map manipulation (zoom, area, tilt, rotation)
 * [[VectorObjects]] - Add lines, polygons and points to map
-* [Map calculations ](MapCalculations) - screen to geo etc
+* [[Map calculations]] - screen to geo, geo to screen etc
 * Take look to JavaDoc package found in root of sample application project. Check out MapView methods first of all, then Options and different Geometries which require Style definitions.
 
 ## 3D specific
