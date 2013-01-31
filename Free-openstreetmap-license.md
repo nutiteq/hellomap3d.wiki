@@ -1,4 +1,4 @@
-By default SDK is in evaluation mode with Nutiteq logo and evaluation text. But now you can use **Nutiteq 3D SDK for free** for OpenStreetMap-powered applications. The terms are:
+By default SDK is in evaluation mode with Nutiteq logo and evaluation text. But you can also use **Nutiteq 3D SDK for free** for OpenStreetMap-powered applications. The terms are:
 * You must use OpenStreetMap as your base map. You can use any service, online or offline source for this.
 * You cannot cover or obfuscate OpenStreetMap logo on the map
 
