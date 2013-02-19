@@ -6,7 +6,7 @@ Nutiteq SDK uses own internal format (NML) to keep 3D models, the data is highly
 
 So the steps are:
  1. Make sure that you have latest SDK and protobuf-java-2.4.1-lite.jar in your project libs folder
- 2. Download [Transamerica 3D Model](https://dl.dropbox.com/u/3573333/public_web/transamerica2.nml) and copy to your device /sdcard folder. [source](http://sketchup.google.com/3dwarehouse/details?mid=e9f105619b1989fb7c1c5059db53898f&prevstart=0)
+ 2. Download [Transamerica 3D Model](https://dl.dropbox.com/u/3573333/public_web/transamerica2.nmldb) and copy to your device /sdcard folder. [source](http://sketchup.google.com/3dwarehouse/details?mid=e9f105619b1989fb7c1c5059db53898f&prevstart=0)
  3. Add following after setBaseLayer() in HelloMap3DActivity.java:
 ```java
         // define style for 3D to define minimum zoom = 0 
