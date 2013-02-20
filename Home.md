@@ -104,6 +104,7 @@ After this, if you are lucky, you can start the application on your phone and it
 * [[NMLModelDbLayer enables to include KMZ/Collada models to map|NML-3D-Models-map-layer]]
 * [[OpenStreetMap buildings in 3D|Online-OSM-3D-buildings]]
 * [[Stereo display mode]] for HTC and LG Real3D screens
+* [[Single manipulatable 3D model on map]] load and show a small car
  
 ## Advanced tasks/layers
 * [[CustomMarkerLayer|Custom Vector layer with Markers]] - sample custom layer with Marker objects. Data is loaded on-line, based on tiles (so it is cacheable in both server and client side).
