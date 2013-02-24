@@ -92,8 +92,8 @@ public class HelloMap3DActivity extends Activity {
 After this, if you are lucky, you can start the application on your phone and it should show map. Congratulations!
 
 ## Next steps
-* [[BasicMarker|Add a clickable marker to map]]
-* [[BasicEvents|Listen and handle map events]] - clicks on objects, map movement and drawings
+* [[BasicMarker|Add a clickable marker to map]] - Add a clickable marker to map
+* [[BasicEvents|Listen and handle map events]] - Get clicks on objects, map movement and drawings
 * [[GPSAnimation|Show animated GPS location]] - Show animated GPS location, size depends on accuracy
 * [[BasicConfiguration|Set MapView options]] - caching and other options for smoother UX
 * [[HandleFlip|Handle device orientation change]], so map view is not reset
