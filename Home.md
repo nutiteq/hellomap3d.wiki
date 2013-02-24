@@ -36,6 +36,9 @@ You can get also one of following basic map apps from Google Play Store:
 ###   Preparations
 
 1. Clone the HelloMap3D project. You will need some files from it. 
+```
+git clone git@github.com:nutiteq/hellomap3d.git
+```
 2. Create new Android project. Set Android SDK level 8 as minimum
 3. Give minimum permissions in AndroidManifest.xml: **android.permission.INTERNET** to read maps online
 4. Copy some useful resource files and libraries from the demo project to your project. Take all files to same folders of your project: **res/drawable/** and **libs/**
