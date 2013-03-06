@@ -100,7 +100,7 @@ public class MyLocationCircle {
     }
 
     public void setLocation(Projection proj, Location location) {
-        ImmutableMapPos mapPos = proj.fromWgs84((float) location.getLongitude(),
+        MapPos mapPos = proj.fromWgs84((float) location.getLongitude(),
                 (float) location.getLatitude());
         this.circleX = proj.toInternal(mapPos.x, mapPos.y).x;
         this.circleY = proj.toInternal(mapPos.x, mapPos.y).y;
