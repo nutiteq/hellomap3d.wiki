@@ -16,7 +16,7 @@ import javax.microedition.khronos.opengles.GL10;
 
 import android.location.Location;
 
-import com.nutiteq.components.ImmutableMapPos;
+import com.nutiteq.components.MapPos;
 import com.nutiteq.projections.Projection;
 import com.nutiteq.utils.Const;
 
