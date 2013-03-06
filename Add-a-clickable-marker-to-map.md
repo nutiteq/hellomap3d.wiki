@@ -9,7 +9,7 @@ You can add various kinds of objects to map: points, lines, polygons, even 3D mo
         Label markerLabel = new DefaultLabel("San Francisco", "Here is a marker");
         
         // define location of the marker, it must be converted to base map coordinate system
-        ImmutableMapPos markerLocation = mapLayer.getProjection().fromWgs84(-122.416667f, 37.766667f);
+        MapPos markerLocation = mapLayer.getProjection().fromWgs84(-122.416667f, 37.766667f);
 
         // create layer and add object to the layer, finally add layer to the map. 
         // All overlay layers must be same projection as base layer, so we reuse it
