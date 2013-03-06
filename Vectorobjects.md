@@ -41,7 +41,7 @@ Note that all the Geometry objects are immutable (except DynamicMarker).
         // create two lines with these coordinates
         // if your line is in basemap projection coordinates, no need to use conversion
         for(double[][] lCoords:lCoordss){
-            ArrayList<ImmutableMapPos> lPoses =  new ArrayList<ImmutableMapPos>();
+            ArrayList<MapPos> lPoses =  new ArrayList<MapPos>();
             for(double[] coord:lCoords){
                 lPoses.add(this.proj.fromWgs84((float)coord[0],(float)coord[1]));
             }
@@ -55,18 +55,18 @@ Note that all the Geometry objects are immutable (except DynamicMarker).
         double[][] pCoordsOuter = {{0,0},{0,51},{22,51},{0,0}}; // outer ring
         double[][] pCoordsInner = {{1,10},{1,50},{10,50},{1,10}}; // inner ring
 
-        ArrayList<ImmutableMapPos> outerPoses =  new ArrayList<ImmutableMapPos>();
+        ArrayList<MapPos> outerPoses =  new ArrayList<MapPos>();
         for(double[] coord:pCoordsOuter){
           outerPoses.add(this.proj.fromWgs84((float)coord[0],(float)coord[1]));
         }
 
-        ArrayList<ImmutableMapPos> innerPoses =  new ArrayList<ImmutableMapPos>();
+        ArrayList<MapPos> innerPoses =  new ArrayList<MapPos>();
         for(double[] coord:pCoordsInner){
             innerPoses.add(this.proj.fromWgs84((float)coord[0],(float)coord[1]));
         }
         // we need to create List of holes, as one polygon can have several holes
         // here we have just one. You can have nil there also.
-        List<List<ImmutableMapPos>> holes =  new ArrayList<List<ImmutableMapPos>>();
+        List<List<MapPos>> holes =  new ArrayList<List<MapPos>>();
         holes.add(innerPoses);
         
         geomLayer.add(new Polygon(outerPoses, holes, new DefaultLabel("Polygon"), polygonStyleSet, null));
