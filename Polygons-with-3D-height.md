@@ -4,7 +4,7 @@ Following code snippet adds one polygon with height, we call them 3D polygons. I
         // ++ add one 3DPolygon object
         // first define coordinates, convert them to suitable ArrayList
         double[][] coords = {{-122.40646892021,37.785019682367},{-122.40554410462,37.784292332704},{-122.40544277466,37.784372558055},{-122.40500646292,37.784024535593},{-122.40607402081,37.783181380135},{-122.40653512604,37.783549640611},{-122.40676940667,37.783737355482},{-122.40715774837,37.783430153173},{-122.40782501696,37.783947859678}};
-        ArrayList<ImmutableMapPos> mapPoses = new ArrayList<ImmutableMapPos>();
+        ArrayList<MapPos> mapPoses = new ArrayList<MapPos>();
         for(double[] coord:coords){
             mapPoses.add(mapLayer.getProjection().fromWgs84((float)coord[0],(float)coord[1]));
         }
