@@ -9,13 +9,12 @@ If you upgrade from [Nutiteq Map API 1.x](http://www.nutiteq.com/map-api) then b
 
 ##  Downloads
 
-* [nutiteq-3dsdk-1.0.0R.jar](https://github.com/nutiteq/hellomap3d/raw/master/HelloMap3D/libs/nutiteq-3dsdk-1.0.0R.jar) - SDK
-* [nutiteq-3dsdk-1.0.0R_javadoc.zip](https://github.com/nutiteq/hellomap3d/blob/master/HelloMap3D/nutiteq-3dsdk-1.0.0R_javadoc.zip) - API Javadoc
+* [nutiteq-3dsdk-1.0.1R.jar](https://github.com/nutiteq/hellomap3d/raw/master/HelloMap3D/libs/nutiteq-3dsdk-1.0.1R.jar) - SDK
+* [nutiteq-3dsdk-1.0.1R_javadoc.zip](https://github.com/nutiteq/hellomap3d/blob/master/HelloMap3D/nutiteq-3dsdk-1.0.1R_javadoc.zip) - API Javadoc
 * [Browse javadoc](http://nutiteq.github.com/hellomap3d/javadoc/)
 
 ### Development snapshots
 * [nutiteq-3dsdk-1.0.131pre.jar](https://dl.dropbox.com/u/3573333/public_web/nutiteq-3dsdk-1.0.131pre.jar) - _mutable elements_ feature branch 04.03.13
-* [nutiteq-3dsdk-1.0.141pre.jar](https://dl.dropbox.com/u/3573333/public_web/nutiteq-3dsdk-1.0.141pre.jar) - development branch, 04.03.13
 
 ##  Prerequisities
 * Android SDK installed and running
