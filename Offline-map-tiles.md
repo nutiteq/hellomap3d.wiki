@@ -17,7 +17,7 @@ Nutiteq SDK core has a few offline map layers built-in.
 ### StoredMapLayer
 **StoredMapLayer** reads map tiles from device storage, from given folder, where map tiles are in MGMaps file format. See [StoredMapLayer javadoc](http://nutiteq.github.com/hellomap3d/javadoc/com/nutiteq/rasterlayers/StoredMapLayer.html) for details. You need to do following:
 * Create map package: define your zoom levels, area and get set of subdirectories with map tiles as result. I suggest to bundle 64 map tiles to single file (.mgm file). My favorite tool for it is [MOBAC](http://mobac.sourceforge.net), but [in MGMaps page](http://mgmaps.com/cache/) you'll have some command-line tools for it also.
-* Get tile files somehow to your device external storage. You may want to use [APK expansion files](http://developer.android.com/google/play/expansion-files.html) of Google Play store, use DropBox API or some other method. The packages can be quite large: hundreds of Megabytes.
+* Get tile files somehow to your device external storage. You may want to use [APK expansion files](http://developer.android.com/google/play/expansion-files.html) of Google Play store, use DropBox API or some other method. The packages can be quite large: hundreds of megabytes, and you would have thousands of files, which makes management of them a bit complex.
 * Add the layer in the application (as base map here), specify folder from where to load the files:
 ```java
         StoredMapLayer storedMapLayer = new StoredMapLayer(projection, 256, 0,
@@ -26,9 +26,27 @@ Nutiteq SDK core has a few offline map layers built-in.
 ```
 
 ## AdvancedMap3D open source layers
+Following layers are as source code in [AdvancedMap3D project](https://github.com/nutiteq/hellomap3d/tree/master/AdvancedMap3D)
 
 ### MBTilesMapLayer
-[MBTiles](http://mapbox.com/developers/mbtiles/) support is included as source code in the AdvancedMap3D project.
+[MBTiles](http://mapbox.com/developers/mbtiles/) support is included as source code in the AdvancedMap3D project. Usage is very similar to StoredMapLayer, the key difference is that with MBTiles uses SQLite database format, so you have just one file to be downloaded and managed. Some tools to create MBTiles packages:
+* Use [MOBAC](http://mobac.sourceforge.net) to download from free sources
+* [MBUtil](https://github.com/mapbox/mbutil) enables to create mbtiles from/to TMS-style tile folders
+* [Tilemill](http://mapbox.com/tilemill/) is wonderful open source generator of very nice map packages, in MBTiles format
 
-### MapsforgeMapLayer
-Mapsforge map layer is described in own wiki page.
+```java
+        try {
+            MBTilesMapLayer dbLayer = new MBTilesMapLayer(proj, 0, 19, 1113, "/sdcard/mymaps.mbtiles", this);
+            mapView.getLayers().addLayer(dbLayer);
+        } catch (IOException e) {
+            // means usually that given .mbtiles file is not found or cannot be opened as sqlite database
+            Log.error(e.getLocalizedMessage());
+            e.printStackTrace();
+        }
+
+```
+
+### Other data sources
+Following data sources can be also used as offline data sources:
+* [Mapsforge map layer](Mapsforge-layer) reads and renders data in compressed vector files.
+* [GDAL layer](Gdal-layer) reads many different GIS file formats, like GeoTIFF etc
