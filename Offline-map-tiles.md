@@ -1,0 +1,29 @@
+
+## Built-in data sources
+Nutiteq SDK core has a few offline map layers built-in. 
+
+1. **PackagedMapLayer** is a raster layer class that uses the map tiles bundled in the app project /res/raw/ folder. It is very easy to use: just copy the map tiles to /res/raw of your application project, and add the layer like this:
+```java
+  PackagedMapLayer packagedMapLayer = new PackagedMapLayer(projection, 0, 4, 1313, "t", this);
+  mapView.getLayers().setBaseLayer(packagedMapLayer);
+
+```
+
+ The tile files must follow specific naming, and there are no subfolders, see details in [PackagedMapLayer javadoc](http://nutiteq.github.com/hellomap3d/javadoc/com/nutiteq/rasterlayers/PackagedMapLayer.html).
+* Maximum size of map tiles is limited by maximum APK file size limit, which is 50MB. This enables to include a few general world zoom levels (about 4 or 5). However, many lower end devices have very limited total space for apps, these users would not be happy with bigger than say 10MB APK files. This limits how much maps you can bundle.
+* Here is a basic [online tool to create tile packages](http://dev.nutiteq.ee/jarmaps/). It creates zip file what you need to uncompress and put *.png files to /res/raw
+
+2. **StoredMapLayer** reads map tiles from device storage, from given folder, where map tiles are in MGMaps file format. See [StoredMapLayer javadoc](http://nutiteq.github.com/hellomap3d/javadoc/com/nutiteq/rasterlayers/StoredMapLayer.html) for details. You need to do following:
+* Create map package: define your zoom levels, area and get set of subdirectories with map tiles as result. I suggest to bundle 64 map tiles to single file (.mgm file). My favorite tool for it is [MOBAC](http://mobac.sourceforge.net), but [in MGMaps page](http://mgmaps.com/cache/) you'll have some command-line tools for it also.
+* Get tile files somehow to your device external storage. You may want to use [APK expansion files](http://developer.android.com/google/play/expansion-files.html) of Google Play store, use DropBox API or some other method. The packages can be quite large: hundreds of Megabytes.
+* Add the layer in the application (as base map here), specify folder from where to load the files:
+```java
+
+```
+
+ 
+
+## AdvancedMap3D open source layers
+[MBTiles](http://mapbox.com/developers/mbtiles/) support is included in source code form in the AdvancedMap3D project.
+
+Mapsforge map layer is described in own wiki page.
