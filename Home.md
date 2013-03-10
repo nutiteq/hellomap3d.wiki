@@ -117,6 +117,7 @@ After this, if you are lucky, you can start the application on your phone and it
 * [[Combined tile sources]] - combination of offline (packaged) map and online tiles
 * [[Custom Label]] - how to customise label balloons
 * [[Use View for Label]] - how to add view to map which looks like a balloon label.
+* [[Offline map tiles]] - how to use offline maps with MBTiles, and other built-in source options
 * Short overview of [[AdvancedLayers|other included layers]] 
 
 ## Possible problems and limitations
