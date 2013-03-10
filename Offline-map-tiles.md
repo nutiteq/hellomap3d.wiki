@@ -2,7 +2,7 @@
 Nutiteq SDK core has a few offline map layers built-in. 
 
 ### PackagedMapLayer
-**PackagedMapLayer** is a raster layer class that uses the map tiles bundled in the app project /res/raw/ folder. It is very easy to use: just copy the map tiles to /res/raw of your application project, and add the layer like this:
+**PackagedMapLayer** is a raster layer that reads map tiles bundled in the app project /res/raw/ folder. It is very easy to use: just copy the map tiles to /res/raw of your application project, and add the layer like this:
 ```java
   PackagedMapLayer packagedMapLayer = new PackagedMapLayer(projection, 0, 4, 1313, "t", this);
   mapView.getLayers().setBaseLayer(packagedMapLayer);
