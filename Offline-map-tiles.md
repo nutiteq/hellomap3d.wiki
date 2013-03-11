@@ -46,7 +46,7 @@ Following layers are as source code in [AdvancedMap3D project](https://github.co
 
 ```
 
-The MBTiles database helper [MbTilesDatabaseHelper.java](https://github.com/nutiteq/hellomap3d/blob/master/AdvancedMap3D/src/main/java/com/nutiteq/layers/raster/db/MbTilesDatabaseHelper.java) has methods for [UTFgrid](http://mapbox.com/developers/utfgrid/) data which is a way to add interactive data elements to the map. These are meant to be called from your map listener (on map click), but it is not fully implemented yet.
+The MBTiles database helper [MbTilesDatabaseHelper.java](https://github.com/nutiteq/hellomap3d/blob/master/AdvancedMap3D/src/main/java/com/nutiteq/layers/raster/db/MbTilesDatabaseHelper.java) has a method getUtfGridTooltips() to get [UTFgrid](http://mapbox.com/developers/utfgrid/) data from MBTiles. This is a way to add interactive data elements to the map. See MBTileMapEventListener.java in the samples how this can be used.
 
 ### Other data sources
 Following data sources can be also used as offline data sources:
