@@ -108,17 +108,19 @@ After this, if you are lucky, you can start the application on your phone and it
 * [[Stereo display mode]] for HTC and LG Real3D screens
 * [[Single manipulatable 3D model on map]] load and show a small car
  
-## Advanced tasks/layers
+## Map Layers
 * [[CustomMarkerLayer|Custom Vector layer with Markers]] - sample custom layer with Marker objects. Data is loaded on-line, based on tiles (so it is cacheable in both server and client side).
 * [[WMS map layer]] - useful for GIS people. It requests WMS map by tiles, so you can have server-side caching in addition to client caching (which is done for tiles anyway).
 * [[Mapsforge layer]] - use [Mapsforge](http://code.google.com/p/mapsforge/) open source library to generate maps from offline vector data.
 * [[GDAL layer]] - use [GDAL library](http://www.gdal.org/) to read raster data from wide range of different data formats (e.g. GeoTIFF, BSB etc)
 * [[OGR layer]] - use [OGR library](http://www.gdal.org/ogr/) to read vector data from variety of file formats like ESRI Shapefiles, S-57, SDTS, Mapinfo mid/mif and TAB
 * [[Combined tile sources]] - combination of offline (packaged) map and online tiles
-* [[Custom Label]] - how to customise label balloons
-* [[Use View for Label]] - how to add view to map which looks like a balloon label.
 * [[Offline map tiles]] - how to use offline maps with MBTiles, and other built-in source options
 * Short overview of [[AdvancedLayers|other included layers]] 
+
+## Other tasks
+* [[Custom Label]] - how to customise label balloons
+* [[Use View for Label]] - how to add view to map which looks like a balloon label.
 
 ## Possible problems and limitations
 * All resource images should be prepared as square with size of power of 2 to be compatible with maximum number of devices: 8x8, 16x16,32x32 etc. Some functions do fix (resize) the image automatically, but not all (yet).
