@@ -120,6 +120,7 @@ After this, if you are lucky, you can start the application on your phone and it
 * [[OGR layer]] - use [OGR library](http://www.gdal.org/ogr/) to read vector data from variety of file formats like ESRI Shapefiles, S-57, SDTS, Mapinfo mid/mif and TAB
 * [[Combined tile sources]] - combination of offline (packaged) map and online tiles
 * [[Offline map tiles]] - how to use offline maps with MBTiles, and other built-in source options
+* [[CartoDB layer]] uses [CartoDB](http://cartodb.com/) server API.
 * Short overview of [[AdvancedLayers|other included layers]] 
 
 ## Other tasks
