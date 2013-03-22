@@ -34,6 +34,7 @@
 ```
 Source for [CartoDbVectorLayer.java](https://github.com/nutiteq/hellomap3d/blob/master/AdvancedMap3D/src/main/java/com/nutiteq/layers/vector/CartoDbVectorLayer.java) is in AdvancedMap3D application.
 
+![https://dl.dropbox.com/u/3573333/public_web/cartodbvector_screen.png](CartoDB Vector data)
 
 * **Map Tiles** - you can use standard TMSMapLayer() for this. CartoDB tile URL format is
 http://{account}.cartodb.com/tiles/{table_name}/{z}/{x}/{y}.png, therefore adding Estonian historical regions as overlay layer in Nutiteq SDK would be:
