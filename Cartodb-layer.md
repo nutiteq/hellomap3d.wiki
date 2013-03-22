@@ -3,9 +3,9 @@
 * **SQL API** enables to use SQL (with PostGIS extension) to request vector data. As with every vector data you need to define styles for it also. We define here styles for all possible geometry types, so the layer would work for Points, Polygons and Lines. If you need Markers or Texts instead of Points, then you need to modify CartoDbVectorLayer.java data parser accordingly.
 
 ```java
-	// 1. Define styles for all possible geometry types
-	int minZoom = 5;	 // minimal zoom to show the vector data
-	int color = Color.BLUE;
+        // 1. Define styles for all possible geometry types
+        int minZoom = 5;	 // minimal zoom to show the vector data
+        int color = Color.BLUE;
 		
         StyleSet<PointStyle> pointStyleSet = new StyleSet<PointStyle>();
         Bitmap pointMarker = UnscaledBitmapLoader.decodeResource(getResources(), R.drawable.point);
@@ -29,10 +29,10 @@
         int limit = 3000; // max number of objects. Over ~5000 may be problem for memory on some devices
         String sql = "SELECT "+columns+" FROM "+table+" WHERE "+CartoDbVectorLayer.TAG_WEBMERCATOR +" && ST_SetSRID('BOX3D(!bbox!)'::box3d, 3857) LIMIT "+limit;
         
-	CartoDbVectorLayer cartoLayer = new CartoDbVectorLayer(mapView.getLayers().getBaseLayer().getProjection(), account, sql, pointStyleSet, lineStyleSet, polygonStyleSet);
-	mapView.getLayers().addLayer(cartoLayer);
+        CartoDbVectorLayer cartoLayer = new CartoDbVectorLayer(mapView.getLayers().getBaseLayer().getProjection(), account, sql, pointStyleSet, lineStyleSet, polygonStyleSet);
+        mapView.getLayers().addLayer(cartoLayer);
 ```
-Source for CartoDbVectorLayer.java is in AdvancedMap3D application.
+Source for [CartoDbVectorLayer.java](https://github.com/nutiteq/hellomap3d/blob/master/AdvancedMap3D/src/main/java/com/nutiteq/layers/vector/CartoDbVectorLayer.java) is in AdvancedMap3D application.
 
 
 * **Map Tiles** - you can use standard TMSMapLayer() for this. CartoDB tile URL format is
@@ -42,3 +42,5 @@ http://{account}.cartodb.com/tiles/{table_name}/{z}/{x}/{y}.png, therefore addin
            "http://nutiteq.cartodb.com/tiles/kihelkonnad_1897/", "/", ".png");
       mapView.getLayers().addLayer(cartoDbTileLayer);
 ```
+
+![Screenshot with demo data](https://dl.dropbox.com/u/3573333/public_web/cartodb_screen.png)
