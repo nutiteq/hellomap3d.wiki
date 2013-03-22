@@ -18,6 +18,7 @@ If you upgrade from [Nutiteq Map API 1.x](http://www.nutiteq.com/map-api) then b
 
 ### Maven repository
 * See [pom.xml](https://github.com/nutiteq/hellomap3d/blob/master/AdvancedMap3D/pom.xml) in AdvancedMap3D project how to use Nutiteq Maven repository. The sample requests "snapshot" version, but you can also include release versions (from 1.0.1), just change it in version tag. Repo has are also SDK javadocs, but no sources.
+* Nutiteq release repository has also 3rd party dependencies used by some AdvancedMap3D layers.
 
 ##  Prerequisities
 * Android SDK installed and running
