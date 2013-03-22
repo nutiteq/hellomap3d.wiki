@@ -1,6 +1,6 @@
 [CartoDB](http://cartodb.com/) provides nice geodata server as a service, with data storage, rich API, a lot of nice web-based client solutions and content management. You can keep your data in CartoDB and use Nutiteq SDK as Android native client solution. CartoDB provides several APIs, and we support following:
 
-* **SQL API** enables to use SQL (with PostGIS extension) to request vector data. As with every vector data you need to define styles for it also. We define here styles for all possible geometry types, so the layer would work for Points, Polygons and Lines. If you need Markers or Texts instead of Points, then you need to modify CartoDbVectorLayer.java data parser accordingly.
+* **SQL API** enables to use SQL (with PostGIS extension) to request vector data. As with every vector data you need to define styles. We define here styles for all possible geometry types, so the layer works for Points, Polygons and Lines. If you need Markers or Texts instead of Points, then you need to modify CartoDbVectorLayer.java data parser accordingly. As you see the vector data is interactive - you can click on objects and will see Labels.
 
 ```java
         // 1. Define styles for all possible geometry types
