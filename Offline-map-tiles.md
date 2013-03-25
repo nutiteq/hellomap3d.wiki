@@ -32,7 +32,7 @@ Following layers are as source code in [AdvancedMap3D project](https://github.co
 [MBTiles](http://mapbox.com/developers/mbtiles/) support is included as source code in the AdvancedMap3D project. Usage is very similar to StoredMapLayer, the key difference is that with MBTiles uses SQLite database format, so you have just one file to be downloaded and managed. Some tools to create MBTiles packages:
 * Use [MOBAC](http://mobac.sourceforge.net) to download from free sources
 * [MBUtil](https://github.com/mapbox/mbutil) enables to create mbtiles from/to TMS-style tile folders
-* [Tilemill](http://mapbox.com/tilemill/) is wonderful open source generator of very nice map packages, in MBTiles format
+* [Tilemill](http://mapbox.com/tilemill/) is wonderful open source generator of very nice map packages, in MBTiles format. It enables to add interaction with UTFGrid tooltips.
 
 ```java
         try {
@@ -45,8 +45,7 @@ Following layers are as source code in [AdvancedMap3D project](https://github.co
         }
 
 ```
-
-The MBTiles database helper [MbTilesDatabaseHelper.java](https://github.com/nutiteq/hellomap3d/blob/master/AdvancedMap3D/src/main/java/com/nutiteq/layers/raster/db/MbTilesDatabaseHelper.java) has a method getUtfGridTooltips() to get [UTFgrid](http://mapbox.com/developers/utfgrid/) data from MBTiles. This is a way to add interactive data elements to the map. See MBTileMapEventListener.java in the samples how this can be used.
+See **MBTilesMapActivity** in AdvancedMap3D project to see how interaction using UTFGrid can be created.
 
 ### Other data sources
 Following data sources can be also used as offline data sources:
