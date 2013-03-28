@@ -14,7 +14,7 @@ If you upgrade from [Nutiteq Map API 1.x](http://www.nutiteq.com/map-api) then b
 * [Browse javadoc](http://nutiteq.github.com/hellomap3d/javadoc/)
 
 ### Development snapshots
-* [nutiteq-3d-sdk-snapshot.jar](https://repository-nutiteq.forge.cloudbees.com/snapshot/com/nutiteq/nutiteq-3d-sdk/snapshot/nutiteq-3d-sdk-snapshot.jar) - latest development snapshot. [javadoc](https://repository-nutiteq.forge.cloudbees.com/snapshot/com/nutiteq/nutiteq-3d-sdk/snapshot/nutiteq-3d-sdk-snapshot-javadoc.jar). 
+* [nutiteq-3d-sdk-SNAPSHOT.jar](https://repository-nutiteq.forge.cloudbees.com/snapshot/com/nutiteq/nutiteq-3d-sdk/snapshot/nutiteq-3d-sdk-SNAPSHOT.jar) - latest development snapshot. [javadoc](https://repository-nutiteq.forge.cloudbees.com/snapshot/com/nutiteq/nutiteq-3d-sdk/snapshot/nutiteq-3d-sdk-SNAPSHOT-javadoc.jar). 
 
 ### Maven repository
 * See [pom.xml](https://github.com/nutiteq/hellomap3d/blob/master/AdvancedMap3D/pom.xml) in AdvancedMap3D project how to use Nutiteq Maven repository. The sample requests "snapshot" version, but you can also include release versions (from 1.0.1), just change it in version tag. Repo has are also SDK javadocs, but no sources.
