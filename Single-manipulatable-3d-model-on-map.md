@@ -2,8 +2,8 @@ Sometimes you wish to add individual 3D models on map. In following sample we ad
 
 ![Milk truck screenshot](https://dl.dropbox.com/u/3573333/public_web/milktruck_screen.png)
 
-1. Download development snapshot with mutable elements extension: https://dl.dropbox.com/u/3573333/public_web/nutiteq-3dsdk-1.0.128pre.jar later it will probably work with latest snapshot and release.
-2. Download the milk truck model [milktruck.nml](https://dl.dropbox.com/u/3573333/public_web/milktruck.nml) in NML format. [source](http://sketchup.google.com/3dwarehouse/details?mid=3c9a1cac8c73c61b6284d71745f1efa9&prevstart=0)
+1. Download SDK latest development snapshot
+2. Download the milk truck model [milktruck.nml](https://dl.dropbox.com/u/3573333/public_web/milktruck.nml) in NML format. [original source](http://sketchup.google.com/3dwarehouse/details?mid=3c9a1cac8c73c61b6284d71745f1efa9&prevstart=0)
 3. Copy jar file to libs folder and nml file to res/raw folder of your project
 4. Add model to a layer on the map, e.g. in onCreate() method:
 ```java
