@@ -123,7 +123,10 @@ After this, if you are lucky, you can start the application on your phone and it
 * [[CartoDB layer]] uses [CartoDB](http://cartodb.com/) server API.
 * Short overview of [[AdvancedLayers|other included layers]] 
 
-## Other tasks
+## Routing
+* [[Offline routing]] - using Grasshopper open source library
+
+## Labels
 * [[Custom Label]] - how to customise label balloons
 * [[Use View for Label]] - how to add view to map which looks like a balloon label.
 
