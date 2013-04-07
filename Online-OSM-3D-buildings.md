@@ -1,4 +1,4 @@
-HelloMap includes a layer [Polygon3DOSMLayer](https://github.com/nutiteq/hellomap3d/blob/master/HelloMap3D/src/com/nutiteq/layers/Polygon3DOSMLayer.java) which downloads OpenStreetMap buildings in 3D from a server. It is very basic 3D: it takes height value of buildings which have it set, and uses some average height for all the other buildings. No roof shapes, colors or textures. Hopefully one day OSM will has considerable amount of these tags also.
+HelloMap includes a layer [Polygon3DOSMLayer](https://github.com/nutiteq/hellomap3d/blob/master/AdvancedMap3D/src/main/java/com/nutiteq/layers/vector/Polygon3DOSMLayer.java) which downloads OpenStreetMap buildings in 3D from a server. It is very basic 3D: it takes height value of buildings which have it set, and uses some average height for all the other buildings. No roof shapes, colors or textures. Hopefully one day OSM will has considerable amount of these tags also.
 
 Application code:
 ```java
