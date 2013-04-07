@@ -4,7 +4,7 @@ NB! **Model must be quite simple** to fit to device memory. Best if they are 4 w
 
 Nutiteq SDK uses own internal format (NML) to keep 3D models, the data is highly pre-processed to optimise mobile rendering speed and reduce memory usage in general zoom levels. Nutiteq provides command-line converter tool for KMZ/Collada models which can be exported from Trimple Sketchup or downloaded from the 3D Warehouse. If you are interested, **please contact nutiteq@nutiteq.com to have free test/sample conversions** with your models. In principle you can also build 3D models with code, using com.nutiteq.nmlpackage classes, but usually converter approach is more practical.
 
-Additional sample: Barcelona main sights: [barca_3dwh_sample.nmldb.zip](https://dl.dropbox.com/u/3573333/public_web/barca_3dwh_sample.nmldb.zip) - uncompress before using.
+Additional sample: Barcelona main sights: [barca_3dwh_sample.nmldb.zip](https://dl.dropbox.com/u/3573333/public_web/barca_3dwh_sample.nmldb.zip) - uncompress before using. Data from Trimble 3D warehouse
 
 So the steps are:
  1. Make sure that you have latest SDK and protobuf-java-2.4.1-lite.jar in your project libs folder
