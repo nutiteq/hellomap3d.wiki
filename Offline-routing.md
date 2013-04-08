@@ -4,6 +4,6 @@ AdvancedMap sample has **GraphhopperRouteActivity.java** which enables to open a
 
 For instructions how to create graph file and use the library please check graphhopper wiki and sample code. There is no feature to get detailed route instructions yet, just route line and lenght calculations. So no real turn-by-turn navigation, but it is quite fast (route of 500+ km takes less than a second) and promising. 
 
-Sample graph with whole German, uncompress before use (will be about 2GB): [germany-gh.zip (1.2GB)](http://lbs.nutiteq.ee/mapdata/germany-gh.zip). Using this, routes of 1000+ km took below 5 seconds on Nexus 7, expect more on more modest devices. Other smaller packages are in [graphhopper downloads page](https://code.google.com/p/graphhopper/downloads/list)
+Here is a test dataset with whole Germany, uncompress before use (will be about 2GB): [germany-gh.zip (1.2GB)](http://lbs.nutiteq.ee/mapdata/germany-gh.zip). Using this, routes of 1000+ km took below 5 seconds on Nexus 7, expect more on more modest devices. Other smaller packages are in [graphhopper downloads page](https://code.google.com/p/graphhopper/downloads/list)
 
 ![graphhopper route with Nutiteq SDK](https://dl.dropbox.com/u/3573333/public_web/route-germany.png)
