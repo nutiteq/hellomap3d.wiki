@@ -3,13 +3,14 @@
 Basic MapBox usage is very simple: you just use TMSMapLayer, and modify URL based on your account and map IDs. Something like:
 ```java
  // use global OSM from MapBox
- mapBaseLayer = new TMSMapLayer(projection, minZoom, maxZoom, id, 
+ mapBaseLayer = new TMSMapLayer(new EPSG3857(), 0, 8, 12, 
    "http://a.tiles.mapbox.com/v3/examples.map-vyofok3q/", "/", ".png");
  mapView.getLayers().addLayer(mapBaseLayer);
 
 
  // and/or add my tiles as overlay
- mapLayer = new TMSMapLayer(projection, minZoom, maxZoom, id, "http://api.tiles.mapbox.com/v3/"+account+"."+map+"/", "/", ".png");
+ mapLayer = new TMSMapLayer(new EPSG3857(), 0, 8, 13,
+   "http://api.tiles.mapbox.com/v3/"+account+"."+map+"/", "/", ".png");
  mapView.getLayers().addLayer(mapLayer);
 ```
 
@@ -19,7 +20,7 @@ But it will become more interesting if you use [UTFGrid](http://mapbox.com/devel
 	// 3. Define map layer for basemap - mandatory.
         // we use here nutiteq account sample
 
-	final MapBoxMapLayer mapLayer = new MapBoxMapLayer(new EPSG3857(), 0, 8, 31,
+	final MapBoxMapLayer mapLayer = new MapBoxMapLayer(new EPSG3857(), 0, 8, 14,
 		"nutiteq", "geography-class");
 	mapView.getLayers().setBaseLayer(mapLayer);
 
