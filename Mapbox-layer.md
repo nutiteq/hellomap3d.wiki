@@ -68,4 +68,4 @@ When you click on map, then:
 
 The AdvancedMap3D has **MapBoxMapActivity** which uses a sample map, as bundled with TileMill  [TileMill](http://mapbox.com/tilemill/).
 
-![https://dl.dropbox.com/u/3573333/public_web/mapbox-sample.png](MapBox with UTFGrid)
+![MapBox sample](https://dl.dropbox.com/u/3573333/public_web/mapbox-sample.png)
