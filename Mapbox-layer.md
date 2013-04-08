@@ -5,7 +5,7 @@ Basic MapBox usage is very simple: you just use TMSMapLayer, and modify URL base
  // use global OSM from MapBox
  mapBaseLayer = new TMSMapLayer(new EPSG3857(), 0, 8, 12, 
    "http://a.tiles.mapbox.com/v3/examples.map-vyofok3q/", "/", ".png");
- mapView.getLayers().addLayer(mapBaseLayer);
+ mapView.getLayers().setBaseLayer(mapBaseLayer);
 
 
  // and/or add my tiles as overlay
