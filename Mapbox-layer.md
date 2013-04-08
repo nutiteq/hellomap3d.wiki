@@ -17,12 +17,12 @@ Basic MapBox usage is very simple: you just use TMSMapLayer, and modify URL base
 But it will become more interesting if you use [UTFGrid](http://mapbox.com/developers/utfgrid/) feature, which enables to add interactivity to raster maps without using any real vector data. AdvancedMap3D application has special layer MapBoxMapLayer.java which can do this also. Setting the click handlers and tooltips up requries a bit more code:
 
 ```java
-	// 3. Define map layer for basemap - mandatory.
+        // 3. Define map layer for basemap - mandatory.
         // we use here nutiteq account sample
 
-	final MapBoxMapLayer mapLayer = new MapBoxMapLayer(new EPSG3857(), 0, 8, 14,
-		"nutiteq", "geography-class");
-	mapView.getLayers().setBaseLayer(mapLayer);
+        final MapBoxMapLayer mapLayer = new MapBoxMapLayer(new EPSG3857(), 0, 8, 14,
+           "nutiteq", "geography-class");
+        mapView.getLayers().setBaseLayer(mapLayer);
 
         // add a layer and marker for click labels
         // define small invisible dummy Marker, as Label requires some Marker 
@@ -43,11 +43,11 @@ But it will become more interesting if you use [UTFGrid](http://mapbox.com/devel
         mapView.getLayers().addLayer(clickMarkerLayer);
 		
         // add event listener
-	final UtfGridLayerEventListener mapListener = new UtfGridLayerEventListener(this, 
+        final UtfGridLayerEventListener mapListener = new UtfGridLayerEventListener(this, 
            mapView, mapLayer, clickMarker);
         mapView.getOptions().setMapListener(mapListener);
 
-	// download Metadata, add legend and tooltip listener hooks
+        // download Metadata, add legend and tooltip listener hooks
         LoadMetadataTask task = new MapBoxMapLayer.LoadMetadataTask(this, mapListener, "nutiteq", "geography-class");
         task.execute();
 ```
