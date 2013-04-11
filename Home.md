@@ -131,6 +131,6 @@ After this, if you are lucky, you can start the application on your phone and it
 * [[Custom Label]] - how to customise label balloons
 * [[Use View for Label]] - how to add view to map which looks like a balloon label.
 
-## Possible problems and limitations
+## General notes
 * All resource images should be prepared as square with size of power of 2 to be compatible with maximum number of devices: 8x8, 16x16,32x32 etc. Some functions do fix (resize) the image automatically, but not all (yet).
 * Testing with emulator. To run the app you need latest (4.x) emulator ABI, and make sure that "GPU Emulation" feature is turned on (it is off by default). Note that Android Emulator still does not support multi-touch gestures, so we suggest to use real device for testing.
