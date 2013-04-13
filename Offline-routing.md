@@ -5,7 +5,7 @@ AdvancedMap sample has **GraphhopperRouteActivity.java** which enables to open a
 This is how own graph can be created for any region, with a sample of Cuba. You must have [osmosis](http://wiki.openstreetmap.org/wiki/Osmosis) with mapsforge plugin installed.
 
 1. get cuba.poly file from http://downloads.cloudmade.com/ . They have also .osm files, but these are quite old, so better create newest one from OSM data
-2. download central-america-latest.osm.pbf file from http://download.geofabrik.de . These are up-to-date
+2. download central-america-latest.osm.bz2 file from http://download.geofabrik.de . These are up-to-date
 3. create .osm file for Cuba: 
 `
 bin/osmosis --read-xml file="central-america-latest.osm.bz2" --bounding-polygon file="cuba.poly" --write-xml file="cuba.osm"
