@@ -8,7 +8,7 @@ Some third party free geocoding providers:
 * CloudMade Geocoding and Geosearch API [documentation](http://developers.cloudmade.com/projects/show/geocoding-http-api)
 * MapQuest Open API [documentation](http://open.mapquestapi.com/geocoding/). They have also commercial API
 * Bing maps Geocode API [link](http://www.programmableweb.com/api/bing-maps-geocode)
-* [7 Free Geocoding APIs: Google, Bing, Yahoo and MapQuest compared](http://blog.programmableweb.com/2012/06/21/7-free-geocoding-apis-google-bing-yahoo-and-mapquest/)
+* See also [7 Free Geocoding APIs: Google, Bing, Yahoo and MapQuest compared](http://blog.programmableweb.com/2012/06/21/7-free-geocoding-apis-google-bing-yahoo-and-mapquest/)
 
 
 ## Address search sample app
