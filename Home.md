@@ -128,7 +128,7 @@ After this, if you are lucky, you can start the application on your phone and it
 * [[Offline routing]] - using Grasshopper open source library
 
 ## Geocoding
-* [[Online geocoding]] - using MapQuest Open web API
+* [[Online geocoding]] 
 
 
 ## Labels
