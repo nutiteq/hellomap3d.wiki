@@ -127,6 +127,10 @@ After this, if you are lucky, you can start the application on your phone and it
 ## Routing
 * [[Offline routing]] - using Grasshopper open source library
 
+## Geocoding
+* [[Online geocoding]] - using MapQuest Open web API
+
+
 ## Labels
 * [[Custom Label]] - how to customise label balloons
 * [[Use View for Label]] - how to add view to map which looks like a balloon label.
