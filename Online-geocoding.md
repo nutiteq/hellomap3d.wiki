@@ -1,6 +1,6 @@
 Geocoding, routing, POI and other added services are not really core of Nutiteq 3D SDK, as there are many free online services for it. Most of them are REST-based and very easy to be used: just make HTTP request and parse locations from the JSON response.
 
-You may even use Android built-in geocoding functions, but remember that these do not work on devices which does not have Google Services (including Kindle, Nook etc)
+You may even use Android built-in geocoding functions which are served by Google, but remember that these do not work on devices which does not have Google Services (including Kindle, Nook etc)
 
 ## Providers
 Some third party free geocoding providers:
