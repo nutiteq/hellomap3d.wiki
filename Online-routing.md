@@ -1,18 +1,18 @@
 For online routing there are couple of backend implementations. CloudMade is based on XML response, MapQuest provides JSON data, which is much clearer to parse. All the backend servers provide their specific additional data, and somewhat different logics, so you probably want to modify these server API implementations.
 
 Both routing samples in AdvancedMap3D sources require that you click on two locations on map (start and end point), and it shows route as Line (click on line to see route lenght) and turn points as markers (click on marker shows turn instructions).
-
-== MapQuest Directions API
+ 
+## MapQuest Directions API
 
 ![MapQuest route sample in London](https://dl.dropboxusercontent.com/u/3573333/public_web/mapquest-route-land.png)
 See AdvancedMap3D sample app has **MapQuestRouteActivity**. 
-=== Listener
+### Listener
 
 1. Add **RouteMapEventListener** to MapView which follows map clicks, and provides events for first and second click on map.
 2. RouteActivity.setStartMarker(MapPos) is called for first click on map
 3. RouteActivity.setStopMarker(MapPos) and showRoute() are both called for the second click.
 
-== Route handling in Activity
+### Route handling in Activity
 
 1. Vector Layers are created and added to the map: one for route Line, and another for Markers (route start, end and waypoints)
 2. Activity implements **RouteActivity** interface
@@ -68,7 +68,7 @@ See AdvancedMap3D sample app has **MapQuestRouteActivity**.
     }
 ```
 
-== CloudMade routing API
+## CloudMade routing API
 
 General usage pattern is same as with MapQuest. See **CloudMadeRouteActivity.java** in AdvancedMap3D app. Important differences:
 
