@@ -125,7 +125,8 @@ After this, if you are lucky, you can start the application on your phone and it
 * Short overview of [[AdvancedLayers|other included layers]] 
 
 ## Routing
-* [[Offline routing]] - using Grasshopper open source library
+* [[Online routing]] using MapQuest Open API or CloudMade Routing API backends
+* [[Offline routing]] using Grasshopper open source library
 
 ## Geocoding
 * [[Online geocoding]] 
