@@ -7,8 +7,8 @@ This wiki is the guide to get started with [Nutiteq] (http://www.nutiteq.com/) A
 
 ##  SDK Downloads
 
-* [nutiteq-3dsdk-1.0.1R.jar](https://github.com/nutiteq/hellomap3d/raw/master/HelloMap3D/libs/nutiteq-3dsdk-1.0.1R.jar) - SDK
-* [nutiteq-3dsdk-1.0.1R_javadoc.zip](https://github.com/nutiteq/hellomap3d/blob/master/HelloMap3D/nutiteq-3dsdk-1.0.1R_javadoc.zip) - API Javadoc
+* [nutiteq-3d-sdk-2.1.0.jar]https://repository-nutiteq.forge.cloudbees.com/release/com/nutiteq/nutiteq-3d-sdk/2.1.0/nutiteq-3d-sdk-2.1.0.jar) - SDK
+* [nutiteq-3d-sdk-2.1.0-javadoc.jar](https://repository-nutiteq.forge.cloudbees.com/release/com/nutiteq/nutiteq-3d-sdk/2.1.0/nutiteq-3d-sdk-2.1.0-javadoc.jar) - API Javadoc
 * [Browse javadoc](http://nutiteq.github.com/hellomap3d/javadoc/)
 
 ### Development snapshots
