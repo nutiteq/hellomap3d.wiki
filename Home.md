@@ -118,6 +118,7 @@ After this, if you are lucky, you can start the application on your phone and it
 * [[Mapsforge layer]] - use [Mapsforge](http://code.google.com/p/mapsforge/) open source library to generate maps from offline vector data.
 * [[GDAL layer]] - use [GDAL library](http://www.gdal.org/) to read raster data from wide range of different data formats (e.g. GeoTIFF, BSB etc)
 * [[OGR layer]] - use [OGR library](http://www.gdal.org/ogr/) to read vector data from variety of file formats like ESRI Shapefiles, S-57, SDTS, Mapinfo mid/mif and TAB
+* [[Spatialite layer]] - SQLite-based offline data storage
 * [[Combined tile sources]] - combination of offline (packaged) map and online tiles
 * [[Offline map tiles]] - how to use offline maps with MBTiles, and other built-in source options
 * [[MapBox layer]] uses [MapBox](http://mapbox.com/) tiles with UTFGrid tooltips and legend
