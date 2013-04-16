@@ -4,6 +4,8 @@ There are following components:
 
 * Layer to add data easily to Nutiteq 3D SDK: [SpatialiteLayer.java](https://github.com/nutiteq/hellomap3d/blob/master/AdvancedMap3D/src/main/java/com/nutiteq/layers/vector/SpatialiteLayer.java)
 * Database helper class: [SpatialLiteDb.java](https://github.com/nutiteq/hellomap3d/blob/master/AdvancedMap3D/src/main/java/com/nutiteq/layers/vector/SpatialLiteDb.java) opens database, requests list of table spatial metadata and enables BBOX-based queries with projection transformations if needed
+* JNI Java wrapper for SQLite: [jsqlite package](https://github.com/nutiteq/hellomap3d/tree/master/AdvancedMap3D/src/main/java/jsqlite). Note it is different from Android built-in SQLite API.
+* Pre-built arm library **libproj.so**, should be in your project [libs/armeabi](https://github.com/nutiteq/hellomap3d/tree/master/AdvancedMap3D/libs/armeabi) folder. 
 
 Following code shows usage of the layer, with several tables in one view:
 
