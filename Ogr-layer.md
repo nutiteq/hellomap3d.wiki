@@ -47,3 +47,45 @@ Usage notes:
 ogrinfo buildings.shp -sql "CREATE SPATIAL INDEX ON buildings"
 ```
 * Review and customize Label creation function, currently it just lists all object attributes for debugging.
+* OGR supported drivers:
+```
+ESRI Shapefile
+MapInfo File
+UK .NTF
+SDTS
+TIGER
+S57
+DGN
+VRT
+REC
+Memory
+BNA
+CSV
+GML
+GPX
+KML
+GeoJSON
+GMT
+PCIDSK
+XPlane
+AVCBin
+AVCE00
+DXF
+Geoconcept
+GeoRSS
+GPSTrackMaker
+VFK
+PGDump
+GPSBabel
+SUA
+OpenAir
+PDS
+HTF
+AeronavFAA
+EDIGEO
+SVG
+Idrisi
+ARCGEN
+SEGUKOOA
+SEGY
+```
