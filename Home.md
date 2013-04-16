@@ -3,11 +3,9 @@
 
 ##  Introduction
 
-This is a simple guide to get started with [Nutiteq] (http://www.nutiteq.com/) Android 3D mapping SDK.
+This wiki is the guide to get started with [Nutiteq] (http://www.nutiteq.com/) Android 3D mapping SDK.
 
-If you upgrade from [Nutiteq Map API 1.x](http://www.nutiteq.com/map-api) then be ready that this 3D SDK has significantly different (cleaned up and simplified) API. Some old features may be not available in the new version.
-
-##  Downloads
+##  SDK Downloads
 
 * [nutiteq-3dsdk-1.0.1R.jar](https://github.com/nutiteq/hellomap3d/raw/master/HelloMap3D/libs/nutiteq-3dsdk-1.0.1R.jar) - SDK
 * [nutiteq-3dsdk-1.0.1R_javadoc.zip](https://github.com/nutiteq/hellomap3d/blob/master/HelloMap3D/nutiteq-3dsdk-1.0.1R_javadoc.zip) - API Javadoc
