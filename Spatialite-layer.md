@@ -6,6 +6,7 @@ There are following components:
 2. Pre-built arm library **libproj.so**, should be in your project [libs/armeabi](https://github.com/nutiteq/hellomap3d/tree/master/AdvancedMap3D/libs/armeabi) folder. 
 3. Layer to add data easily to Nutiteq 3D SDK: [SpatialiteLayer.java](https://github.com/nutiteq/hellomap3d/blob/master/AdvancedMap3D/src/main/java/com/nutiteq/layers/vector/SpatialiteLayer.java)
 4. Database helper class: [SpatialLiteDb.java](https://github.com/nutiteq/hellomap3d/blob/master/AdvancedMap3D/src/main/java/com/nutiteq/layers/vector/SpatialLiteDb.java) opens database, requests list of table spatial metadata and enables BBOX-based queries with projection transformations if needed
+5. Database file used in following sample code: [Romainan OSM dataset (284 MB)](https://www.dropbox.com/s/j4aahjo7whkzx2r/romania_sp3857.sqlite)
 
 Following code shows usage of the layer, with several tables in one view:
 
