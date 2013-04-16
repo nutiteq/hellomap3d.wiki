@@ -93,6 +93,9 @@ public class HelloMap3DActivity extends Activity {
 After this, if you are lucky, you can start the application on your phone and it should show map. Congratulations!
 
 ## Next steps
+
+A lot of of more advanced samples and map data layers are in AdvancedMap3D application, which is also in the same GIT repository as simple HelloMap.
+
 * [[BasicMarker|Add a clickable marker to map]] - Add a clickable marker to map
 * [[BasicEvents|Listen and handle map events]] - Get clicks on objects, map movement and drawings
 * [[GPSAnimation|Show animated GPS location]] - Show animated GPS location, size depends on accuracy
