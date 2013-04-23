@@ -66,6 +66,6 @@ When you click on map, then:
 4. puts the WebView to map tooltip label.
 5. handles click on label to open URL from the tooltip
 
-The AdvancedMap3D has **MapBoxMapActivity** which uses a sample map, as bundled with TileMill  [TileMill](http://mapbox.com/tilemill/).
+The AdvancedMap3D has **MapBoxMapActivity** which uses a sample map, as bundled with [TileMill](http://mapbox.com/tilemill/).
 
 ![MapBox sample](https://dl.dropbox.com/u/3573333/public_web/mapbox-sample.png)
