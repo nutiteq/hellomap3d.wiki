@@ -1,6 +1,6 @@
 [MapBox](http://mapbox.com) enables easily add fast beautiful maps to your sites and apps. With Nutiteq Android SDK it will be even more beautiful.
 
-Basic MapBox usage is very simple: you just use TMSMapLayer, and modify URL based on your account and map IDs. Something like:
+Basic MapBox usage is very simple: you just use TMSMapLayer, and modify URL based on your account and map IDs. Note that following example URL is watermarked, you should create your own account and your own layer for official use. But it is ok to use the example to get up and running.
 ```java
  // use global OSM from MapBox
  mapBaseLayer = new TMSMapLayer(new EPSG3857(), 0, 8, 12, 
@@ -10,7 +10,7 @@ Basic MapBox usage is very simple: you just use TMSMapLayer, and modify URL base
 
  // and/or add my tiles as overlay
  mapLayer = new TMSMapLayer(new EPSG3857(), 0, 8, 13,
-   "http://api.tiles.mapbox.com/v3/"+account+"."+map+"/", "/", ".png");
+   "http://a.tiles.mapbox.com/v3/"+account+"."+map+"/", "/", ".png");
  mapView.getLayers().addLayer(mapLayer);
 ```
 
