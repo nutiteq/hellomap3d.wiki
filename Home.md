@@ -128,7 +128,7 @@ A lot of of more advanced samples and map data layers are in AdvancedMap3D appli
 
 ## Routing
 * [[Online routing]] using MapQuest Open API or CloudMade Routing API backends
-* [[Offline routing]] using Grasshopper open source library
+* [[Offline routing]] using Graphhopper open source library
 
 ## Geocoding
 * [[Online geocoding]] 
