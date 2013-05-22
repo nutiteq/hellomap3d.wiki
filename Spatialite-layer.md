@@ -62,5 +62,5 @@ Following code shows usage of the layer, with several tables in one view:
 
 ```
 
-<img src="https://dl.dropboxusercontent.com/u/3573333/public_web/spatialite-romaniaosm.png" alt="Drawing" height="600px"/> 
+<img src="https://dl.dropboxusercontent.com/u/3573333/public_web/spatialite-romaniaosm.png" alt="Drawing" height="600px"/> &nbsp;
 <img src="https://dl.dropboxusercontent.com/u/3573333/public_web/spatialite-italydata-3d.png" alt="Drawing" height="600px"/>
