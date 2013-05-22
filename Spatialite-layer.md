@@ -1,12 +1,12 @@
-AdvancedMap3D includes pre-compiled version of [Spatialite](https://www.gaia-gis.it/fossil/libspatialite/home) (version 3.0) 
+AdvancedMap3D includes pre-compiled version of [Spatialite](https://www.gaia-gis.it/fossil/libspatialite/home) (version 3.0) native library.
 
-There are following components:
+Spatialite requires following components:
 
-1. JNI Java wrapper for SQLite: [jsqlite package](https://github.com/nutiteq/hellomap3d/tree/master/AdvancedMap3D/src/main/java/jsqlite). Note it is different from Android built-in SQLite API.
+1. JNI Java wrapper for SQLite: [jsqlite package](https://github.com/nutiteq/hellomap3d/tree/master/AdvancedMap3D/src/main/java/jsqlite). Note that the API is different from Android built-in SQLite API.
 2. Pre-built arm library **libproj.so**, should be in your project [libs/armeabi](https://github.com/nutiteq/hellomap3d/tree/master/AdvancedMap3D/libs/armeabi) folder. 
-3. Layer to add data easily to Nutiteq 3D SDK: [SpatialiteLayer.java](https://github.com/nutiteq/hellomap3d/blob/master/AdvancedMap3D/src/main/java/com/nutiteq/layers/vector/SpatialiteLayer.java)
+3. VectorLayer for Nutiteq 3D SDK: [SpatialiteLayer.java](https://github.com/nutiteq/hellomap3d/blob/master/AdvancedMap3D/src/main/java/com/nutiteq/layers/vector/SpatialiteLayer.java)
 4. Database helper class: [SpatialLiteDb.java](https://github.com/nutiteq/hellomap3d/blob/master/AdvancedMap3D/src/main/java/com/nutiteq/layers/vector/SpatialLiteDb.java) opens database, requests list of table spatial metadata and enables BBOX-based queries with projection transformations if needed
-5. Database file used in following sample code: [Romainan OSM dataset (284 MB)](https://www.dropbox.com/s/j4aahjo7whkzx2r/romania_sp3857.sqlite)
+5. Database file used in following sample code: [Romainan OSM dataset (284 MB)](https://www.dropbox.com/s/j4aahjo7whkzx2r/romania_sp3857.sqlite), or Italian sample database with different projection [test-2.3.sqlite (8 MB)](https://dl.dropboxusercontent.com/u/3573333/public_web/test-2.3.sqlite).
 
 Following code shows usage of the layer, with several tables in one view:
 
@@ -16,11 +16,13 @@ Following code shows usage of the layer, with several tables in one view:
 
         // open database connection, query metadata
         SpatialLiteDb spatialLite = new SpatialLiteDb(dbPath);
-        Vector<DBLayer> dbMetaData = spatialLite.qrySpatialLayerMetadata();
+        Map<String, DBLayer> dbMetaData = spatialLite.qrySpatialLayerMetadata();
 
         // print spatial tables, their geometry columns
-        for (DBLayer dbLayer : dbMetaData) {
-           Log.debug("layer: "+dbLayer.table+" "+dbLayer.type+" geom:"+dbLayer.geomColumn);
+       for (String layerKey : dbMetaData.keySet()) {
+            DBLayer layer = dbMetaData.get(layerKey);
+            Log.debug("layer: " + layer.table + " " + layer.type + " geom:"
+                    + layer.geomColumn+ " SRID:"+layer.srid);
         }
 
         // define styles for all 3 object types: point, line and polygon
