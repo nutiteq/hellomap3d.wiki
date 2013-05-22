@@ -61,4 +61,6 @@ Following code shows usage of the layer, with several tables in one view:
         mapView.getLayers().addLayer(spatialiteLayerPoly);
 
 ```
-![Spatialite database layers with Romanian OSM data](https://dl.dropboxusercontent.com/u/3573333/public_web/spatialite-romaniaosm.png)
+
+<img src="https://dl.dropboxusercontent.com/u/3573333/public_web/spatialite-romaniaosm.png" alt="Drawing" height="600px"/> 
+<img src="https://dl.dropboxusercontent.com/u/3573333/public_web/spatialite-italydata-3d.png" alt="Drawing" height="600px"/>
