@@ -61,7 +61,7 @@ Following code shows usage of the layer, with several tables in one view:
                 "GEOMETRY", new String[]{"name"}, 500, null, null, polygonStyleSet);
 
         // define pixels and screen width for automatic polygon/line simplification in database level
-        spatialiteLayer.setAutoSimplify(2,screenWidth);
+        spatialiteLayerPoly.setAutoSimplify(2,screenWidth);
 
         mapView.getLayers().addLayer(spatialiteLayerPoly);
 
