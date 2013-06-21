@@ -12,5 +12,6 @@ Application code:
         Polygon3DOSMLayer osm3dLayer = new Polygon3DOSMLayer(new EPSG3857(), 0.500f, 200, polygon3DStyleSet);
         mapView.getLayers().addLayer(osm3dLayer);
 ```
+![OSM in Coburg, Germany](https://dl.dropboxusercontent.com/u/3573333/public_web/building3droofshapes_coburg.png)
 
 ![OSM with Petronas Towers](https://dl.dropbox.com/u/3573333/public_web/osm_petronas2.png)
