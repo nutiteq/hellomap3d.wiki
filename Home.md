@@ -106,6 +106,7 @@ A lot of of more advanced samples and map data layers are in AdvancedMap3D appli
 * [[VectorObjects]] - Add lines, polygons and points to map
 * [[Map calculations]] - screen to geo, geo to screen etc
 * Take look to JavaDoc package found in root of sample application project. Check out MapView methods first of all, then Options and different Geometries which require Style definitions.
+* [[Upgrading from Nutiteq MGMaps SDK 1.x|Upgrade-from-SDK-1x]]
 
 ## 3D specific
 * [[Polygon3D is simplest object to get started with 3D world|Polygons-with-3D-height]]
