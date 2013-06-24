@@ -116,7 +116,7 @@ A lot of of more advanced samples and map data layers are in AdvancedMap3D appli
 * [[Single manipulatable 3D model on map]] load and show a small car
  
 ## Map Layers
-* [Tile sources](Tile-Sources) - select base map, streets or satellites based on terms and needs
+* [[Tile Sources]] - select base map, streets or satellites based on terms and needs
 * [[CustomMarkerLayer|Custom Vector layer with Markers]] - sample custom layer with Marker objects. Data is loaded on-line, based on tiles (so it is cacheable in both server and client side).
 * [[WMS map layer]] - useful for GIS people. It requests WMS map by tiles, so you can have server-side caching in addition to client caching (which is done for tiles anyway).
 * [[Mapsforge layer]] - use [Mapsforge](http://code.google.com/p/mapsforge/) open source library to generate maps from offline vector data.
