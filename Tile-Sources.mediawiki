@@ -10,7 +10,7 @@ You can use following sources of map tiles:
 |<i> mapView.getLayers().setBaseLayer(new TMSMapLayer(new EPSG3857(), 0, 20, 0,
                 "http://a.tile.openstreetmap.org/", "/", ".png"));
 </i>
-|<img src="http://b.tile.openstreetmap.org/15/5241/12661.png"/>
+|<a href="http://b.tile.openstreetmap.org/15/5241/12661.png"><img src="http://b.tile.openstreetmap.org/15/5241/12661.png"/></a>
 |Free for limited use. See <a href="http://wiki.openstreetmap.org/wiki/Tile_usage_policy">tile usage policy</a>.
 |-
 |<a href="http://developer.mapquest.com/web/products/open/map">MapQuest Open Tiles</a>
