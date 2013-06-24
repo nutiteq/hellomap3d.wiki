@@ -2,6 +2,8 @@ Following are some typical code samples compared in old SDK and new.
 
 ## Init of map
 
+Old SDK had two objects: _BasicMapComponent_ which handled map-specific things, and Android-specific _MapView_, which is higher level container for BasicMapComponent. In the new API there is just **MapView** which has all the map control features. To MapView you can add **Layers**, one of them is set as **Base Layer** , and you can add many overlay layers if needed. Typical overlay layers **MarkerLayer**s to show locations, and you can have also GeometryLayers with Points, Lines and Polygons, or RasterLayers with half-transparent raster info, or even 3D model Layers.
+
 **a) Old SDK:**
 ```java
 // 1. define object
@@ -151,3 +153,13 @@ To use a marker for user location you need to create a MarkerLayer with a Marker
         this.userPlace.setMapPos(mapPos);
     }
 ```
+
+## Routing service
+
+New SDK does not have Services in the core part, like routing and geocoding. However, there are similar implementations in AdvancedMap3D project. See https://github.com/nutiteq/hellomap3d/wiki#routing section of the Wiki main page for online (CloudMade and MapQuest) and offline (Graphhopper) route samples.
+
+## Map Listeners
+
+Old SDK had several listeners: OnMapElementListener, MapListener, PlaceListener etc. New SDK has it combined to single MapListener, which has similar methods like **elementClicked** (instead of onVectorElementClicked), **onLabelClicked**, also **onMapMoved** etc. See https://github.com/nutiteq/hellomap3d/wiki/Listen-and-handle-map-events for basic sample.
+
+
