@@ -17,23 +17,23 @@ You can use following sources of map tiles:
 |<i> mapView.getLayers().setBaseLayer(new TMSMapLayer(new EPSG3857(), 0, 20, 1,
                 "http://otile1.mqcdn.com/tiles/1.0.0/osm/", "/", ".png"));
 </i>
-|<a href="http://otile1.mqcdn.com/tiles/1.0.0/map/15/5240/12661.jpg"><img width="256" height="256" align="left" style="margin: 0px 20px;" src="http://otile1.mqcdn.com/tiles/1.0.0/map/15/5240/12661.jpg" alt=""></a>
+|<a href="http://otile1.mqcdn.com/tiles/1.0.0/map/15/5240/12661.jpg"><img src="http://otile1.mqcdn.com/tiles/1.0.0/map/15/5240/12661.jpg"/></a>
 |Free. Please place “Tiles Courtesy of MapQuest ” on your page, or in the copyright area of the map and link the word “MapQuest” to http://www.mapquest.com. 
 |-
 |<a href="http://developer.mapquest.com/web/products/open/map">MapQuest Open Aerial</a>
 |<i> mapView.getLayers().setBaseLayer(new TMSMapLayer(new EPSG3857(), 0, 11, 1,
                 "http://otile1.mqcdn.com/tiles/1.0.0/sat/", "/", ".png"));
 </i>
-|<a href="http://otile1.mqcdn.com/tiles/1.0.0/sat/1/0/0.png"><img width="256" height="256" align="left" style="margin: 0px 20px;" src="http://otile1.mqcdn.com/tiles/1.0.0/sat/1/0/0.png" alt=""></a>
+|<a href="http://otile1.mqcdn.com/tiles/1.0.0/sat/1/0/0.png"><img width="256" height="256" align="left" style="margin: 0px 20px;" src="http://otile1.mqcdn.com/tiles/1.0.0/sat/1/0/0.png" alt=""/></a>
 |Free, but limited number of zooms. Please place “Tiles Courtesy of MapQuest ” on your page, or in the copyright area of the map and link the word “MapQuest” to http://www.mapquest.com. 
 |-
 |Microsoft Bing Maps
 |<i>mapView.getLayers().setBaseLayer(new QuadKeyLayer(this.proj, 0, 19, 4, "http://ecn.t3.tiles.virtualearth.net/tiles/r",".png?g=1&mkt=en-US&shading=hill&n=z"));</i>
-|<a href="http://ecn.t3.tiles.virtualearth.net/tiles/r1202.png?g=1&mkt=en-US&shading=hill&n=z"><img width="256" height="256" align="left" style="margin: 0px 20px;" src="http://ecn.t3.tiles.virtualearth.net/tiles/r1202.png?g=1&mkt=en-US&shading=hill&n=z" alt=""></a>
+|<a href="http://ecn.t3.tiles.virtualearth.net/tiles/r1202.png?g=1&mkt=en-US&shading=hill&n=z"><img width="256" height="256" align="left" style="margin: 0px 20px;" src="http://ecn.t3.tiles.virtualearth.net/tiles/r1202.png?g=1&mkt=en-US&shading=hill&n=z" alt=""/></a>
 |<a href="http://www.microsoft.com/maps/product/terms.html">Commercial terms of Bing Maps API</a>. Must use <a href="http://msdn.microsoft.com/en-us/library/ff701716.aspx">Get Imagery Metadata Bing Service </a> to get supported URL parameters. 
 |-
 |Microsoft Bing Aerials
 |<i>mapView.getLayers().setBaseLayer(new QuadKeyLayer(this.proj, 0, 19, 5, "http://ecn.t3.tiles.virtualearth.net/tiles/a",".jpeg?g=1&mkt=en-US"));</i>
-|<a href="http://ecn.t3.tiles.virtualearth.net/tiles/a032010110123333.jpeg?g=1&mkt=en-US"><img width="256" height="256" align="left" style="margin: 0px 20px;" src="http://ecn.t3.tiles.virtualearth.net/tiles/a032010110123333.jpeg?g=1&mkt=en-US" alt=""></a>
+|<a href="http://ecn.t3.tiles.virtualearth.net/tiles/a032010110123333.jpeg?g=1&mkt=en-US"><img width="256" height="256" align="left" style="margin: 0px 20px;" src="http://ecn.t3.tiles.virtualearth.net/tiles/a032010110123333.jpeg?g=1&mkt=en-US" alt=""/></a>
 |<a href="http://www.microsoft.com/maps/product/terms.html">Commercial terms of Bing Maps API</a>. Must use <a href="http://msdn.microsoft.com/en-us/library/ff701716.aspx">Get Imagery Metadata Bing Service </a> to get supported URL parameters.
 |}
