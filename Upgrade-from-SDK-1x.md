@@ -88,3 +88,37 @@ Note that it has some new features, so there is more code
         this.theMap.startMapping();
 ```
 
+## Set base map
+
+a) Old SDK:
+```java
+    //  Three TYPES OF MAPS
+    public void setMapOnLine() {
+        this.getTheMap().setMap(new CloudMade(this.cloudMadeApiKey, "", 256, 1)); 
+    }
+    public void setMapOnBoard() {
+        this.getTheMap().setMap(new JaredOpenStreetMap(new StringCopyright("CC-By-SA by OpenStreetMap"), "/res/raw/", 256, 12, 15));
+    }
+    //  Additionale map for the new app
+    public void setMapTerrain() {
+        this.getTheMap().setMap(new GoogleStaticMap("dummy", 256, 0, 19, GoogleStaticMap.IMAGE_FORMAT_PNG_32, GoogleStaticMap.MAP_TYPE_TERRAIN, true)); 
+    }
+```
+
+b) New SDK:
+```java
+   public void setMapOnLine() {
+        this.theMap.getLayers().setBaseLayer(new TMSMapLayer(this.proj, 0, 20, 11,
+                "http://b.tile.cloudmade.com/8ee2a50541944fb9bcedded5165f09d9/1/256/", "/", ".png"));
+
+    }
+    public void setMapOnBoard() {
+        this.theMap.getLayers().setBaseLayer(new PackagedMapLayer(this.proj, 0, 4, 14, "t", this));
+
+    }
+    //  Here Bing maps is used. Google Static Maps TOS does not allow to use it outside web browser.
+    public void setMapTerrain() {
+        this.theMap.getLayers().setBaseLayer(new QuadKeyLayer(this.proj, 0, 19, 13, "http://ecn.t3.tiles.virtualearth.net/tiles/r",".png?g=1&mkt=en-US&shading=hill&n=z"));
+    }
+```
+
