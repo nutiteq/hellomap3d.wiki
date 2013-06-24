@@ -49,3 +49,7 @@ You can use following sources of map tiles:
 |<a href="http://ecn.t3.tiles.virtualearth.net/tiles/a032010110123333.jpeg?g=1&mkt=en-US"><img width="256" height="256" align="left" style="margin: 0px 20px;" src="http://ecn.t3.tiles.virtualearth.net/tiles/a032010110123333.jpeg?g=1&mkt=en-US" alt=""/></a>
 |<a href="http://www.microsoft.com/maps/product/terms.html">Commercial terms of Bing Maps API</a>. Must use <a href="http://msdn.microsoft.com/en-us/library/ff701716.aspx">Get Imagery Metadata Bing Service </a> to get supported URL parameters.
 |}
+
+==References==
+
+* [http://wiki.openstreetmap.org/wiki/TMS OSM Wiki TMS page]
