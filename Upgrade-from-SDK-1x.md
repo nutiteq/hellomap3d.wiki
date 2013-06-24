@@ -2,7 +2,7 @@ Following are some typical code samples compared in old SDK and new.
 
 ## Init of map
 
-Old SDK had two objects: _BasicMapComponent_ which handled map-specific things, and Android-specific _MapView_, which is higher level container for BasicMapComponent. In the new API there is just **MapView** which has all the map control features. To MapView you can add **Layers**, one of them is set as **Base Layer** , and you can add many overlay layers if needed. Typical overlay layers **MarkerLayer**s to show locations, and you can have also GeometryLayers with Points, Lines and Polygons, or RasterLayers with half-transparent raster info, or even 3D model Layers.
+Old SDK had two objects: _BasicMapComponent_ which handled map-specific things, and Android-specific _MapView_, which is higher level container for BasicMapComponent. In the new API there is just **MapView** which has all the map control features. 
 
 **a) Old SDK:**
 ```java
@@ -123,6 +123,9 @@ b) New SDK:
         this.theMap.getLayers().setBaseLayer(new QuadKeyLayer(this.proj, 0, 19, 13, "http://ecn.t3.tiles.virtualearth.net/tiles/r",".png?g=1&mkt=en-US&shading=hill&n=z"));
     }
 ```
+## Layers
+
+In old SDK objects were added to BasicMapComponent. In new SDK the information is organized to **Layers**. One of them defined as **Base Layer** which is mandatory. You can add other Layers to this, typical overlay layers **MarkerLayers** to show locations, and you can have also GeometryLayers with Points, Lines and Polygons, or RasterLayers with half-transparent raster info, or even 3D model Layers. So instead of adding objects to MapView you need to add a Layer to MapView and add your objects there.
 
 ## GPS Location
 
@@ -161,5 +164,4 @@ New SDK does not have Services in the core part, like routing and geocoding. How
 ## Map Listeners
 
 Old SDK had several listeners: OnMapElementListener, MapListener, PlaceListener etc. New SDK has it combined to single MapListener, which has similar methods like **elementClicked** (instead of onVectorElementClicked), **onLabelClicked**, also **onMapMoved** etc. See https://github.com/nutiteq/hellomap3d/wiki/Listen-and-handle-map-events for basic sample.
-
 
