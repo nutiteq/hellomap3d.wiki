@@ -157,7 +157,7 @@ To use a marker for user location you need to create a MarkerLayer with a Marker
     }
 ```
 
-## Routing service
+## Routing and Geocoding services
 
 New SDK does not have Services in the core part, like routing and geocoding. However, there are similar implementations in AdvancedMap3D project. See https://github.com/nutiteq/hellomap3d/wiki#routing section of the Wiki main page for online (CloudMade and MapQuest) and offline (Graphhopper) route samples.
 
