@@ -14,9 +14,15 @@ You can use following sources of map tiles:
 |Free for limited use. See <a href="http://wiki.openstreetmap.org/wiki/Tile_usage_policy">tile usage policy</a>.
 |-
 |<a href="http://www.mapbox.com">MapBox Streets</a>
-|<i> mapView.getLayers().setBaseLayer(new MapBoxMapLayer(new EPSG3857(), 0, 19, 333, "YOUR_ACCOUNT", "map-YOUR_ID"));
+|<i> mapView.getLayers().setBaseLayer(new MapBoxMapLayer(new EPSG3857(), 0, 19, 333, "nutiteq", "map-j6a1wkx0"));
 </i>
 |<a href="http://api.tiles.mapbox.com/v3/nutiteq.map-j6a1wkx0/14/8801/5373.png"><img src="http://api.tiles.mapbox.com/v3/nutiteq.map-j6a1wkx0/14/8801/5373.png"/></a>
+|Commercial service. <a href="http://www.mapbox.com">Create your map</a> to use own account and map IDs.
+|-
+|<a href="http://www.mapbox.com">MapBox Satellite</a>
+|<i> mapView.getLayers().setBaseLayer(new MapBoxMapLayer(new EPSG3857(), 0, 19, 334, "nutiteq", "map-f0sfyluv"));
+</i>
+|<a href="http://api.tiles.mapbox.com/v3/nutiteq.map-f0sfyluv/17/65490/43588.png"><img src="http://api.tiles.mapbox.com/v3/nutiteq.map-f0sfyluv/17/65490/43588.png"/></a>
 |Commercial service. <a href="http://www.mapbox.com">Create your map</a> to use own account and map IDs.
 |-
 |<a href="http://developer.mapquest.com/web/products/open/map">MapQuest Open Tiles</a>
