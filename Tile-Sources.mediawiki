@@ -35,10 +35,5 @@ You can use following sources of map tiles:
 |Microsoft Bing Aerials
 |<i>mapView.getLayers().setBaseLayer(new QuadKeyLayer(this.proj, 0, 19, 5, "http://ecn.t3.tiles.virtualearth.net/tiles/a",".jpeg?g=1&mkt=en-US"));</i>
 |<img width="256" height="256" align="left" style="margin: 0px 20px;" src="http://ecn.t3.tiles.virtualearth.net/tiles/a032010110123333.jpeg?g=1&mkt=en-US" alt="">
-|<a href="http://www.microsoft.com/maps/product/terms.html">Commercial terms of Bing Maps API</a>. Must use <a href="http://msdn.microsoft.com/en-us/library/ff701716.aspx">Get Imagery Metadata Bing Service </a> to get supported URL parameters. 
-|-
-|Butter
-|1
-|5.00
-|3.00
+|<a href="http://www.microsoft.com/maps/product/terms.html">Commercial terms of Bing Maps API</a>. Must use <a href="http://msdn.microsoft.com/en-us/library/ff701716.aspx">Get Imagery Metadata Bing Service </a> to get supported URL parameters.
 |}
