@@ -124,11 +124,12 @@ b) New SDK:
 
 ## GPS Location
 
-For animated GPS location see https://github.com/nutiteq/hellomap3d/wiki/Show-animated-gps-location
+* The new SDK does not have own location listener or service anymore, so you should use directly standard Android location API.
+* For animated GPS location see https://github.com/nutiteq/hellomap3d/wiki/Show-animated-gps-location
+* Instead of Place we have Marker for general clickable location markers.
 
-To use a marker for user location you need to create a MarkerLayer with a Marker, and then can change Marker position. Marker position is mutable, so no need to create new one.
+To use a marker for user location you need to create a MarkerLayer with a Marker, and then can change Marker position. Marker position is mutable, so no need to create new one. See following sample:
 
-New SDK sample:
 ```java
 // call this once
     private void initMarkerLayer(){
