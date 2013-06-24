@@ -137,6 +137,8 @@ To use a marker for user location you need to create a MarkerLayer with a Marker
 
 ```java
 // call this once
+   private Marker userPlace;
+
     private void initMarkerLayer(){
         Bitmap olMarker = UnscaledBitmapLoader.decodeResource(getResources(), R.drawable.olmarker);
         MarkerStyle markerStyle = MarkerStyle.builder().setBitmap(olMarker).setSize(0.2f).setColor(Color.WHITE).build();
