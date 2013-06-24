@@ -142,3 +142,8 @@ A lot of of more advanced samples and map data layers are in AdvancedMap3D appli
 ## General notes
 * All resource images should be prepared as square with size of power of 2 to be compatible with maximum number of devices: 8x8, 16x16,32x32 etc. Some functions do fix (resize) the image automatically, but not all (yet).
 * Testing with emulator. To run the app you need latest (4.x) emulator ABI, and make sure that "GPU Emulation" feature is turned on (it is off by default). Note that Android Emulator still does not support multi-touch gestures, so we suggest to use real device for testing.
+* To turn on SDK logging add these lines to beginning of your onCreate():
+```java
+        Log.enableAll();
+        Log.setTag("mymapapp");
+```
