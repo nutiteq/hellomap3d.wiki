@@ -15,7 +15,7 @@ You can use following sources of map tiles:
 |-
 |<a href="http://www.mapbox.com">MapBox Streets</a>
 |<i> mapView.getLayers().setBaseLayer(new MapBoxMapLayer(new EPSG3857(), 0, 19, 333,
-//				"YOUR_ACCOUNT", "map-YOUR_ID"));
+				"YOUR_ACCOUNT", "map-YOUR_ID"));
 </i>
 |<a href="http://api.tiles.mapbox.com/v3/nutiteq.map-j6a1wkx0/14/8801/5373.png"><img src="http://api.tiles.mapbox.com/v3/nutiteq.map-j6a1wkx0/14/8801/5373.png"/></a>
 |Commercial service. <a href="http://www.mapbox.com">Create your map</a> to use own account and map IDs.
