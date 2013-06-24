@@ -6,15 +6,29 @@ You can use following sources of map tiles:
 ! Sample
 ! Terms
 |-
-|<a href="http://developer.mapquest.com/web/products/open/map">MapQuest Open Tiles</a>
+|<a href="http://www.osm.org">OpenStreetMap Mapnik tiles</a>
 |<i> mapView.getLayers().setBaseLayer(new TMSMapLayer(new EPSG3857(), 0, 20, 0,
+                "http://a.tile.openstreetmap.org/", "/", ".png"));
+</i>
+|<img width="256" height="256" align="left" style="margin: 0px 20px;" src="http://b.tile.openstreetmap.org/15/5241/12661.png" alt="">
+|Free for limited use. See <a href="http://wiki.openstreetmap.org/wiki/Tile_usage_policy">tile usage policy</a>.
+|-
+|<a href="http://developer.mapquest.com/web/products/open/map">MapQuest Open Tiles</a>
+|<i> mapView.getLayers().setBaseLayer(new TMSMapLayer(new EPSG3857(), 0, 20, 1,
                 "http://otile1.mqcdn.com/tiles/1.0.0/osm/", "/", ".png"));
 </i>
 |<img width="256" height="256" align="left" style="margin: 0px 20px;" src="http://otile1.mqcdn.com/tiles/1.0.0/map/15/5240/12661.jpg" alt="">
 |Free. Please place “Tiles Courtesy of MapQuest ” on your page, or in the copyright area of the map and link the word “MapQuest” to http://www.mapquest.com. 
 |-
+|<a href="http://developer.mapquest.com/web/products/open/map">MapQuest Open Aerial</a>
+|<i> mapView.getLayers().setBaseLayer(new TMSMapLayer(new EPSG3857(), 0, 11, 1,
+                "http://otile1.mqcdn.com/tiles/1.0.0/sat/", "/", ".png"));
+</i>
+|<img width="256" height="256" align="left" style="margin: 0px 20px;" src="http://otile1.mqcdn.com/tiles/1.0.0/sat/1/0/0.png" alt="">
+|Free. Please place “Tiles Courtesy of MapQuest ” on your page, or in the copyright area of the map and link the word “MapQuest” to http://www.mapquest.com. 
+|-
 |Microsoft Bing Maps
-|<i>mapView.getLayers().setBaseLayer(new QuadKeyLayer(this.proj, 0, 19, 2, "http://ecn.t3.tiles.virtualearth.net/tiles/r",".png?g=1&mkt=en-US&shading=hill&n=z"));</i>
+|<i>mapView.getLayers().setBaseLayer(new QuadKeyLayer(this.proj, 0, 19, 4, "http://ecn.t3.tiles.virtualearth.net/tiles/r",".png?g=1&mkt=en-US&shading=hill&n=z"));</i>
 |<img width="256" height="256" align="left" style="margin: 0px 20px;" src="http://ecn.t3.tiles.virtualearth.net/tiles/r1202.png?g=1&mkt=en-US&shading=hill&n=z" alt="">
 |<a href="http://www.microsoft.com/maps/product/terms.html">Commercial terms of Bing Maps API</a>. Must use <a href="http://msdn.microsoft.com/en-us/library/ff701716.aspx">Get Imagery Metadata Bing Service </a> to get supported URL parameters. 
 |-
