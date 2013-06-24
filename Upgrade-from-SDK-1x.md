@@ -122,3 +122,31 @@ b) New SDK:
     }
 ```
 
+## GPS Location
+
+For animated GPS location see https://github.com/nutiteq/hellomap3d/wiki/Show-animated-gps-location
+
+To use a marker for user location you need to create a MarkerLayer with a Marker, and then can change Marker position. Marker position is mutable, so no need to create new one.
+
+New SDK sample:
+```java
+// call this once
+    private void initMarkerLayer(){
+        Bitmap olMarker = UnscaledBitmapLoader.decodeResource(getResources(), R.drawable.olmarker);
+        MarkerStyle markerStyle = MarkerStyle.builder().setBitmap(olMarker).setSize(0.2f).setColor(Color.WHITE).build();
+        // define label what is shown when you click on marker
+        Label markerLabel = new DefaultLabel("Tu sei qui!");
+        MapPos markerLocation = this.proj.fromWgs84(0,0);
+        this.userPlace = new Marker(markerLocation, markerLabel, markerStyle, null);
+        MarkerLayer markerLayer = new MarkerLayer(this.proj);
+        this.theMap.getLayers().addLayer(markerLayer);
+        markerLayer.add(this.userPlace);
+    }
+
+  // Called when a new location is found by the network location provider.
+  public void onLocationChanged(Location location) {
+        MapPos mapPos = this.proj.fromWgs84(location.getLongitude(), location.getLatitude());
+        this.theMap.setFocusPoint(mapPos, 500);
+        this.userPlace.setMapPos(mapPos);
+    }
+```
