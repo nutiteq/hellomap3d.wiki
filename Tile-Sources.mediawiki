@@ -53,3 +53,4 @@ You can use following sources of map tiles:
 ==References==
 
 * [http://wiki.openstreetmap.org/wiki/TMS OSM Wiki TMS page]
+* [http://wiki.openstreetmap.org/wiki/Featured_tiles OSM Featured tiles]
