@@ -1,0 +1,21 @@
+You can use following sources of map tiles:
+
+{|
+! align="left"| Source
+! Code
+! Terms
+|-
+|<a href="http://developer.mapquest.com/web/products/open/map">MapQuest Open Tiles</a>
+|<i> mapView.getLayers().setBaseLayer(new TMSMapLayer(new EPSG3857(), 0, 20, 0,
+                "http://otile1.mqcdn.com/tiles/1.0.0/osm/", "/", ".png"));
+</i>
+|Free. Please place “Tiles Courtesy of MapQuest ” on your page, or in the copyright area of the map and link the word “MapQuest” to http://www.mapquest.com. 
+|-
+|Bread
+|4
+|3.00
+|-
+|Butter
+|1
+|5.00
+|}
