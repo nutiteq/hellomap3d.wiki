@@ -10,13 +10,13 @@ You can use following sources of map tiles:
 |<i> mapView.getLayers().setBaseLayer(new TMSMapLayer(new EPSG3857(), 0, 20, 0,
                 "http://otile1.mqcdn.com/tiles/1.0.0/osm/", "/", ".png"));
 </i>
-|<img src="http://otile1.mqcdn.com/tiles/1.0.0/map/15/5240/12661.jpg"/>
+|<img width="256" height="256" align="left" style="margin: 0px 20px;" src="http://otile1.mqcdn.com/tiles/1.0.0/map/15/5240/12661.jpg" alt="">
 |Free. Please place “Tiles Courtesy of MapQuest ” on your page, or in the copyright area of the map and link the word “MapQuest” to http://www.mapquest.com. 
 |-
-|Bread
-|4
-|3.00
-|3.00
+|Microsoft Live Maps
+|<i>mapView.getLayers().setBaseLayer(new QuadKeyLayer(this.proj, 0, 19, 2, "http://ecn.t3.tiles.virtualearth.net/tiles/r",".png?g=1&mkt=en-US&shading=hill&n=z"));</i>
+|<img width="256" height="256" align="left" style="margin: 0px 20px;" src="http://ecn.t3.tiles.virtualearth.net/tiles/r1202.png?g=1&mkt=en-US&shading=hill&n=z" alt="">
+|Commercial, must use <a href="http://msdn.microsoft.com/en-us/library/ff701716.aspx">Get Imagery Metadata Bing Service </a> to get supported URL parameters. 
 |-
 |Butter
 |1
