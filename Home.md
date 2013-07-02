@@ -24,6 +24,11 @@ This wiki is the guide to get started with [Nutiteq] (http://www.nutiteq.com/) A
 * Basic knowledge about Android app development
 * GIT client running and basic usage knowledge
 
+## Discussions and support
+
+* Community support and discussions: email to nutiteq-dev@googlegroups.com or use [web forum](https://groups.google.com/forum/#!forum/nutiteq-dev)
+* Professional developer support: contact sales@nutiteq.com
+
 ##  Try it out right away
 Clone this project, compile it with Android SDK and run it on Android device (not emulator). It has basic map viewing and required 3rd party libraries included.
 
