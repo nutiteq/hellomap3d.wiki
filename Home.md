@@ -149,3 +149,30 @@ A lot of of more advanced samples and map data layers are in AdvancedMap3D appli
         Log.enableAll();
         Log.setTag("mymapapp");
 ```
+
+## License
+
+All the code in this project is free under MIT license. 
+
+There are following license options for Nutiteq SDK core:
+
+* Development and commercial evaluation usage - free. Just download and use.
+* Usage for OpenStreetMap applications - free. The terms.
+* Commercial license. Request nutiteq@nutiteq.com for details.
+
+Following third party open source software is used / required:
+
+a) in the core SDK library:
+
+* JavaProj - Apache License 2.0 http://sourceforge.net/projects/jproj4/
+* SLF4J logging framework - MIT-style license http://www.slf4j.org/license.html
+* Poly2tri - New BSD License http://code.google.com/p/poly2tri/
+* Google Protobuf - in 3D model layers only
+
+b) in layers project:
+* Sourceforge (MIT license) - in Sourceforge layer
+* GDAL/OGR (free non-viral license) - in GDAL and OGR layers
+* JTS (LGPL) - in OSM 3D Online layer
+* Graphhopper - in Offline routing sample
+* JMustache - in MapBox and MBTiles samples
+* GSON - in WFSLayer
