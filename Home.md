@@ -157,7 +157,7 @@ All the code in this project is free under MIT license.
 There are following license options for Nutiteq SDK core:
 
 * Development and commercial evaluation usage - free. Just download and use.
-* Usage for OpenStreetMap applications - free. The terms.
+* Usage for OpenStreetMap applications - free according to [[Free-openstreetmap-license]]
 * Commercial license. Request nutiteq@nutiteq.com for details.
 
 Following third party open source software is used / required:
