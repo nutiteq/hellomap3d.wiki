@@ -8,12 +8,12 @@ There are several sample app Activities for data editing:
 
 ## Basic usage
 
-### Create view 
+### 1. Create view 
 Instead of MapView use EditableMapView
 ### Configure view 
 Configure map settings and base layer (usually a raster layer), as in usual app.
 
-### Add editable layer. 
+### 2. Add editable layer
 
 AdvancedMap has two sample implementations: _EditableCartoDbVectorLayer_ and _EditableSpatialiteLayer_. You can create own layer implementations, see next chapter about this.
 
@@ -33,7 +33,7 @@ AdvancedMap has two sample implementations: _EditableCartoDbVectorLayer_ and _Ed
 
 A difference from CartoDB is that Spatialite implementation creates SQL commands itself, based on metadata in the file itself, and given parameters. 
 
-### Define EditableMapView.EditEventListener
+### 3. Define EditableMapView.EditEventListener
 
 This is specific listener for number of editing events. You may want to implement there:
 
@@ -43,15 +43,15 @@ This is specific listener for number of editing events. You may want to implemen
 * onElementSelected/onElementDeselected - update UI for specific element types
 * onDragStart/onDrag/onDragEnd - actions, perhaps also UI updates during dragging. No need to save here, onElementChanged will called also after drag
 
-### Add editing controls (optional)
+### 4. Add editing controls (optional)
 
 Unless your editor is just for single object, then you probably want UI controls (on-screen buttons) to have some editing functions: add new object, delete, save, undo/redo, save changes. The visibility and state of the objects could change based on current editing and object selection state, what you get from EditEventListener events.
 
 ## Editable Vector Layer
 
-Requirements for editable vector layer implementation:
+Minimum requirements editable vector layer implementation:
 
 1. extend EditableGeometryDbLayer
-1. Implement data read method: queryElements to get data
-1. Implement data persistence methods: insertElement, updateElement, deleteElement for to your storage
-1. 
+1. Implement data read methods: queryElements to get data, and getDataExtent to get extent
+1. Implement data write methods: insertElement, updateElement, deleteElement for to your storage
+1. Implement some additional methods: cloneUserData, createLabel
