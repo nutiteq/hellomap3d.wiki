@@ -50,6 +50,12 @@ Unless your editor is just for single object, then you probably want UI controls
 
 The samples include also undo/redo functions, and a stack to keep object state stack for this. There is also object property editor, which enables to change object name.
 
+### 6. Customize editor overlay layer (optional)
+
+Editable view uses special overlay layer for displaying control points that can be dragged around. It is possible to customize the styles of the control points. OverlayLayerStyle provides 3 styles for control points in different states: normal control points, virtual control points and active (dragged) control points. By default, small half-transparent circles are used, but any other bitmap can be used also.
+
+Overlay layer is created/removed dynamically by EditableMapView object. It is important to always call EditableMapView.stopMapping when Activity receives onStop event - otherwise the duplicate overlay layers can be created after device orientation changes.
+
 ## Create editable Vector Layer
 
 Minimum requirements editable vector layer implementation:
@@ -58,9 +64,3 @@ Minimum requirements editable vector layer implementation:
 1. Implement data read methods: queryElements to get data, and getDataExtent to get extent
 1. Implement data write methods: insertElement, updateElement, deleteElement for to your storage
 1. Implement some additional methods: cloneUserData, createLabel
-
-### 6. Customize editor overlay layer (optional)
-
-Editable view uses special overlay layer for displaying control points that can be dragged around. It is possible to customize the styles of the control points. OverlayLayerStyle provides 3 styles for control points in different states: normal control points, virtual control points and active (dragged) control points. By default, small half-transparent circles are used, but any other bitmap can be used also.
-
-Overlay layer is created/removed dynamically by EditableMapView object. It is important to always call EditableMapView.stopMapping when Activity receives onStop event - otherwise the duplicate overlay layers can be created after device orientation changes.
