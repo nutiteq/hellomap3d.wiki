@@ -1,4 +1,4 @@
-# Introduction
+## Introduction
 AdvancedMap project has **com.nutiteq.editable.EditableMapView** class, which is extension of MapView for interactivity on map. Specifically it has logics of editing of vector elements: points, markers, lines, polygons. It is done in top of core SDK with no special functions or changes in the core or MapView itself.
 
 There are several sample app Activities for data editing:
@@ -6,7 +6,7 @@ There are several sample app Activities for data editing:
 * [EditableCartoDbMapActivity.java](https://github.com/nutiteq/hellomap3d/blob/master/AdvancedMap3D/src/main/java/com/nutiteq/advancedmap/EditableCartoDbMapActivity.java) - edit data in CartoDB table, using their online API. Sample is with some Nutiteq test tables.
 * [EditableSpatialiteMapActivity.java](https://github.com/nutiteq/hellomap3d/blob/master/AdvancedMap3D/src/main/java/com/nutiteq/advancedmap/EditableSpatialiteMapActivity.java) - select Spatialite file, one table from it, and edit the data. This is sample for offline editing.
 
-# Basic usage
+## Basic usage
 
 1. Instead of MapView use EditableMapView
 1. Configure map settings and base layer (usually a raster layer), as in usual app.
@@ -38,5 +38,5 @@ A difference from CartoDB is that Spatialite implementation creates SQL commands
 
 1. Add editing controls (optional, but suggested). You probably want UI controls (on-screen buttons) to have some editing functions: add new object, delete, save, undo/redo, save changes. The visibility and state of the objects could change based on current editing and object selection state, what you get from EditEventListener events.
 
-# Editable Vector Layer
+## Editable Vector Layer
 
