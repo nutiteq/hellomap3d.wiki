@@ -61,6 +61,6 @@ Minimum requirements editable vector layer implementation:
 
 ### 6. Customize editor overlay layer (optional)
 
-Editable view uses special overlay layer for displaying control points that can be dragged around. It is possible to customize the styles of the control points. OverlayStyle provides 3 styles for control points in different states: normal control points, virtual control points and active (dragged) control points. By default, small half-transparent circles are used, but any other bitmap can be used also.
+Editable view uses special overlay layer for displaying control points that can be dragged around. It is possible to customize the styles of the control points. OverlayLayerStyle provides 3 styles for control points in different states: normal control points, virtual control points and active (dragged) control points. By default, small half-transparent circles are used, but any other bitmap can be used also.
 
 Overlay layer is created/removed dynamically by EditableMapView object. It is important to always call EditableMapView.stopMapping when Activity receives onStop event - otherwise the duplicate overlay layers can be created after device orientation changes.
