@@ -8,9 +8,14 @@ There are several sample app Activities for data editing:
 
 ## Basic usage
 
-1. Instead of MapView use EditableMapView
-1. Configure map settings and base layer (usually a raster layer), as in usual app.
-1. Add editable layer. AdvancedMap has two implementations: _EditableCartoDbVectorLayer_ and _EditableSpatialiteLayer_, more details what is special about editable vector layer see the next chapter.
+### Create view 
+Instead of MapView use EditableMapView
+### Configure view 
+Configure map settings and base layer (usually a raster layer), as in usual app.
+
+### Add editable layer. 
+
+AdvancedMap has two sample implementations: _EditableCartoDbVectorLayer_ and _EditableSpatialiteLayer_. You can create own layer implementations, see next chapter about this.
 
 **EditableCartoDbVectorLayer** takes several special arguments: 
 
@@ -28,7 +33,9 @@ There are several sample app Activities for data editing:
 
 A difference from CartoDB is that Spatialite implementation creates SQL commands itself, based on metadata in the file itself, and given parameters. 
 
-1. Define editor listener _EditableMapView.EditEventListener_. This is specific listener for number of editing events. You may want to implement there:
+### Define EditableMapView.EditEventListener
+
+This is specific listener for number of editing events. You may want to implement there:
 
 * snapElementVertex - snap to another element vertex
 * onElementChanged - save element change to the layer storage
@@ -36,7 +43,15 @@ A difference from CartoDB is that Spatialite implementation creates SQL commands
 * onElementSelected/onElementDeselected - update UI for specific element types
 * onDragStart/onDrag/onDragEnd - actions, perhaps also UI updates during dragging. No need to save here, onElementChanged will called also after drag
 
-1. Add editing controls (optional, but suggested). You probably want UI controls (on-screen buttons) to have some editing functions: add new object, delete, save, undo/redo, save changes. The visibility and state of the objects could change based on current editing and object selection state, what you get from EditEventListener events.
+### Add editing controls (optional)
+
+Unless your editor is just for single object, then you probably want UI controls (on-screen buttons) to have some editing functions: add new object, delete, save, undo/redo, save changes. The visibility and state of the objects could change based on current editing and object selection state, what you get from EditEventListener events.
 
 ## Editable Vector Layer
 
+Requirements for editable vector layer implementation:
+
+1. extend EditableGeometryDbLayer
+1. Implement data read method: queryElements to get data
+1. Implement data persistence methods: insertElement, updateElement, deleteElement for to your storage
+1. 
