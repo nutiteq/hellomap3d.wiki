@@ -39,8 +39,8 @@ A difference from CartoDB is that Spatialite implementation creates SQL commands
 This is specific listener for number of editing events. Add it to EditableMapView. You may want to implement there:
 
 * snapElementVertex - snap to another element vertex
-* onElementChanged - save element change to the layer storage
-* onElementDeleted - save deletion to the storage
+* onElementChanged - mark element as changed (or save to data source)
+* onElementDeleted - remove element from the layer
 * onElementSelected/onElementDeselected - update UI for specific element types
 * onDragStart/onDrag/onDragEnd - actions, perhaps also UI updates during dragging. No need to save here, onElementChanged will called also after drag
 
