@@ -174,7 +174,7 @@ a) in the core SDK library:
 * Poly2tri - New BSD License http://code.google.com/p/poly2tri/
 * Google Protobuf - in 3D model layers only
 
-b) in layers project:
+b) in HelloMap3D/AdvancedMap layers:
 * Sourceforge (MIT license) - in Sourceforge layer
 * GDAL/OGR (free non-viral license) - in GDAL and OGR layers
 * JTS (LGPL) - in OSM 3D Online layer
