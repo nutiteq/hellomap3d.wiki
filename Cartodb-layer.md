@@ -46,4 +46,4 @@ http://{account}.cartodb.com/tiles/{table_name}/{z}/{x}/{y}.png, therefore addin
 
 ![Screenshot with demo data](https://dl.dropbox.com/u/3573333/public_web/cartodb_screen.png)
 
-* You can even have **editing of CartoDB layer** - see [[Editable MapView]]
+* You can even have **update of CartoDB layer** - insert, modify and delete object geometries. See [[Editable MapView]] for details
