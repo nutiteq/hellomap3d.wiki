@@ -38,6 +38,8 @@ There are two elements in this label: title and description. You should set incr
 ```java
    LabelStyle labelStyle = 
       LabelStyle.builder()
+             .setEdgePadding(24)
+             .setLinePadding(12)
              .setTitleFont(Typeface.create("Arial", Typeface.BOLD), 32)
              .setDescriptionFont(Typeface.create("Arial", Typeface.NORMAL), 32)
              .build();
@@ -49,12 +51,16 @@ There are two elements in this label: title and description. You should set incr
 
 In your case you may want to adjust the size based on real DPI, or use sample [from this stackoverflow question](http://stackoverflow.com/questions/3061930/how-to-set-unit-for-paint-settextsize), knowing that setTextSize is used from Paint.
 
-Of course you may want to increase size of markers also
-
 The result:
 
 ![adjusted font in Label](https://dl.dropboxusercontent.com/u/3573333/public_web/dpilabel.png)
 
 ### Text sizes
 
-For vector texts on map there is simply texts size parameter in _TextStyle .setSize(),_ so you may want to adjust it based on DPI.
+For vector texts on map there is simply texts size parameter _TextStyle.setSize(),_ so you may want to adjust it based on DPI.
+
+### Marker sizes
+
+To set Marker size use _MarkerStyle.setSize()_ parameter. This size is in OpenGL units, not in pixels, and one size should remain quite same for different resolution screens, something between 0.5 and 1.0 should work fine. You may want to adjust this size based on physical screen size, not DPI, so it is smaller on small screens where too big screen portion would be taken otherwise.
+
+Use higher resolution images, at least 64x64 pixels, so it looks good on XXHDPI screen also. We suggest to use **UnscaledBitmapLoader.decodeResource()** method, as in code samples to avoid Android builder to downscale the image.
