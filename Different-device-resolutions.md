@@ -20,7 +20,7 @@ Nutiteq SDK has special method to enforce loading lower zoom (therefore lower re
 Result:
 
 <a href="https://dl.dropboxusercontent.com/u/3573333/public_web/dpiadjustmap.png">
-![DPI adjusted map](https://dl.dropboxusercontent.com/u/3573333/public_web/dpiadjustmap_small.png)
+![DPI adjusted map](https://dl.dropboxusercontent.com/u/3573333/public_web/dpiadjustmap%20copy.png)
 </a>
 
 
