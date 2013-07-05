@@ -16,3 +16,4 @@ Application code:
 
 ![OSM in San Francisco](https://dl.dropboxusercontent.com/u/3573333/public_web/building3droofshapes_sf.png)
 
+![OSM 3D Petronas towers](https://dl.dropboxusercontent.com/u/3573333/public_web/osm3d_petronas.png)
