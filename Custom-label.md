@@ -1,5 +1,5 @@
 ### Customize DefaultLabel
-DefaultLabel takes LabelStyle object as third parameter. Some sample code which customizes description part of the label:
+DefaultLabel takes LabelStyle object as third parameter. Here is customized description of the label:
 
 ```java
         label = new DefaultLabel("Title","This is\nmulti-line\ndescription",
