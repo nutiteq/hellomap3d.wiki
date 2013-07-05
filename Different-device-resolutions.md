@@ -8,7 +8,7 @@ Most tile sources is that their texts and other styles are designed based on web
 ![Default map with XXHDPI device](https://dl.dropboxusercontent.com/u/3573333/public_web/noadjustmap%20copy.png)
 </a>
 
-Nutiteq SDK has special method to enforce loading lower zoom (therefore lower resolution) tiles, but you need to turn it on with following code:
+Nutiteq SDK has special method _mapView.getOptions().setTileZoomLevelBias()_ to enforce loading lower zoom (therefore lower resolution) tiles, but you need to turn it on with following code:
 ```java
     DisplayMetrics metrics = new DisplayMetrics();
     getWindowManager().getDefaultDisplay().getMetrics(metrics);
