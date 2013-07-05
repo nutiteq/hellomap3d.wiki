@@ -53,7 +53,7 @@ Of course you may want to increase size of markers also
 
 The result:
 
-![https://dl.dropboxusercontent.com/u/3573333/public_web/dpilabel.png](adjusted font in Label)
+![adjusted font in Label](https://dl.dropboxusercontent.com/u/3573333/public_web/dpilabel.png)
 
 ### Text sizes
 
