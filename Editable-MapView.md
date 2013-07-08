@@ -6,6 +6,9 @@ There are several sample app Activities for data editing:
 * [EditableCartoDbMapActivity.java](https://github.com/nutiteq/hellomap3d/blob/master/AdvancedMap3D/src/main/java/com/nutiteq/advancedmap/EditableCartoDbMapActivity.java) - edit data in CartoDB table, using their online API. Sample is with some Nutiteq test tables.
 * [EditableSpatialiteMapActivity.java](https://github.com/nutiteq/hellomap3d/blob/master/AdvancedMap3D/src/main/java/com/nutiteq/advancedmap/EditableSpatialiteMapActivity.java) - select Spatialite file, one table from it, and edit the data. This is sample for offline editing.
 
+<a href="http://vimeo.com/69880880">![Editing video sample](https://dl.dropboxusercontent.com/u/3573333/public_web/vimeo_editview.png)</a>
+
+
 ## Basic usage
 
 ### 1. Create view 
