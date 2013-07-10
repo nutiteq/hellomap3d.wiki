@@ -81,8 +81,8 @@ You can use following sources of map tiles:
 |<i> mapView.getLayers().setBaseLayer(new TMSMapLayer(new EPSG3857(), 0, 18, 6,
                 "http://a.tile2.opencyclemap.org/transport/", "/", ".png"));
 </i>
-|<a href="http://[abc].tile2.opencyclemap.org/transport/13/4092/2719.png"><img width="256" height="256" align="left" style="margin: 0px 20px;" src="http://[abc].tile2.opencyclemap.org/transport/13/4092/2719.png" alt=""/></a>
-| © <a href="http://www.opencyclemap.org">OpenCycleMap</a>
+|<a href="http://a.tile2.opencyclemap.org/transport/13/4092/2719.png"><img width="256" height="256" align="left" style="margin: 0px 20px;" src="http://a.tile2.opencyclemap.org/transport/13/4092/2719.png" alt=""/></a>
+| Free to use. Source: <a href="http://www.thunderforest.com/transport/">Thunderforest</a>
 |}
 
 ==References==
