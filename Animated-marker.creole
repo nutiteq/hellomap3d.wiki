@@ -40,7 +40,7 @@ There are multiple options to animate map elements. One of the common cases is t
 Interpolated keyframe animations need a bit more work. The following snippet animates marker from one location to another. It uses PropertyValuesHolder and ObjectAnimator classes that came with API Level 11. For older Android versions, support library can be used from http://nineoldandroids.com/
 
 ```java
-		// Define start and end keyframes
+        // Define start and end keyframes
         MapPos markerLocation0 = proj.fromWgs84(24.5f, 58.3f);
         MapPos markerLocation1 = proj.fromWgs84(15.5f, 67.3f);
         Keyframe[] markerLocationKeyframes = new Keyframe[] { Keyframe.ofObject(0.0f, markerLocation0), Keyframe.ofObject(1.0f, markerLocation1) };
