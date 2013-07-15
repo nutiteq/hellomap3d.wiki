@@ -23,7 +23,7 @@ There are multiple options to animate map elements. One of the common cases is t
           public void run() {
             // Loop through all marker styles at roughly 60 frames per second
             while (counter < markerStyles.size()) {
-              BasicMapActivity.this.runOnUiThread(new Runnable() {
+              mapActivity.runOnUiThread(new Runnable() {
                 @Override
                 public void run() {
                   marker.setStyle(markerStyles.get(counter));
