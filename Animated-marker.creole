@@ -2,7 +2,8 @@ There are multiple options to animate map elements. One of the common cases is t
 
 ```java
 
-        // Create marker styles. Each style has different size, but any other parameter (color, bitmap, etc) can be animated likewise
+        // Create marker styles. Each style has different size,
+        // but any other parameter (color, bitmap, etc) can be animated likewise
         Bitmap pointMarker = UnscaledBitmapLoader.decodeResource(getResources(), R.drawable.olmarker);
         MarkerStyle.Builder<?> markerStyleBuilder = MarkerStyle.builder().setBitmap(pointMarker).setColor(Color.WHITE);
         final List<MarkerStyle> markerStyles = new ArrayList<MarkerStyle>();
