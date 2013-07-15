@@ -43,7 +43,10 @@ Interpolated keyframe animations need a bit more work. The following snippet ani
         // Define start and end keyframes
         MapPos markerLocation0 = proj.fromWgs84(24.5f, 58.3f);
         MapPos markerLocation1 = proj.fromWgs84(15.5f, 67.3f);
-        Keyframe[] markerLocationKeyframes = new Keyframe[] { Keyframe.ofObject(0.0f, markerLocation0), Keyframe.ofObject(1.0f, markerLocation1) };
+        Keyframe[] markerLocationKeyframes = new Keyframe[] {
+          Keyframe.ofObject(0.0f, markerLocation0),
+          Keyframe.ofObject(1.0f, markerLocation1)
+        };
         
         // Create property values holder for "mapPos" property and set custom evaluator for MapPos type
         PropertyValuesHolder markerLocationPVHolder = PropertyValuesHolder.ofKeyframe("mapPos", markerLocationKeyframes);
