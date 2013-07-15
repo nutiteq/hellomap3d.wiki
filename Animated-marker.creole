@@ -1,4 +1,4 @@
-There are multiple options to animate map elements. One of the common cases is to animate markers when they are added to the map. The following code builds list of different marker styles and then steps through these styles at 60 frames per second:
+There are multiple options to animate map elements. One of the common cases is to animate marker style (this includes color, size, bitmap) when added to the map. The following code builds list of different marker styles and then steps through these styles at 60 frames per second:
 
 ```java
 
