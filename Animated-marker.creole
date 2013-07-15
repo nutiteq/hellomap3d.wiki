@@ -1,0 +1,37 @@
+There are multiple options to animate map elements. One of the common cases is to animate markers when they are added to the map. The following code builds list of different marker styles and then steps through these styles at 60 frames per second:
+
+```java
+
+        // Create marker styles. Each style has different size, but any other parameter (color, bitmap, etc) can be animated likewise
+        Bitmap pointMarker = UnscaledBitmapLoader.decodeResource(getResources(), R.drawable.olmarker);
+        MarkerStyle.Builder<?> markerStyleBuilder = MarkerStyle.builder().setBitmap(pointMarker).setColor(Color.WHITE);
+        final List<MarkerStyle> markerStyles = new ArrayList<MarkerStyle>();
+        for (int i = 0; i < 100; i++) {
+          markerStyles.add(markerStyleBuilder.setSize(i * 0.005f).build());
+        }
+
+        // Create marker
+        MapPos markerLocation = proj.fromWgs84(24.5f, 58.3f);
+        final Marker marker = new Marker(markerLocation, markerLabel, markerStyles.get(0), null);
+        markerLayer.add(marker);
+
+        // Start marker animation
+        new Thread() {
+          int counter = 0;
+
+          public void run() {
+            // Loop through all marker styles at roughly 60 frames per second
+            while (counter < markerStyles.size()) {
+              BasicMapActivity.this.runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                  marker.setStyle(markerStyles.get(counter));
+                }
+              });
+              try {
+                Thread.sleep(1000 / 60); // target 60fps
+              } catch (InterruptedException e) { }
+              counter++;
+            }
+          }
+```
