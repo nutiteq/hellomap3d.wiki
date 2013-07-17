@@ -1,4 +1,4 @@
-There are multiple options to animate map elements: using a Thread which changes values, or Android Animators where you can use built-in effects like bounding. Here are two samples showing both methods.
+There are multiple options to animate map elements: using a Thread which changes values, or Android Animators where you can use built-in effects like bounding. Here are two samples showing both methods with Markers, but you can use similar methods for other map elements (Lines, Polygons, Points, Texts) as well.
 
 ## Style animation
 
