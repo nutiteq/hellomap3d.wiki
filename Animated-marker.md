@@ -1,4 +1,8 @@
-There are multiple options to animate map elements. One of the common cases is to animate marker style (this includes color, size, bitmap) when added to the map. The following code builds list of different marker styles and then steps through these styles at 60 frames per second:
+There are multiple options to animate map elements. 
+
+## Style animation
+
+One of the common cases is to animate marker style (this includes color, size, bitmap) when added to the map. The following code builds list of different marker styles and then steps through these styles at 60 frames per second:
 
 ```java
 
@@ -35,7 +39,11 @@ There are multiple options to animate map elements. One of the common cases is t
               counter++;
             }
           }
+        }.start();
 ```
+
+
+## Location animation
 
 It is also possible to use interpolated keyframe animations. The following snippet moves marker from one location to another. It uses PropertyValuesHolder and ObjectAnimator classes that came with API Level 11 (Android 3.0). For older Android versions, support library is available from http://nineoldandroids.com/
 
