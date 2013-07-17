@@ -1,4 +1,4 @@
-There are multiple options to animate map elements. 
+There are multiple options to animate map elements: using a Thread which changes values, or Android Animators where you can use built-in effects like bounding. Here are two samples showing both methods.
 
 ## Style animation
 
@@ -69,5 +69,7 @@ It is also possible to use interpolated keyframe animations. The following snipp
         // Create object animator for the marker using marker PVH and start the animation 
         ObjectAnimator animator = ObjectAnimator.ofPropertyValuesHolder(marker, markerLocationPVHolder);
         animator.setDuration(2000); // duration 2000ms
+        // Make it to bounce
+        animator.setInterpolator(new BounceInterpolator());
         animator.start();
 ```
