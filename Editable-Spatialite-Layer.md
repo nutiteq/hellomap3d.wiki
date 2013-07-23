@@ -14,12 +14,12 @@ This layer uses **custom SQLite native library**, not Android built-in SQLite wh
 
 Core code snippets - replace ALL_CAPS constants with your values:
 ```java
-    // create stylesets. You may need just one of them
+    // 1. create stylesets. You may need just one of them
     PointStyle pointStyle = PointStyle.builder().setColor(Color.GREEN).setSize(0.2f).build();
     LineStyle lineStyle = LineStyle.builder().setWidth(0.1f).setColor(Color.BLUE).build();
     PolygonStyle polygonStyle = PolygonStyle.builder().setColor(Color.BLUE | Color.GREEN).build();
 
-    // define data source parameters
+    // 2. define data source parameters
     String dbPath = "YOUR_DB_FILE_PATH";
     String tableName = "YOUR_TABLE_TO_BE_EDITED";
     String geomColumn = "YOUR_GEOMETRY_COLUMN_NAME";
@@ -28,14 +28,14 @@ Core code snippets - replace ALL_CAPS constants with your values:
     // here if more than 500 objects are in given view, then these will be hidden, until user zooms in enough
     int maxObjects = 500;
 
-    // create editable layer. 
+    // 3. create editable layer. 
     dbEditableLayer = new EditableSpatialiteLayer(new EPSG3857(), dbPath, tableName,
     		geomColumn, userDataColumns, maxObjects, new StyleSet<PointStyle>(pointStyle), 
     		new StyleSet<LineStyle>(lineStyle), 
     		new StyleSet<PolygonStyle>(polygonStyle), this);
     mapView.getLayers().addLayer(dbEditableLayer);
 
-    // It is often useful to zoom map automatically to data extent
+    // 4. It is often useful to zoom map automatically to data extent
     Envelope extent = dbEditableLayer.getDataExtent();
     mapView.setBoundingBox(new Bounds(extent.minX, extent.maxY, extent.maxX, extent.minY), false);
 
