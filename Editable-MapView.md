@@ -3,8 +3,10 @@ AdvancedMap project has **com.nutiteq.editable.EditableMapView** class, which is
 
 There are several sample app Activities for data editing:
 
-* [[Editable CartoDB Layer]] - edit data in CartoDB table, using their online API. Sample is with some Nutiteq test tables.
-* [[Editable Spatialite Layer]] -  select Spatialite file, one table from it, and edit the data. This is sample for offline editing.
+* **Editable CartoDB** - edit data in CartoDB table, using their online API. Sample is with some Nutiteq test tables.
+* **Editable Spatialite**-  select Spatialite file, one table from it, and edit the data. This is sample for offline editing.
+
+Basic editing logics for polygons, lines and points is same for both, see following video:
 
 <a href="http://vimeo.com/69880880">![Editing video sample](https://dl.dropboxusercontent.com/u/3573333/public_web/vimeo_editview.png)</a>
 
