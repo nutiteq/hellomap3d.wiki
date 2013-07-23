@@ -9,6 +9,8 @@ DefaultLabel takes LabelStyle object as third parameter. Here is customized desc
                     .build());
 ```
 
+See also [[Different device resolutions]] how to reconfigure Labels and other display parameters based on device DPI.
+
 
 ### Create own custom label
 You can also create completely new Label: extend abstract class Label, write own code to drawMarkerLabel() method, and use this.
