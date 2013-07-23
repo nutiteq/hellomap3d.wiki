@@ -107,6 +107,7 @@ A lot of of more advanced samples and map data layers are in AdvancedMap3D appli
 * [[BasicConfiguration|Set MapView options]] - caching and other options for smoother UX
 * [[HandleFlip|Handle device orientation change]], so map view is not reset
 * Setting [[Constraints]] to map manipulation (zoom, area, tilt, rotation)
+* [[Different device resolutions]] - how to handle huge variation of DPI on Android
 * [[VectorObjects]] - Add lines, polygons and points to map
 * [[Animated marker]] - animate markers, or any other objects on map
 * [[Map calculations]] - screen to geo, geo to screen etc
