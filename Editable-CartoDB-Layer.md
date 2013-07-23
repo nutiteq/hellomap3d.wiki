@@ -10,10 +10,10 @@ See [[Editable MapView]] for general steps of editable MapView and editable laye
 Core code snippets - replace ALL_CAPS constants with your values :
 ```java
 // 1. Add base layer from CartoDB tile API. 
-//   You can also use MapBox, MapQuest or any other base map source here.
-    TMSMapLayer cartoDbTileLayer = new TMSMapLayer(mapView.getLayers().getBaseProjection(), 0, 19, 15,
+//   You can also use MapBox, MapQuest or any other base map source
+      TMSMapLayer cartoDbTileLayer = new TMSMapLayer(mapView.getLayers().getBaseProjection(), 0, 19, 15,
          "http://YOUR_CARTODB_ACCOUNT.cartodb.com/tiles/YOUR_BASEMAP_TABLE/", "/", ".png");
-    mapView.getLayers().setBaseLayer(cartoDbTileLayer);
+      mapView.getLayers().setBaseLayer(cartoDbTileLayer);
 
 // 2. Define styles for displayed objects. You could use just one of the 3 styles
 
@@ -36,22 +36,22 @@ Core code snippets - replace ALL_CAPS constants with your values :
 
 
 // 3. Add editable vector layer. 
-		String table = "YOUR_TABLE_TO_BE_EDITED";
-		String account = "YOUR_CARTODB_ACCOUNT";
-		String apiKey = "YOUR_ACCOUNT_API_KEY";
-                // probably no need to configure below
-		String querySql  = "SELECT cartodb_id, the_geom_webmercator, name FROM "+table+" WHERE the_geom_webmercator && ST_SetSRID('BOX3D(!bbox!)'::box3d, 3857)";
-		String insertSql = "INSERT INTO "+table+" (the_geom) VALUES(ST_Transform(!geom!, 4326)) RETURNING cartodb_id";
-		String updateSql = "UPDATE "+table+" SET the_geom=ST_Transform(!geom!, 4326), name=!name! WHERE cartodb_id=!id!";
-		String deleteSql = "DELETE FROM "+table+" WHERE cartodb_id=!id!";
+      String table = "YOUR_TABLE_TO_BE_EDITED";
+      String account = "YOUR_CARTODB_ACCOUNT";
+      String apiKey = "YOUR_ACCOUNT_API_KEY";
+      // probably no need to configure below
+      String querySql  = "SELECT cartodb_id, the_geom_webmercator, name FROM "+table+" WHERE the_geom_webmercator && ST_SetSRID('BOX3D(!bbox!)'::box3d, 3857)";
+      String insertSql = "INSERT INTO "+table+" (the_geom) VALUES(ST_Transform(!geom!, 4326)) RETURNING cartodb_id";
+      String updateSql = "UPDATE "+table+" SET the_geom=ST_Transform(!geom!, 4326), name=!name! WHERE cartodb_id=!id!";
+      String deleteSql = "DELETE FROM "+table+" WHERE cartodb_id=!id!";
 
-		EditableCartoDbVectorLayer cartoDbLayer = new EditableCartoDbVectorLayer(mapView.getLayers().getBaseProjection(), account, apiKey, querySql, insertSql, updateSql, deleteSql, multiGeometry, pointStyleSet, lineStyleSet, polygonStyleSet, this);
-		mapView.getLayers().addLayer(cartoDbLayer);
+      EditableCartoDbVectorLayer cartoDbLayer = new EditableCartoDbVectorLayer(mapView.getLayers().getBaseProjection(), account, apiKey, querySql, insertSql, updateSql, deleteSql, multiGeometry, pointStyleSet, lineStyleSet, polygonStyleSet, this);
+      mapView.getLayers().addLayer(cartoDbLayer);
 
 // 4. Save data.
 // This is normally called from a UI event/button, and must run in separate thread (perhaps as AsyncTask)
 
-    cartoDbLayer.saveChanges();
+      cartoDbLayer.saveChanges();
 
 ```
 
