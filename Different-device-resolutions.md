@@ -16,7 +16,8 @@ Nutiteq SDK has special method _mapView.getOptions().setTileZoomLevelBias()_ to 
 
     // you may want to adjust multipliers based on your tile source
     // default adjustment is 0.0, use -1.0 to get tiles from 1 zoom level down, 1.0 for one zoom up.
-    float adjustment = (1.0f - ((float)dpi / (float) DisplayMetrics.DENSITY_DEFAULT)) / 2.0f; 
+    // following is equal to  -log2(dpi / Base_DPI). For Base we use HIGH as it seems to give good results
+    float adjustment = (float) - (Math.log(dpi / DisplayMetrics.DENSITY_HIGH) / Math.log(2));
     Log.debug("adjust DPI = "+dpi+" as zoom adjustment = "+adjustment);
     mapView.getOptions().setTileZoomLevelBias(adjustment);
 ```
