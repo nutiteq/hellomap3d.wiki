@@ -148,7 +148,9 @@ A lot of of more advanced samples and map data layers are in AdvancedMap3D appli
 * [[Use View for Label]] - how to add view to map which looks like a balloon label.
 
 ## Editing
-* [[Editable MapView]] - how to use Spatialite and CartoDB editing, or create own one
+* [[Editable MapView]] - how to create editable layers for vector editing. See this first.
+  *  [[Editable CartoDB Layer]]  - specifics for CartoDB online editing
+  *  [[Editable Spatialite Layer]] - specifics for Spatialite offline editing
 
 ## General notes
 * All resource images should be prepared as square with size of power of 2 to be compatible with maximum number of devices: 8x8, 16x16,32x32 etc. Some functions do fix (resize) the image automatically, but not all (yet).
