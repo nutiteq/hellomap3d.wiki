@@ -19,7 +19,7 @@ Core code snippets - replace ALL_CAPS constants with your values:
     LineStyle lineStyle = LineStyle.builder().setWidth(0.1f).setColor(Color.BLUE).build();
     PolygonStyle polygonStyle = PolygonStyle.builder().setColor(Color.BLUE | Color.GREEN).build();
 
-    // find out which table and geometry column to be opened - here it comes from earlier UI interaction steps
+    // define data source parameters
     String dbPath = "YOUR_DB_FILE_PATH";
     String tableName = "YOUR_TABLE_TO_BE_EDITED";
     String geomColumn = "YOUR_GEOMETRY_COLUMN_NAME";
