@@ -9,7 +9,7 @@ See [[Editable MapView]] for general steps of editable MapView and editable laye
 
 This layer uses **custom SQLite native library**, not Android built-in SQLite which does not support spatial operations. Following steps are needed to install this to your project:
 
-1. copy _libs/<architecture>/libjsqlite.so_ file from AdvancedMap3D project to your project, same folder. Usually armeabi is the only architecture you need, but there are also mips and x86 builds.
+1. copy _libs/ARCHITECTURE/libjsqlite.so_ file from AdvancedMap3D project to your project, same folder. Usually armeabi is the only architecture you need, but there are also mips and x86 builds.
 2. copy all _src/test/java/jsqlite_ .java files to your project source folder
 
 Core code snippets - replace ALL_CAPS constants with your values:
