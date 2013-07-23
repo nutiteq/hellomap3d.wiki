@@ -3,13 +3,12 @@ AdvancedMap project has **com.nutiteq.editable.EditableMapView** class, which is
 
 There are several sample app Activities for data editing:
 
-* [EditableCartoDbMapActivity.java](https://github.com/nutiteq/hellomap3d/blob/master/AdvancedMap3D/src/main/java/com/nutiteq/advancedmap/EditableCartoDbMapActivity.java) - edit data in CartoDB table, using their online API. Sample is with some Nutiteq test tables.
-* [EditableSpatialiteMapActivity.java](https://github.com/nutiteq/hellomap3d/blob/master/AdvancedMap3D/src/main/java/com/nutiteq/advancedmap/EditableSpatialiteMapActivity.java) - select Spatialite file, one table from it, and edit the data. This is sample for offline editing.
+* [[Editable CartoDB Layer]] - edit data in CartoDB table, using their online API. Sample is with some Nutiteq test tables.
+* [[Editable Spatialite Layer]] -  select Spatialite file, one table from it, and edit the data. This is sample for offline editing.
 
 <a href="http://vimeo.com/69880880">![Editing video sample](https://dl.dropboxusercontent.com/u/3573333/public_web/vimeo_editview.png)</a>
 
-
-## Basic usage
+## General editable Layer usage steps
 
 ### 1. Create view 
 Instead of MapView use EditableMapView
@@ -19,23 +18,7 @@ Configure map settings and base layer (usually a raster layer), as in usual app.
 
 ### 3. Add editable layer
 
-AdvancedMap has two ready-made sample implementations: _EditableCartoDbVectorLayer_ and _EditableSpatialiteLayer_. You can create own layer implementations, see next chapter about this.
-
-**EditableCartoDbVectorLayer** takes several special arguments: 
-
-* Your CartoDB account data (account name and key)
-* SQL templates for select, insert, update and delete. Most probably you need to care about table name there only, otherwise it is same as in sample code. But you can add here extra logic, like updating several tables with one update, add PostGIS functions etc.
-* Styles for all used geometry types
-* Multigeometry - saves data as MULTI* elements. Note that Nutiteq SDK does not keep multipolygon/line elements, during data reading it decomposes them to simple elements. Therefore EditableCartoDbVectorLayer **does not show MULTI* elements** (e.g. MultiPolygons) which have more than 1 component.
-
-**EditableSpatialiteLayer** arguments:
-
-* Spatialite connection: file path, table name, column
-* Additional table columns to be added to userData
-* Maximum number of loaded objects
-* Styles for all used geometry types
-
-A difference from CartoDB is that Spatialite implementation creates SQL commands itself, based on metadata in the file itself, and given parameters. 
+AdvancedMap has two ready-made sample implementations: [[Editable CartoDB Layer]] and [[Editable Spatialite Layer]]. You can create own layer implementations, see next chapter about this.
 
 ### 4. Define EditableMapView.EditEventListener
 
