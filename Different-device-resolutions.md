@@ -27,6 +27,7 @@ a) **MapBox tiles** can be configured for 2x tiles in map settings. Nutiteq acco
 ```
 
 Non-retina vs retina tiles with MapBox Satellite:
+
 ![Non-retina MapBox Satellite](https://dl.dropboxusercontent.com/u/3573333/public_web/mapbox_satellite_noretina.png)  &nbsp; ![Retina MapBox Satellite](https://dl.dropboxusercontent.com/u/3573333/public_web/mapbox_satellite_retina.png)
 
 
