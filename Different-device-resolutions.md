@@ -25,7 +25,9 @@ a) **MapBox tiles** can be configured for 2x tiles in map settings. Nutiteq acco
     mapView.getLayers().setBaseLayer(new TMSMapLayer(proj, 0, 19, 123,
         "http://api.tiles.mapbox.com/v3/nutiteq.map-aasha5ru/", "/", ".png"));
 ```
-![Non-retina MapBox Satellite](https://dl.dropboxusercontent.com/u/3573333/public_web/mapbox_satellite_noretina.png) ![Retina MapBox Satellite](https://dl.dropboxusercontent.com/u/3573333/public_web/mapbox_satellite_retina.png)
+
+Non-retina vs retina tiles with MapBox Satellite:
+![Non-retina MapBox Satellite](https://dl.dropboxusercontent.com/u/3573333/public_web/mapbox_satellite_noretina.png)  &nbsp; ![Retina MapBox Satellite](https://dl.dropboxusercontent.com/u/3573333/public_web/mapbox_satellite_retina.png)
 
 
 See **AdvancedMapActivity.java** in AdvancedMap for code sample.
