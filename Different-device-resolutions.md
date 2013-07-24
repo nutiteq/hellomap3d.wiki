@@ -25,6 +25,9 @@ a) **MapBox tiles** can be configured for 2x tiles in map settings. Nutiteq acco
     mapView.getLayers().setBaseLayer(new TMSMapLayer(proj, 0, 19, 123,
         "http://api.tiles.mapbox.com/v3/nutiteq.map-aasha5ru/", "/", ".png"));
 ```
+![Non-retina MapBox Satellite](https://dl.dropboxusercontent.com/u/3573333/public_web/mapbox_satellite_noretina.png) ![Retina MapBox Satellite](https://dl.dropboxusercontent.com/u/3573333/public_web/mapbox_satellite_retina.png)
+
+
 See **AdvancedMapActivity.java** in AdvancedMap for code sample.
 
 b) **CloudMade tiles** have also variation for high DPI devices, with string `@2x` after style ID. So the code which detects DPI and uses 2x tiles for any device with at least MEDIUM DPI:
