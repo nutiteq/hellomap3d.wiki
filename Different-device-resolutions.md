@@ -12,7 +12,7 @@ There are two ways to solve this problem: using special tiles, or rescale existi
 
 ### Use special "high-resolution" tiles
 
-Some tile sources support "high resolution" or "retina" tile versions, which look nicer in most smartphones (except LDPI), so we suggest to use these.
+Some tile sources support "high resolution" or "retina" tile versions, which look nicer in most smartphones (except LDPI), so we suggest to use these. Note that the actual resolution of the tiles is still technically the same: they are 256x256 pixels, but they have larger styles (especially texts) to be better rendered with higher DPI screen.
 
 a) **MapBox tiles** can be configured for 2x tiles in map settings. Nutiteq account has variations for "normal" and "retina" tiles for both Streets and Satellite tilesets, so you just use different map ID:
 * `nutiteq.map-78tlnlmb` - Satellite retina
