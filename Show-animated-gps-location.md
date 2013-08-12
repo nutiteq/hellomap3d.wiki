@@ -1,4 +1,4 @@
-There are several ways how to indicate user location. Normal Markers and Points are immutable, so they need to be deleted and added again if location changes. Better way is to use DynamicMarker, which is mutable and can change it's coordinates. But this cannot indicate location accuracy. Below we demonstrate advanced drawing using SDK OpenGL handler API, for the case of GPS location animation. With OpenGL skills you can even add complex 3D models with same API.
+There are several ways how to indicate user location. Below we demonstrate advanced drawing using SDK OpenGL handler API, for the case of GPS location animation. With OpenGL skills you can even add complex 3D models with same API.
 
 1. **Create new Class MyLocationCircle**, which is the visible element on map. It is different from Markers and other geographical objects, as it not meant to be added to a layer, only used in OpenGL context for drawing.
 
