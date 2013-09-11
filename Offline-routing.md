@@ -22,6 +22,8 @@ osmosis --read-xml file="cuba.osm" --mapfile-writer file="cuba.map" bbox=19.27,-
 
 Graphhopper has no feature to get detailed route instructions yet, just route line and lenght calculations. So no real turn-by-turn navigation, but it is quite fast (route of 500+ km takes less than a second) and promising. 
 
-Here is a test dataset with whole Germany, uncompress before use (will be about 2GB): [germany-gh.zip (1.2GB)](http://lbs.nutiteq.ee/mapdata/germany-gh.zip). Using this, routes of 1000+ km took below 5 seconds on Nexus 7, expect more on more modest devices. Other smaller packages are in [graphhopper downloads page](https://code.google.com/p/graphhopper/downloads/list)
+Graphhopper 0.1 version datasets can be found from: http://graphhopper.com/public/maps/0.1/ . AdvancedMap3D sample requires data files to be uncompressed, so you would need two extra steps after downloading a ghz file:
+1. rename ghz to zip, and unzip it
+2. put all unzipped files (.map, edges, nodes etc) to a folder called <filename>_gh. For example europe_great-britain-gh would have europe_great-britain.map and all the other files
 
 ![graphhopper route with Nutiteq SDK](https://dl.dropbox.com/u/3573333/public_web/route-germany.png)
