@@ -1,4 +1,4 @@
-You can use following sources of map tiles:
+Nutiteq SDK is map agnostic, it means that you can technically use any map source (your own, 3rd party etc), and by default we don't bundle any map source with the SDK. You may be interested on following sources of map tiles:
 
 {|
 ! align="left"| Source
