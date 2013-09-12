@@ -30,21 +30,21 @@ Nutiteq SDK is map agnostic, it means that you can technically use any map sourc
                 "http://tile.stamen.com/toner/", "/", ".png"));
 </i>
 |<a href="http://maps.stamen.com/#toner/12/37.7706/-122.3782"><img src="http://tile.stamen.com/toner/12/654/1583.jpg"/></a>
-|Unclear. http://www.stamen.com
+|Please contact http://www.stamen.com
 |-
 |<a href="http://maps.stamen.com/#watercolor/12/37.7706/-122.3782">Stamen Watercolor</a>
 |<i> mapView.getLayers().setBaseLayer(new TMSMapLayer(new EPSG3857(), 0, 20, 11,
                 "http://tile.stamen.com/watercolor/", "/", ".png"));
 </i>
 |<a href="http://maps.stamen.com/#watercolor/12/37.7706/-122.3782"><img src="http://tile.stamen.com/watercolor/12/654/1583.jpg"/></a>
-|Unclear. http://www.stamen.com
+|Please contact http://www.stamen.com
 |-
 |<a href="http://maps.stamen.com/#terrain/12/37.7706/-122.3782">Stamen Terrain</a> - US only
 |<i> mapView.getLayers().setBaseLayer(new TMSMapLayer(new EPSG3857(), 0, 20, 12,
                 "http://tile.stamen.com/terrain/", "/", ".png"));
 </i>
 |<a href="http://maps.stamen.com/#terrain/12/37.7706/-122.3782"><img src="http://tile.stamen.com/terrain/12/654/1583.jpg"/></a>
-|Unclear. http://www.stamen.com
+|Please contact http://www.stamen.com
 |-
 |<a href="http://developer.mapquest.com/web/products/open/map">MapQuest Open Tiles</a>
 |<i> mapView.getLayers().setBaseLayer(new TMSMapLayer(new EPSG3857(), 0, 20, 1,
