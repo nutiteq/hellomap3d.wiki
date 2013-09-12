@@ -12,7 +12,7 @@ This wiki is the guide to get started with [Nutiteq] (http://www.nutiteq.com/) A
 * [Browse javadoc](http://nutiteq.github.com/hellomap3d/javadoc/)
 
 ### Development snapshots
-* [nutiteq-3dsdk-2.2.1RC-build247.jar](https://dl.dropboxusercontent.com/u/3573333/nutiteq-3dsdk-2.2.1RC-build247.jar) - 2.2.1 Release Candidate - **updated 04.09.2013**. [Details in announcement](https://groups.google.com/d/msg/nutiteq-dev/0pnWXNKjRek/3H5tG5BY-ysJ)
+* [nutiteq-3dsdk-2.2.1RC2-build251.jar](https://dl.dropboxusercontent.com/u/3573333/nutiteq-3dsdk-2.2.1RC2-build251.jar) - 2.2.1 Release Candidate 2 - **updated 12.09.2013**. [Details in announcement](https://dl.dropboxusercontent.com/u/3573333/nutiteq-3dsdk-2.2.1RC2-build251.jar)
 * [nutiteq-3d-sdk-snapshot.jar](https://repository-nutiteq.forge.cloudbees.com/snapshot/com/nutiteq/nutiteq-3d-sdk/snapshot/nutiteq-3d-sdk-snapshot.jar) - latest development snapshot. [javadoc](https://repository-nutiteq.forge.cloudbees.com/snapshot/com/nutiteq/nutiteq-3d-sdk/snapshot/nutiteq-3d-sdk-snapshot-javadoc.jar)
 
 ### Maven repository
