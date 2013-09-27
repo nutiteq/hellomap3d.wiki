@@ -7,12 +7,11 @@ This wiki is the guide to get started with [Nutiteq] (http://www.nutiteq.com/) A
 
 ##  SDK Downloads
 
-* [nutiteq-3d-sdk-2.2.0.jar](https://repository-nutiteq.forge.cloudbees.com/release/com/nutiteq/nutiteq-3d-sdk/2.2.0/nutiteq-3d-sdk-2.2.0.jar) - SDK
-* [nutiteq-3d-sdk-2.2.0-javadoc.jar](https://repository-nutiteq.forge.cloudbees.com/release/com/nutiteq/nutiteq-3d-sdk/2.2.0/nutiteq-3d-sdk-2.2.0-javadoc.jar) - API Javadoc
+* [nutiteq-3d-sdk-2.2.1.jar](https://repository-nutiteq.forge.cloudbees.com/release/com/nutiteq/nutiteq-3d-sdk/2.2.1/nutiteq-3d-sdk-2.2.1.jar) - SDK
+* [nutiteq-3d-sdk-2.2.1-javadoc.jar](https://repository-nutiteq.forge.cloudbees.com/release/com/nutiteq/nutiteq-3d-sdk/2.2.1/nutiteq-3d-sdk-2.2.1-javadoc.jar) - API Javadoc
 * [Browse javadoc](http://nutiteq.github.com/hellomap3d/javadoc/)
 
 ### Development snapshots
-* [nutiteq-3dsdk-2.2.1RC2-build251.jar](https://dl.dropboxusercontent.com/u/3573333/nutiteq-3dsdk-2.2.1RC2-build251.jar) - 2.2.1 Release Candidate 2 - **updated 12.09.2013**. [Details in announcement](https://groups.google.com/d/msg/nutiteq-dev/P3XQu0Kn2yg/UmW_aoOVvb4J)
 * [nutiteq-3d-sdk-snapshot.jar](https://repository-nutiteq.forge.cloudbees.com/snapshot/com/nutiteq/nutiteq-3d-sdk/snapshot/nutiteq-3d-sdk-snapshot.jar) - latest development snapshot. [javadoc](https://repository-nutiteq.forge.cloudbees.com/snapshot/com/nutiteq/nutiteq-3d-sdk/snapshot/nutiteq-3d-sdk-snapshot-javadoc.jar)
 
 ### Maven repository
