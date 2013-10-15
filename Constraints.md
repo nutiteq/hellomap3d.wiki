@@ -6,7 +6,10 @@ mapView.getConstraints().setTiltRange(new Range(70, 90));
 mapView.getConstraints().setRotatable(false);
 
 // Set allowed zoom range and bounding box. 
-// Bounding box must be in layer projection units, so usually you want to use Spherical Mercator Meters there.
+// Bounding box must be in layer projection units, so conversion is needed.
 mapView.getConstraints().setZoomRange(new Range(10, 16));
-mapView.getConstraints().setMapBounds(new Bounds(0, 0, 4000000, 4000000));
+
+MapPos topLeft = mapView.getLayers().getBaseProjection().fromWgs84(-82.5724 , 23.1999);
+MapPos bottomRight = mapView.getLayers().getBaseProjection().fromWgs84(-82.1351, 22.8785);
+mapView.getConstraints().setMapBounds(new Bounds(topLeft.x, topLeft.y,bottomRight.x, bottomRight.y));
 ```
