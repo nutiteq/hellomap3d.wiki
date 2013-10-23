@@ -12,6 +12,16 @@ To add the layer to the app. Note that we set also lower tile fetch priority, so
 
 You can find **WmsLayer.java** from AdvancedMap3D project: https://github.com/nutiteq/hellomap3d/blob/master/AdvancedMap3D/src/main/java/com/nutiteq/layers/raster/WmsLayer.java 
 
+Some WMS servers may need user passwords. For Http Basic Authentication try following:
+```java
+   Map<String, String> authHeader = new HashMap<String,String>();
+   authHeader.put("Authorization", "basic " +
+         Base64.encode("myuser:mypass".getBytes(), Base64.DEFAULT));
+   wmsLayer.setHttpHeaders(authHeader);
+```
+
 There is also support for GetFeatureInfo WMS request, so if server supports it then you can request extra info for clicked points from it.
+
+
 
 ![WMS GetFeatureInfo with Geoserver and HTML label](https://dl.dropboxusercontent.com/u/3573333/public_web/wms_with_getfeatureinfo_html.png)
