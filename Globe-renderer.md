@@ -18,6 +18,8 @@ There are few limitation that may need changes in source code:
 
 * Background plane rendering is not supported. Actually, if specified, background plane is rendered as requested, but this is probably not what is intended. For globe, backdrop image is recommended instead. Backdrop image can be specified using Options.setBackgroundImageBitmap and Options.setBackgroundImageDrawMode(Options.DRAW_BACKDROP_BITMAP)
 
+* Sky rendering is not currently supported.
+
 * Seamless panning option should be disabled (Options.setSeamlessHorizontalPan(false))
 
 * Vector elements crossing poles may behave strangely
