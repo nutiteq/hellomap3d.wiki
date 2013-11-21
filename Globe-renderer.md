@@ -14,13 +14,9 @@ View-specific parameters like focus point, rotation, tilt are carried over the s
 
 There are few limitation that may need changes in source code:
 
-* Currently only EPSG3857 projection is supported. This is not fundamental limitation and will be lifted in the future. Note that EPSG3857 does not cover poles, poles are not rendered.
-
 * Background plane rendering is not supported. Actually, if specified, background plane is rendered as requested, but this is probably not what is intended. For globe, backdrop image is recommended instead. Backdrop image can be specified using Options.setBackgroundImageBitmap and Options.setBackgroundImageDrawMode(Options.DRAW_BACKDROP_BITMAP)
 
 * Sky rendering is not currently supported.
-
-* Seamless panning option should be disabled (Options.setSeamlessHorizontalPan(false))
 
 * Vector elements crossing poles may behave strangely
 
@@ -35,3 +31,8 @@ Globe rendering requires considerably more resources that flat rendering. There 
 * Tile preloading (has much less impact)
 
 The number of visible raster tiles varies depending on latitude. Near poles tiles are more compressed, thus more textures are needed and performance is somewhat lower. 
+
+# Notes
+
+* Most available tilesets use EPSG3857 projection, which does not cover poles. If poles should be textured, EPSG4326 tilesets are recommended.
+
