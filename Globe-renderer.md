@@ -18,8 +18,6 @@ There are few limitation that may need changes in source code:
 
 * Sky rendering is not currently supported.
 
-* Vector elements crossing poles may behave strangely
-
 * Zoom bias may need to be set (Options.setTileZoomLevelBias). This is caused by tiles being inflated near equator while being compressed near the poles.
 
 # Performance optimization
