@@ -18,8 +18,6 @@ There are few limitation that may need changes in source code:
 
 * Sky rendering is not currently supported.
 
-* Zoom bias may need to be set (Options.setTileZoomLevelBias). This is caused by tiles being inflated near equator while being compressed near the poles.
-
 # Performance optimization
 
 Globe rendering requires considerably more resources that flat rendering. There are few options that may  increase performance when switched off:
@@ -34,3 +32,4 @@ The number of visible raster tiles varies depending on latitude. Near poles tile
 
 * Most available tilesets use EPSG3857 projection, which does not cover poles. If poles should be textured, EPSG4326 tilesets are recommended.
 
+* Zoom bias may need to be set (Options.setTileZoomLevelBias). This is caused by tiles being inflated near equator while being compressed near the poles.
