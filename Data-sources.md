@@ -1,7 +1,4 @@
-Starting from version 2.3, SDK supports new interfaces to customize data handling, called raster and vector datasources.
-Datasources are relatively simple interfaces that can be used to customize layer data handling, instead of implementing full layer
-functionality. They hide many internal details previously needed to work with custom data,
-are more scalable and composable and provide interesting opportunities.
+Starting from version 2.3, SDK supports new data sources interfaces to customize data handling. Data source interfaces can be used to customize layer data handling, instead of implementing full layer functionality. They hide many internal details previously needed to work with custom data, are more scalable and composable and generally require much less work to implement.
 
 # Raster data sources
 
@@ -84,39 +81,48 @@ AdvancedMap project has samples of other virtual data sources, like ImageCombine
 
 Notes:
 
-* data source implementations must be thread safe! Data source can be accessed from multiple threads at the same time and
-this is done by design - in order to give better scalability.
+* data source implementations must be thread safe! Data source can be accessed from multiple threads at the same time and this is done by design - in order to give better scalability.
 
 * for actual raster data source implementation it is recommended to use AbstractRasterDataSource instead of implementing
 RasterDataSource interface directly.
 
-* By default memory caching is on and persistent caching is off at layer level. SDK also has a top level caching, called 'texture cache'
-that is always on and can not be controlled at the layer level.
+* By default memory caching is on and persistent caching is off at layer level (SDK also has a top level caching, called 'texture cache' that is always on and can not be controlled at the layer level). Depending on data source type, caching may need to be changed. For example, persistent caching is usually a good fit for online data sources, while for procedurally generated tiles both memory caching and persistent caching could be switched off.
 
 # Vector data sources
 
-Vector data sources utilize a similar idea and usage pattern to raster data sources. Vector data sources can be connected
-to existing layers, they provide additional elements to the layer, in addition to the local data that is added/removed
-via layer add/remove methods.
+Vector data sources utilize a similar idea and usage pattern to raster data sources. Vector data sources can be connected to existing layers, they provide additional elements to the layer, in addition to the local data that is added/removed via layer add/remove methods.
 
-VectorDataSource interface...
+Vector data source interface:
 
-One thing to note here: each element must have unique integral id (of type long). The id has to uniquely identify
-element within the layer, in case of database data sources, this can be usually primary key of the geometry.
+```
+public interface VectorDataSource<T extends VectorElement> {
 
-SDK itself does not provide any ready-to-use vector data sources, it provides only interface and abstract base class
-(AbstractVectorDataSource) for implementations. The reason is that vector data is less standardized compared to
-raster data and to avoid unnecessary dependencies at core level. Examples of vector data sources can be found
-in AdvancedMap project and include vector element tiling, clustering and simplification. In addition, starting from
-release 2.3, editable layers are based on a similar design and it is much easier to add editing to custom data.
+  /**
+   * Interface for monitoring layer change events.
+   */
+  public interface OnChangeListener {
+    void onElementChanged(long elementId);
+    void onElementsChanged();
+  }
+
+  Projection getProjection();
+  Envelope getDataExtent();
+  LongMap<T> loadElements(Envelope envelope, int zoom);
+  void addOnChangeListener(OnChangeListener listener);
+  void removeOnChangeListener(OnChangeListener listener);
+}
+```
+
+One thing to note here: each element must have unique integral id (of type long). The id has to uniquely identify element within the data source, in case of databases, this can be usually primary key of the geometry.
+
+SDK itself does not provide any ready-to-use vector data sources, it provides only interface and abstract base class (AbstractVectorDataSource) for implementations. The reason is that vector data is less standardized compared to raster data and to avoid unnecessary dependencies at core level.
+
+Examples of vector data sources can be found in AdvancedMap project and include vector element tiling, clustering and simplification. In addition, starting from release 2.3, editable layers are based on a similar design and it is much easier to add editing to custom data.
 
 Notes:
 
-* data source implementations must be thread safe! Data source can be accessed from multiple threads at the same time and
-this is done by design - in order to give better scalability.
+* data source implementations must be thread safe! Data source can be accessed from multiple threads at the same time and this is done by design - in order to give better scalability.
 
-* for actual vector data source implementation it is recommended to use AbstractVectorDataSource instead of implementing
-VectorDataSource interface directly.
+* for actual vector data source implementation it is recommended to use AbstractVectorDataSource instead of implementing VectorDataSource interface directly.
 
-* currently single vector data source instance can not be connected to multiple layers. This will result in undefined behavior.
-This is limitation may be lifted in the future, though.
+* currently single vector data source instance can not be connected to multiple layers. This will result in undefined behavior. This is limitation may be lifted in the future, though.
