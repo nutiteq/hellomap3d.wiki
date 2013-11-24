@@ -1,4 +1,4 @@
-Starting from version 2.3, SDK supports new data sources interfaces to customize data handling. Data source interfaces can be used to customize layer data handling, instead of implementing full layer functionality. They hide many internal details previously needed to work with custom data, are more scalable and composable and generally require much less work to implement.
+Starting from version 2.3, SDK supports new data sources interfaces. Data source interfaces can be used to customize layer data handling and are much simpler to implement compared to full custom layers. They hide many internal details compared to custom layers, are more scalable and composable.
 
 # Raster data sources
 
@@ -15,9 +15,7 @@ RasterDataSource dataSource = new HTTPRasterDataSource(new EPSG3857(), "http://t
 RasterLayer layer = new RasterLayer(dataSource, 0, 19);
 ```
 
-Two things to note here: RasterLayer has a constructor that takes RasterDataSource instance as an argument (instead of projection),
-projection is specified when data source is constructed. Here HTTPRasterDataSource is a generalized implementation that can be used
-with various tile sets, including TMS and Bing. Actual tile URL generation is based on template URL and tags, details are in javadoc.
+Two things to note here: RasterLayer has a constructor that takes RasterDataSource instance as an argument (instead of projection), projection is specified when data source is constructed. Here HTTPRasterDataSource is a generalized implementation that can be used with various tile sets, including TMS and Bing. Actual tile URL generation is based on template URL and tags, details are in javadoc.
 
 RasterDataSource itself is a simple interface:
 
@@ -34,12 +32,9 @@ public interface RasterDataSource {
 }
 ```
 
-Thus in addition to querying data, raster data sources provide listener interface for monitoring changes. If raster data source signals that its tiles have
-changed, layer will automatically remove all tiles from caches. This was not supported in previous SDK versions.
+Thus in addition to querying data, raster data sources provide listener interface for monitoring changes. If raster data source signals that its tiles have changed, layer will automatically remove all tiles from caches. This was not supported in previous SDK versions.
 
-In addition to HTTPRasterDataSource, SDK has built in support for caching data source (CacheRasterDataSource)
-and image filter data source (ImageFilterDataSource). Both
-are virtual data sources that connect to other data sources for initial or actual data.
+In addition to HTTPRasterDataSource, SDK has built in support for caching data source (CacheRasterDataSource) and image filter data source (ImageFilterDataSource). Both are virtual data sources that connect to other data sources for initial or actual data.
 
 For example:
 
@@ -57,8 +52,7 @@ RasterLayer layer = new RasterLayer(filterDS, 0, 19);
 
 Here initial data source is connected to image filter data source that inverts colors of all incoming tiles (actual code for inverting is not shown here). The filtered data source is connected to the layer.
 
-CacheRasterDataSource can be useful if the built-in caching in SDK does not suffice or is not flexible enough.
-It provides customizable interface for cache management for raster tiles:
+CacheRasterDataSource can be useful if the built-in caching in SDK does not suffice or is not flexible enough. It provides customizable interface for cache management for raster tiles:
 
 ```
 interface CacheRasterDataSource.CacheStore {
@@ -83,23 +77,18 @@ Notes:
 
 * data source implementations must be thread safe! Data source can be accessed from multiple threads at the same time and this is done by design - in order to give better scalability.
 
-* for actual raster data source implementation it is recommended to use AbstractRasterDataSource instead of implementing
-RasterDataSource interface directly.
+* for actual raster data source implementation it is recommended to use AbstractRasterDataSource instead of implementing RasterDataSource interface directly.
 
 * By default memory caching is on and persistent caching is off at layer level (SDK also has a top level caching, called 'texture cache' that is always on and can not be controlled at the layer level). Depending on data source type, caching may need to be changed. For example, persistent caching is usually a good fit for online data sources, while for procedurally generated tiles both memory caching and persistent caching could be switched off.
 
 # Vector data sources
 
-Vector data sources utilize a similar idea and usage pattern to raster data sources. Vector data sources can be connected to existing layers, they provide additional elements to the layer, in addition to the local data that is added/removed via layer add/remove methods.
+Vector data sources utilize a similar idea and usage pattern to raster data sources. Vector data sources can be connected to existing vector layers, they provide additional elements to the layer, in addition to the local data that is added/removed via layer add/remove methods.
 
 Vector data source interface:
 
 ```
 public interface VectorDataSource<T extends VectorElement> {
-
-  /**
-   * Interface for monitoring layer change events.
-   */
   public interface OnChangeListener {
     void onElementChanged(long elementId);
     void onElementsChanged();
@@ -113,7 +102,7 @@ public interface VectorDataSource<T extends VectorElement> {
 }
 ```
 
-One thing to note here: each element must have unique integral id (of type long). The id has to uniquely identify element within the data source, in case of databases, this can be usually primary key of the geometry.
+One thing to note here: each element must have unique integral id (of type long), when data is queried based on envelope, data is returned as a map of elements ids to elements. The id has to uniquely identify each element within the data source. In case of databases, this can be primary key of the element or geometry.
 
 SDK itself does not provide any ready-to-use vector data sources, it provides only interface and abstract base class (AbstractVectorDataSource) for implementations. The reason is that vector data is less standardized compared to raster data and to avoid unnecessary dependencies at core level.
 
@@ -125,4 +114,4 @@ Notes:
 
 * for actual vector data source implementation it is recommended to use AbstractVectorDataSource instead of implementing VectorDataSource interface directly.
 
-* currently single vector data source instance can not be connected to multiple layers. This will result in undefined behavior. This is limitation may be lifted in the future, though.
+* currently single vector data source instance can not be connected to multiple layers. This will result in undefined behavior. This limitation may be lifted in the future, though.
