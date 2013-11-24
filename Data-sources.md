@@ -1,0 +1,122 @@
+Starting from version 2.3, SDK supports new interfaces to customize data handling, called raster and vector datasources.
+Datasources are relatively simple interfaces that can be used to customize layer data handling, instead of implementing full layer
+functionality. They hide many internal details previously needed to work with custom data,
+are more scalable and composable and provide interesting opportunities.
+
+# Raster data sources
+
+A simple working example how data sources can be used instead of specialized layers:
+
+```
+RasterLayer layer = new TMSLayer(new EPSG3857(), 0, 19, "http://tile.openstreetmap.org/", "/", ".png");
+```
+
+can be replaced with:
+
+```
+RasterDataSource dataSource = new HTTPRasterDataSource(new EPSG3857(), "http://tile.openstreetmap.org/{zoom}/{x}/{y}.png");
+RasterLayer layer = new RasterLayer(dataSource, 0, 19);
+```
+
+Two things to note here: RasterLayer has a constructor that takes RasterDataSource instance as an argument (instead of projection),
+projection is specified when data source is constructed. Here HTTPRasterDataSource is a generalized implementation that can be used
+with various tile sets, including TMS and Bing. Actual tile URL generation is based on template URL and tags, details are in javadoc.
+
+RasterDataSource itself is a simple interface:
+
+```
+public interface RasterDataSource {
+  public interface OnChangeListener {
+    void onTilesChanged();
+  }
+
+  Projection getProjection();
+  TileBitmap loadTile(MapTile tile);
+  void addOnChangeListener(OnChangeListener listener);
+  void removeOnChangeListener(OnChangeListener listener);
+}
+```
+
+Thus in addition to querying data, raster data sources provide listener interface for monitoring changes. If raster data source signals that its tiles have
+changed, layer will automatically remove all tiles from caches. This was not supported in previous SDK versions.
+
+In addition to HTTPRasterDataSource, SDK has built in support for caching data source (CacheRasterDataSource)
+and image filter data source (ImageFilterDataSource). Both
+are virtual data sources that connect to other data sources for initial or actual data.
+
+For example:
+
+```
+RasterDataSource osmDS = new HTTPRasterDataSource(new EPSG3857(), "http://tile.openstreetmap.org/{zoom}/{x}/{y}.png");
+ImageFilterRasterDataSource.ImageFilter imageFilter = new ImageFilterRasterDataSource.ImageFilter() {
+  @Override
+  public Bitmap filter(Bitmap bitmap) {
+    return BitmapUtils.invertBitmap(bitmap);
+  }
+};
+RasterDataSource filterDS = new ImageFilterRasterDataSource(osmDS, imageFilter);
+RasterLayer layer = new RasterLayer(filterDS, 0, 19);
+```
+
+Here initial data source is connected to image filter data source that inverts colors of all incoming tiles (actual code for inverting is not shown here). The filtered data source is connected to the layer.
+
+CacheRasterDataSource can be useful if the built-in caching in SDK does not suffice or is not flexible enough.
+It provides customizable interface for cache management for raster tiles:
+
+```
+interface CacheRasterDataSource.CacheStore {
+  public interface CacheStore {
+    void open();
+    void close();
+
+    TileBitmap get(MapTile tile);
+    void clear();
+    void put(MapTile tile, TileBitmap tileBitmap);
+    void remove(MapTile tile);
+  }
+```
+
+It is up to implementation to this interface to decide caching policy (which data to drop when cache size is exceeded) and storage implementation (file system, native-side memory, sqlite database). 
+
+It can work together with built-in SDK caching as SDK caches are used internally as lower level caches and data source is accessed only when data is not available in them. Internal SDK caching can be switched on/off per layer via RasterLayer.setMemoryCaching and RasterLayer.setPersistentCaching.
+
+AdvancedMap project has samples of other virtual data sources, like ImageCombiner.
+
+Notes:
+
+* data source implementations must be thread safe! Data source can be accessed from multiple threads at the same time and
+this is done by design - in order to give better scalability.
+
+* for actual raster data source implementation it is recommended to use AbstractRasterDataSource instead of implementing
+RasterDataSource interface directly.
+
+* By default memory caching is on and persistent caching is off at layer level. SDK also has a top level caching, called 'texture cache'
+that is always on and can not be controlled at the layer level.
+
+# Vector data sources
+
+Vector data sources utilize a similar idea and usage pattern to raster data sources. Vector data sources can be connected
+to existing layers, they provide additional elements to the layer, in addition to the local data that is added/removed
+via layer add/remove methods.
+
+VectorDataSource interface...
+
+One thing to note here: each element must have unique integral id (of type long). The id has to uniquely identify
+element within the layer, in case of database data sources, this can be usually primary key of the geometry.
+
+SDK itself does not provide any ready-to-use vector data sources, it provides only interface and abstract base class
+(AbstractVectorDataSource) for implementations. The reason is that vector data is less standardized compared to
+raster data and to avoid unnecessary dependencies at core level. Examples of vector data sources can be found
+in AdvancedMap project and include vector element tiling, clustering and simplification. In addition, starting from
+release 2.3, editable layers are based on a similar design and it is much easier to add editing to custom data.
+
+Notes:
+
+* data source implementations must be thread safe! Data source can be accessed from multiple threads at the same time and
+this is done by design - in order to give better scalability.
+
+* for actual vector data source implementation it is recommended to use AbstractVectorDataSource instead of implementing
+VectorDataSource interface directly.
+
+* currently single vector data source instance can not be connected to multiple layers. This will result in undefined behavior.
+This is limitation may be lifted in the future, though.
