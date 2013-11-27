@@ -12,8 +12,8 @@ This wiki is the guide to get started with [Nutiteq] (http://www.nutiteq.com/) A
 * [Browse javadoc](http://nutiteq.github.com/hellomap3d/javadoc/)
 
 ### Dependencies
-* [javaproj-1.0.6-noawt.jar](https://raw.github.com/nutiteq/hellomap3d/master/HelloMap3D/libs/javaproj-1.0.6-noawt.jar) - mandatory
-* Specific Layers may require additional dependencies. You can get ones from AdvancedMap3D extlibs (Java) and libs (NDK) folders. 
+* [javaproj-1.0.7-noawt.jar](https://repository-nutiteq.forge.cloudbees.com/release/com/jhlabs/javaproj-noawt/1.0.7/javaproj-noawt-1.0.7.jar) - mandatory
+* Specific Layers may require additional dependencies. You can get ones from AdvancedMap3D extlibs (Java) and libs (NDK) folders, or just use Maven Eclipse plug-in to manage the dependencies automatically. 
 
 ### Development snapshots
 * [nutiteq-3d-sdk-snapshot.jar](https://repository-nutiteq.forge.cloudbees.com/snapshot/com/nutiteq/nutiteq-3d-sdk/snapshot/nutiteq-3d-sdk-snapshot.jar) - latest development snapshot. [javadoc](https://repository-nutiteq.forge.cloudbees.com/snapshot/com/nutiteq/nutiteq-3d-sdk/snapshot/nutiteq-3d-sdk-snapshot-javadoc.jar)
