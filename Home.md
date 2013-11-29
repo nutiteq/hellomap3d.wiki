@@ -17,8 +17,11 @@ This wiki is the guide to get started with [Nutiteq] (http://www.nutiteq.com/) A
 
 ### Development snapshots
 * [nutiteq-3d-sdk-snapshot.jar](https://repository-nutiteq.forge.cloudbees.com/snapshot/com/nutiteq/nutiteq-3d-sdk/snapshot/nutiteq-3d-sdk-snapshot.jar) - latest development snapshot. [javadoc](https://repository-nutiteq.forge.cloudbees.com/snapshot/com/nutiteq/nutiteq-3d-sdk/snapshot/nutiteq-3d-sdk-snapshot-javadoc.jar)
-* **NEW 29.11.2013** [nutiteq-3dsdk-build270.jar](https://dl.dropboxusercontent.com/u/3573333/public_web/sdk_preview/nutiteq-3dsdk-build270.jar) - SDK 2.3 preview. Adds globe and data sources. See email list for details.
+
+**NEW 29.11.2013 - SDK 2.3 preview**
+* [nutiteq-3dsdk-build270.jar](https://dl.dropboxusercontent.com/u/3573333/public_web/sdk_preview/nutiteq-3dsdk-build270.jar) - SDK 2.3 preview. Adds globe and data sources. See email list for details.
 * Javadoc for 2.3 preview - [https://dl.dropboxusercontent.com/u/3573333/public_web/sdk_preview/nutiteq-3dsdk-build270-javadoc.zip](javadoc.zip).
+* AdvancedMap3D sample app, pre-built - [AdvancedMap3D-23preview.apk](https://dl.dropboxusercontent.com/u/3573333/public_web/sdk_preview/AdvancedMap3D-23preview.apk)
 
 ### Maven repository
 * See [pom.xml](https://github.com/nutiteq/hellomap3d/blob/master/AdvancedMap3D/pom.xml) in AdvancedMap3D project how to use Nutiteq Maven repository. The sample requests "snapshot" version, but you can also include release versions (from 1.0.1), just change it in version tag. Repo has are also SDK javadocs, but no sources.
