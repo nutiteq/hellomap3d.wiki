@@ -37,17 +37,20 @@ This wiki is the guide to get started with [Nutiteq] (http://www.nutiteq.com/) A
 * Community support and discussions: email to nutiteq-dev@googlegroups.com or use [web forum](https://groups.google.com/forum/#!forum/nutiteq-dev)
 * Professional developer support: contact sales@nutiteq.com
 
-##  Try it out right away
+##  Quick guide
 Clone this project, compile it with Android SDK and run it on Android device (not emulator). It has basic map viewing and required 3rd party libraries included.
 
 See this video to get an idea what to expect: http://youtu.be/WzqpEBjx6jg
+
+## AdvancedMap3D get started
+* [[AdvancedMap3DStart|Get AdvancedMap3D to start]] - how to run it with or without Maven, some troubleshooting tips
 
 You can get also one of following basic map apps from Google Play Store:
 * [Offline Maps 3D](https://play.google.com/store/apps/details?id=com.nutiteq.app.nutimap3d) - shows offline maps for various countries
 * [Offline map for Barcelona MWC](https://play.google.com/store/apps/details?id=com.nutiteq.mwcmap2010) - shows offline maps, 3D model layer and 3D screen support features
 
 
-##  Getting started step by step
+##  Basic map step by step
 ###   Preparations
 
 1. Clone the HelloMap3D project. You will need some files from it. 
