@@ -31,3 +31,5 @@ export PATH=$PATH:$ANDROID_HOME/tools:$ANDROID_HOME/platform-tools
 
  5. Configure SDK path for maven. You can set it via environment, but for Eclipse safest should be to create .m2/settings.xml to your home folder as instructed in in http://stackoverflow.com/questions/19133913/maven-android-pluginno-android-sdk-path-could-be-found
 
+
+p.s. Some version combinations of Maven might not build on OSX. According to https://code.google.com/p/maven-android-plugin/issues/detail?id=395 should install older Maven version 3.0.5 instead of 3.1.1
