@@ -20,7 +20,7 @@ This wiki is the guide to get started with [Nutiteq] (http://www.nutiteq.com/) A
 
 **SDK 2.3 preview - updated 12/12/2013**
 * [nutiteq-3dsdk-build271.jar](https://dl.dropboxusercontent.com/u/3573333/public_web/sdk_preview/nutiteq-3dsdk-build271.jar) - SDK 2.3 preview. Adds globe and data sources. See email list for details.
-* Javadoc for 2.3 preview - [https://dl.dropboxusercontent.com/u/3573333/public_web/sdk_preview/nutiteq-3dsdk-build270-javadoc.zip](javadoc.zip).
+* Javadoc for 2.3 preview - [javadoc.zip](https://dl.dropboxusercontent.com/u/3573333/public_web/sdk_preview/nutiteq-3dsdk-build270-javadoc.zip).
 * AdvancedMap3D sample app, pre-built - [AdvancedMap3D-23preview.apk](https://dl.dropboxusercontent.com/u/3573333/public_web/sdk_preview/AdvancedMap3D-23preview.apk)
 
 ### Maven repository
