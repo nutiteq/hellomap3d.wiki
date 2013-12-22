@@ -14,15 +14,15 @@ View-specific parameters like focus point, rotation, tilt are carried over the s
 
 There are few limitation that may need changes in source code:
 
-* Background plane rendering is not supported. Actually, if specified, background plane is rendered as requested, but this is probably not what is intended. For globe, backdrop image is recommended instead. Backdrop image can be specified using Options.setBackgroundImageBitmap and Options.setBackgroundImageDrawMode(Options.DRAW_BACKDROP_BITMAP)
-
-* Sky rendering is not currently supported.
+* Sky rendering is not currently supported, backdrop image is recommended instead. Backdrop image can be specified using Options.setBackgroundImageBitmap and Options.setBackgroundImageDrawMode(Options.DRAW_BACKDROP_BITMAP)
 
 # Performance optimization
 
 Globe rendering requires considerably more resources that flat rendering. There are few options that may  increase performance when switched off:
 
 * Tile fading (in extreme cases may increase performance up to 2x)
+
+* Background plane/sphere rendering (may increase performance up to 2x)
 
 * Tile preloading (has much less impact)
 
