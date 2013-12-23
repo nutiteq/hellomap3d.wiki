@@ -2,6 +2,10 @@ Here are some optional, but useful additional configurations.
 
 * **Alter MapView configuration** to get smoother map manipulation experience
 ```java
+        // use more threads for tile loading. Helps a lot with multi-core devices
+        // optimal number of threads may be different on different devices
+        mapView.getOptions().setRasterTaskPoolSize(4);
+
         // preload map tiles outside current view. Makes map panning faster, with cost of extra bandwidth usage
         mapView.getOptions().setPreloading(true);
         // repeating world view if you are panning out of map to east or west. Usually important for most general zooms only.
