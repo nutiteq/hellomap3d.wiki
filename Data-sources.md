@@ -5,14 +5,14 @@ Starting from version 2.3, SDK supports new data sources interfaces. Data source
 A simple working example how data sources can be used instead of specialized layers:
 
 ```
-RasterLayer layer = new TMSLayer(new EPSG3857(), 0, 19, 0, "http://tile.openstreetmap.org/", "/", ".png");
+RasterLayer layer = new TMSLayer(new EPSG3857(), 0, 19, layerId, "http://tile.openstreetmap.org/", "/", ".png");
 ```
 
 can be replaced with:
 
 ```
 RasterDataSource dataSource = new HTTPRasterDataSource(new EPSG3857(), 0, 19, "http://tile.openstreetmap.org/{zoom}/{x}/{y}.png");
-RasterLayer layer = new RasterLayer(dataSource, 0);
+RasterLayer layer = new RasterLayer(dataSource, layerId);
 ```
 
 Two things to note here: RasterLayer has a constructor that takes RasterDataSource instance as an argument (instead of projection), projection is specified when data source is constructed. Here HTTPRasterDataSource is a generalized implementation that can be used with various tile sets, including TMS and Bing. Actual tile URL generation is based on template URL and tags, details are in javadoc.
@@ -41,7 +41,7 @@ In addition to HTTPRasterDataSource, SDK has built in support for caching data s
 For example:
 
 ```
-RasterDataSource osmDS = new HTTPRasterDataSource(new EPSG3857(), "http://tile.openstreetmap.org/{zoom}/{x}/{y}.png");
+RasterDataSource osmDS = new HTTPRasterDataSource(new EPSG3857(), 0, 19, "http://tile.openstreetmap.org/{zoom}/{x}/{y}.png");
 ImageFilterRasterDataSource.ImageFilter imageFilter = new ImageFilterRasterDataSource.ImageFilter() {
   @Override
   public Bitmap filter(Bitmap bitmap) {
@@ -49,7 +49,7 @@ ImageFilterRasterDataSource.ImageFilter imageFilter = new ImageFilterRasterDataS
   }
 };
 RasterDataSource filterDS = new ImageFilterRasterDataSource(osmDS, imageFilter);
-RasterLayer layer = new RasterLayer(filterDS, 0, 19);
+RasterLayer layer = new RasterLayer(filterDS, layerId);
 ```
 
 Here initial data source is connected to image filter data source that inverts colors of all incoming tiles (actual code for inverting is not shown here). The filtered data source is connected to the layer.
@@ -92,21 +92,21 @@ Vector data source interface:
 ```
 public interface VectorDataSource<T extends VectorElement> {
   public interface OnChangeListener {
-    void onElementChanged(long elementId);
+    void onElementChanged(VectorElement element);
     void onElementsChanged();
   }
 
   Projection getProjection();
   Envelope getDataExtent();
-  LongMap<T> loadElements(Envelope envelope, int zoom);
+  Collection<T> loadElements(CullState cullState);
+
+  void onElementChanged(VectorElement element);
   void addOnChangeListener(OnChangeListener listener);
   void removeOnChangeListener(OnChangeListener listener);
 }
 ```
 
-One thing to note here: each element must have unique integral id (of type long), when data is queried based on envelope, data is returned as a map of elements ids to elements. The id has to uniquely identify each element within the data source. In case of databases, this can be primary key of the element or geometry.
-
-SDK itself does not provide any ready-to-use vector data sources, it provides only interface and abstract base class (AbstractVectorDataSource) for implementations. The reason is that vector data is less standardized compared to raster data and to avoid unnecessary dependencies at core level.
+SDK itself provides two ready-to-use vector data sources: QuadTreeVectorDataSource and UnculledVectorDataSource. The first keeps all vector elements in quad-tree data structure for fast element retrieval (based on visible map envelope), while the second always returns all elements, even when they are invisible from current view point. UnculledVectorDataSource can be useful in special cases when there are few elements that should be rendered without a delay when view parameters are changed (with QuadTreeVectorDataSource there is a small delay before elements become visible when panning, for example).
 
 Examples of vector data sources can be found in AdvancedMap project and include vector element tiling, clustering and simplification. In addition, starting from release 2.3, editable layers are based on a similar design and it is much easier to add editing to custom data.
 
