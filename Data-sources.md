@@ -26,6 +26,8 @@ public interface RasterDataSource {
   }
 
   Projection getProjection();
+  int getMinZoom();
+  int getMaxZoom();
   TileBitmap loadTile(MapTile tile);
   void addOnChangeListener(OnChangeListener listener);
   void removeOnChangeListener(OnChangeListener listener);
