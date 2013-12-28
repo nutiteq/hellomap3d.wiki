@@ -5,14 +5,14 @@ Starting from version 2.3, SDK supports new data sources interfaces. Data source
 A simple working example how data sources can be used instead of specialized layers:
 
 ```
-RasterLayer layer = new TMSLayer(new EPSG3857(), 0, 19, "http://tile.openstreetmap.org/", "/", ".png");
+RasterLayer layer = new TMSLayer(new EPSG3857(), 0, 19, 0, "http://tile.openstreetmap.org/", "/", ".png");
 ```
 
 can be replaced with:
 
 ```
-RasterDataSource dataSource = new HTTPRasterDataSource(new EPSG3857(), "http://tile.openstreetmap.org/{zoom}/{x}/{y}.png");
-RasterLayer layer = new RasterLayer(dataSource, 0, 19);
+RasterDataSource dataSource = new HTTPRasterDataSource(new EPSG3857(), 0, 19, "http://tile.openstreetmap.org/{zoom}/{x}/{y}.png");
+RasterLayer layer = new RasterLayer(dataSource, 0);
 ```
 
 Two things to note here: RasterLayer has a constructor that takes RasterDataSource instance as an argument (instead of projection), projection is specified when data source is constructed. Here HTTPRasterDataSource is a generalized implementation that can be used with various tile sets, including TMS and Bing. Actual tile URL generation is based on template URL and tags, details are in javadoc.
