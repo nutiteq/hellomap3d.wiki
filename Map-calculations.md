@@ -3,16 +3,16 @@
   MapPos worldPos = mapView.screenToWorld(screenX, screenY);
 ```
 
-2. From geo coordinates (in layer projection) to screen. Z is usually 0:
+2. From geo coordinates (in layer projection) to screen:
 ```java
-  MapPos screenPos = mapView.worldToScreen(mapX, mapY, 0);
+  MapPos screenPos = mapView.worldToScreen(mapX, mapY);
 ```
 
 3. Calculate width of map view in meters, using Android Location package:
 ```java
 private float getMapViewWidth(MapView mapView){
-        MapPos bottomLeft = mapView.screenToWorld(0, mapView.getHeight(), 0);
-        MapPos bottomRight = mapView.screenToWorld(mapView.getWidth(), mapView.getHeight(), 0);
+        MapPos bottomLeft = mapView.screenToWorld(0, mapView.getHeight());
+        MapPos bottomRight = mapView.screenToWorld(mapView.getWidth(), mapView.getHeight());
         
         float[] results = new float[3];
         
