@@ -57,7 +57,7 @@ Here are some optional, but useful additional configurations.
         // NB! it must be in base layer projection (EPSG3857), so we convert it from lat and long
         mapView.setFocusPoint(mapView.getLayers().getBaseLayer().getProjection().fromWgs84(-122.41666666667f, 37.76666666666f));
         // rotation - 0 = north-up
-        mapView.setRotation(0f);
+        mapView.setMapRotation(0f);
         // zoom - 0 = world, like on most web maps
         mapView.setZoom(7.0f);
         // tilt means perspective view. Default is 90 degrees for "normal" 2D map view, minimum allowed is 30 degrees.
