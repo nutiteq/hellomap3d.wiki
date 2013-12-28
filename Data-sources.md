@@ -28,7 +28,9 @@ public interface RasterDataSource {
   Projection getProjection();
   int getMinZoom();
   int getMaxZoom();
+
   TileBitmap loadTile(MapTile tile);
+
   void addOnChangeListener(OnChangeListener listener);
   void removeOnChangeListener(OnChangeListener listener);
 }
@@ -79,7 +81,7 @@ Notes:
 
 * data source implementations must be thread safe! Data source can be accessed from multiple threads at the same time and this is done by design - in order to give better scalability.
 
-* for actual raster data source implementation it is recommended to use AbstractRasterDataSource instead of implementing RasterDataSource interface directly.
+* for actual raster data source implementation it is recommended to use AbstractRasterDataSource instead of implementing RasterDataSource interface directly. If AbstractRasterDataSource is used as a base class, then only loadTile method has to be implemented, all other methods are implemented in the base class.
 
 * By default memory caching is on and persistent caching is off at layer level (SDK also has a top level caching, called 'texture cache' that is always on and can not be controlled at the layer level). Depending on data source type, caching may need to be changed. For example, persistent caching is usually a good fit for online data sources, while for procedurally generated tiles both memory caching and persistent caching could be switched off.
 
@@ -98,6 +100,7 @@ public interface VectorDataSource<T extends VectorElement> {
 
   Projection getProjection();
   Envelope getDataExtent();
+
   Collection<T> loadElements(CullState cullState);
 
   void onElementChanged(VectorElement element);
@@ -114,6 +117,6 @@ Notes:
 
 * data source implementations must be thread safe! Data source can be accessed from multiple threads at the same time and this is done by design - in order to give better scalability.
 
-* for actual vector data source implementation it is recommended to use AbstractVectorDataSource instead of implementing VectorDataSource interface directly.
+* for actual vector data source implementation it is recommended to use AbstractVectorDataSource instead of implementing VectorDataSource interface directly. If AbstractVectorDataSource is used as a base class, then only loadElements method has to be implemented, all other methods are implemented in the base class.
 
 * currently single vector data source instance can not be connected to multiple layers. This will result in undefined behavior. This limitation may be lifted in the future, though.
