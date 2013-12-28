@@ -23,19 +23,6 @@ public class MapEventListener extends MapListener {
         this.activity = activity;
     }
     
-    // Map drawing callbacks for OpenGL manipulations
-    @Override
-    public void onSurfaceChanged(GL10 gl, int width, int height) {
-    }
-    
-    @Override
-    public void onDrawFrameAfter3D(GL10 gl, float zoomPow2) {
-    }
-
-    @Override
-    public void onDrawFrameBefore3D(GL10 arg0, float zoomPow2) {
-    }
-
     // Vector element (touch) handlers
     @Override
     public void onLabelClicked(VectorElement vectorElement, boolean longClick) {
