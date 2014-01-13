@@ -7,8 +7,8 @@ This wiki is the guide to get started with [Nutiteq] (http://www.nutiteq.com/) A
 
 ##  SDK Downloads
 
-* [nutiteq-3d-sdk-2.2.1.jar](https://repository-nutiteq.forge.cloudbees.com/release/com/nutiteq/nutiteq-3d-sdk/2.2.1/nutiteq-3d-sdk-2.2.1.jar) - SDK
-* [nutiteq-3d-sdk-2.2.1-javadoc.jar](https://repository-nutiteq.forge.cloudbees.com/release/com/nutiteq/nutiteq-3d-sdk/2.2.1/nutiteq-3d-sdk-2.2.1-javadoc.jar) - API Javadoc
+* [nutiteq-3d-sdk-2.3.0.jar](https://repository-nutiteq.forge.cloudbees.com/release/com/nutiteq/nutiteq-3d-sdk/2.3.0/nutiteq-3d-sdk-2.3.0.jar) - SDK
+* [nutiteq-3d-sdk-2.3.0-javadoc.jar](https://repository-nutiteq.forge.cloudbees.com/release/com/nutiteq/nutiteq-3d-sdk/2.3.0/nutiteq-3d-sdk-2.3.0-javadoc.jar) - API Javadoc
 * [Browse javadoc](http://nutiteq.github.com/hellomap3d/javadoc/)
 
 ### Dependencies
@@ -17,10 +17,6 @@ This wiki is the guide to get started with [Nutiteq] (http://www.nutiteq.com/) A
 
 ### Development snapshots
 * [nutiteq-3d-sdk-snapshot.jar](https://repository-nutiteq.forge.cloudbees.com/snapshot/com/nutiteq/nutiteq-3d-sdk/snapshot/nutiteq-3d-sdk-snapshot.jar) - latest development snapshot. [javadoc](https://repository-nutiteq.forge.cloudbees.com/snapshot/com/nutiteq/nutiteq-3d-sdk/snapshot/nutiteq-3d-sdk-snapshot-javadoc.jar)
-
-**SDK 2.3 RC2 - updated 06/01/2014**
-* [nutiteq-3dsdk-build276.jar](https://dl.dropboxusercontent.com/u/3573333/public_web/sdk_preview/nutiteq-3dsdk-build276.jar) - SDK 2.3 RC2. Adds globe and data sources. See email list for details.
-* Javadoc for 2.3 RC2 - [javadoc.zip](https://dl.dropboxusercontent.com/u/3573333/public_web/sdk_preview/nutiteq-3dsdk-build276-javadoc.zip).
 * AdvancedMap3D sample app, pre-built - [AdvancedMap3D-23rc.apk](https://dl.dropboxusercontent.com/u/3573333/public_web/sdk_preview/AdvancedMap3D-23rc.apk)
 
 ### Maven repository
