@@ -128,6 +128,7 @@ A lot of of more advanced samples and map data layers are in AdvancedMap3D appli
 
 ## 3D specific
 * [[Polygon3D is simplest object to get started with 3D world|Polygons-with-3D-height]]
+* [[Globe renderer]]
 * [[NMLModelDbLayer enables to include KMZ/Collada models to map|NML-3D-Models-map-layer]]
 * [[OpenStreetMap buildings in 3D|Online-OSM-3D-buildings]]
 * [[Stereo display mode]] for HTC and LG Real3D screens
