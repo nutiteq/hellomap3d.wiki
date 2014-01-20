@@ -16,6 +16,8 @@ There are few limitation that may need changes in source code:
 
 * Sky rendering is not currently supported, backdrop image is recommended instead. Backdrop image can be specified using Options.setBackgroundImageBitmap and Options.setBackgroundImageDrawMode(Options.DRAW_BACKDROP_BITMAP)
 
+![Nutiteq globe](https://dl.dropboxusercontent.com/u/3573333/3d/nutiteq_sdk_globe_airplane.png)
+
 # Performance optimization
 
 Globe rendering requires considerably more resources that flat rendering. There are few options that may  increase performance when switched off:
