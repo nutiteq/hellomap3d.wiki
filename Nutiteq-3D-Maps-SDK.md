@@ -14,4 +14,5 @@ This wiki is the guide to get started with [Nutiteq] (http://www.nutiteq.com/) 3
 1. [Get Started](Get Started)
 1. [Nutiteq sample apps](Nutiteq sample apps)
 1. [Common tasks](Common tasks) - more sample code
+1. [Support and discussions](Support and discussions)
 1. [License](License)
