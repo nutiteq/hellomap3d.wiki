@@ -8,7 +8,7 @@ This wiki is the guide to get started with [Nutiteq] (http://www.nutiteq.com/) 3
 * Many datasources built-in: raster and vector, online and offline
 * supports map projections, usable for GIS apps
 
-![Screenshot with 3D models](https://dl.dropbox.com/u/3573333/mapxt_3d_tallinn_device-2012-07-25-124845.png)
+![Nutiteq sample screens](https://dl.dropboxusercontent.com/u/3573333/public_web/nutiteq_flyerrow.png)
 
 1. [Downloads](Downloads)
 1. [Get Started](Get Started)
