@@ -1,5 +1,3 @@
-###  Introduction
-
 This wiki is the guide to get started with [Nutiteq] (http://www.nutiteq.com/) 3D maps SDK for Android. Nutiteq SDK is an advanced toolkit for mobile developers, which enables fast and flexible map display in 2D and 3D, independent on data sources. It has all your usual mapping SDK features (map panning, vector/raster overlays etc) plus some extras: 
 
 * 2.5/3D view: map tilting, rotating and 3D models
