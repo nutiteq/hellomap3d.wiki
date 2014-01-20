@@ -31,8 +31,6 @@ A lot of of more advanced samples and map data layers are in AdvancedMap3D appli
 * [[Spatialite layer]] - SQLite-based offline data storage
 * [[CartoDB layer]] uses [CartoDB](http://cartodb.com/) server API
 
-* Short overview of [[AdvancedLayers|other included layers]] 
-
 ## Routing
 * [[Online routing]] using MapQuest Open API or CloudMade Routing API backends
 * [[Offline routing]] using Graphhopper open source library
