@@ -1,26 +1,19 @@
-
 A lot of of more advanced samples and map data layers are in AdvancedMap3D application, which is also in the same GIT repository as simple HelloMap.
 
+## Objects on map
 * [[BasicMarker|Add a clickable marker to map]] - Add a clickable marker to map
-* [[BasicEvents|Listen and handle map events]] - Get clicks on objects, map movement and drawings
 * [[GPSAnimation|Show animated GPS location]] - Show animated GPS location, size depends on accuracy
+* [[VectorObjects]] - Add lines, polygons and points to map
+* [[Animated marker]] - animate markers, or any other objects on map
+
+## MapView manipulations
 * [[BasicConfiguration|Set MapView options]] - caching and other options for smoother UX
+* [[BasicEvents|Listen and handle map events]] - Get clicks on objects, map movement and drawings
 * [[HandleFlip|Handle device orientation change]], so map view is not reset
 * Setting [[Constraints]] to map manipulation (zoom, area, tilt, rotation)
 * [[Different device resolutions]] - how to handle huge variation of DPI on Android
-* [[VectorObjects]] - Add lines, polygons and points to map
-* [[Animated marker]] - animate markers, or any other objects on map
 * [[Map calculations]] - screen to geo, geo to screen etc
-* Take look to JavaDoc package found in root of sample application project. Check out MapView methods first of all, then Options and different Geometries which require Style definitions.
 * [[Upgrading from Nutiteq MGMaps SDK 1.x|Upgrade-from-SDK-1x]]
-
-## 3D specific
-* [[Polygon3D is simplest object to get started with 3D world|Polygons-with-3D-height]]
-* [[Globe renderer]]
-* [[NMLModelDbLayer enables to include KMZ/Collada models to map|NML-3D-Models-map-layer]]
-* [[OpenStreetMap buildings in 3D|Online-OSM-3D-buildings]]
-* [[Stereo display mode]] for HTC and LG Real3D screens
-* [[Single manipulatable 3D model on map]] load and show a small car
  
 ## Map Layers
 * [[Tile Sources]] - select base map, streets or satellites based on terms and needs
@@ -44,15 +37,22 @@ A lot of of more advanced samples and map data layers are in AdvancedMap3D appli
 ## Geocoding
 * [[Online geocoding]] 
 
-
 ## Labels
 * [[Custom Label]] - how to customise label balloons
 * [[Use View for Label]] - how to add view to map which looks like a balloon label.
 
-## Editing
+## Editing features
 * [[Editable MapView]] - how to create editable layers for vector editing. See this first.
   *  [[Editable CartoDB Layer]]  - specifics for CartoDB online editing
   *  [[Editable Spatialite Layer]] - specifics for Spatialite offline editing
+
+## 3D specific
+* [[Polygon3D is simplest object to get started with 3D world|Polygons-with-3D-height]]
+* [[Globe renderer]]
+* [[NMLModelDbLayer enables to include KMZ/Collada models to map|NML-3D-Models-map-layer]]
+* [[OpenStreetMap buildings in 3D|Online-OSM-3D-buildings]]
+* [[Stereo display mode]] for HTC and LG Real3D screens
+* [[Single manipulatable 3D model on map]] load and show a small car
 
 ## General notes
 * All resource images should be prepared as square with size of power of 2 to be compatible with maximum number of devices: 8x8, 16x16,32x32 etc. Some functions do fix (resize) the image automatically, but not all (yet).
