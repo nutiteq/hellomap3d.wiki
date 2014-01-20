@@ -16,17 +16,21 @@ A lot of of more advanced samples and map data layers are in AdvancedMap3D appli
 * [[Upgrading from Nutiteq MGMaps SDK 1.x|Upgrade-from-SDK-1x]]
  
 ## Map Layers
+### Raster
 * [[Tile Sources]] - select base map, streets or satellites based on terms and needs
-* [[CustomMarkerLayer|Custom Vector layer with Markers]] - sample custom layer with Marker objects. Data is loaded on-line, based on tiles (so it is cacheable in both server and client side).
 * [[WMS map layer]] - useful for GIS people. It requests WMS map by tiles, so you can have server-side caching in addition to client caching (which is done for tiles anyway).
-* [[Mapsforge layer]] - use [Mapsforge](http://code.google.com/p/mapsforge/) open source library to generate maps from offline vector data.
 * [[GDAL layer]] - use [GDAL library](http://www.gdal.org/) to read raster data from wide range of different data formats (e.g. GeoTIFF, BSB etc)
-* [[OGR layer]] - use [OGR library](http://www.gdal.org/ogr/) to read vector data from variety of file formats like ESRI Shapefiles, S-57, SDTS, Mapinfo mid/mif and TAB
-* [[Spatialite layer]] - SQLite-based offline data storage
 * [[Combined tile sources]] - combination of offline (packaged) map and online tiles
 * [[Offline map tiles]] - how to use offline maps with MBTiles, and other built-in source options
 * [[MapBox layer]] uses [MapBox](http://mapbox.com/) tiles with UTFGrid tooltips and legend
+
+### Vector
+* [[CustomMarkerLayer|Custom Vector layer with Markers]] - sample custom layer with Marker objects. Data is loaded on-line, based on tiles (so it is cacheable in both server and client side).
+* [[Mapsforge layer]] - use [Mapsforge](http://code.google.com/p/mapsforge/) open source library to generate maps from offline vector data.
+* [[OGR layer]] - use [OGR library](http://www.gdal.org/ogr/) to read vector data from variety of file formats like ESRI Shapefiles, S-57, SDTS, Mapinfo mid/mif and TAB
+* [[Spatialite layer]] - SQLite-based offline data storage
 * [[CartoDB layer]] uses [CartoDB](http://cartodb.com/) server API
+
 * Short overview of [[AdvancedLayers|other included layers]] 
 
 ## Routing
