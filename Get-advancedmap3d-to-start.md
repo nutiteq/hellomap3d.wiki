@@ -25,4 +25,3 @@ If you have not installed any Maven tools, then following steps should get you s
 
 Note that Some version combinations of Maven might not build Android projects on OSX. According to https://code.google.com/p/maven-android-plugin/issues/detail?id=395 should install older Maven version 3.0.5 instead of 3.1.1. Maven integration for Eclipse has currently 3.0.4 Maven which should work fine.
 
-## With Gradle and Android Studio
