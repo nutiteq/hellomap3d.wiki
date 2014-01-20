@@ -8,8 +8,9 @@ If you are new to Maven, and just want to get it running, then skipping Maven in
  2. select Import > GIT project, enter URI https://github.com/nutiteq/hellomap3d.git
  3. Select project: AdvancedMap3D, master branch.
  4. Add android-support-v4.jar as external library to the project. See http://stackoverflow.com/questions/18299898/the-import-android-support-cannot-be-resolved for a guide
- 5. if asked, select the highest Android API version what you have installed. Suggested are 4.0 and newer ones
- 6. Start the app
+ 5. if asked, select the highest Android API version what you have installed. Suggested is 4.4 (API level 19) 
+ 6. **Copy all .jar files from _extlibs_ folder to _libs_** folder of the project. This provides all dependencies, including Nutiteq SDK itself, and layer-specific dependencies
+ 7. Start the app
 
 ## With Maven
 
