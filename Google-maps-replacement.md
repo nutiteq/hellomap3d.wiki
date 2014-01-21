@@ -29,6 +29,7 @@ Nutiteq SDK does not provide compatibility layer to Google Maps API, and some pr
 
 **4. Initialize map**
 
+I'm impatient, so currently I use online map source. I'll change it with offline map layer source later.
 Nutiteq code:
 ```java
         // Nutiteq SDK
@@ -231,3 +232,9 @@ b) In Nutiteq code there is setFocusPoint:
 ```java
     mapView.setBoundingBox(new Bounds(xMin, yMax, xMax, yMin), true, 500);
 ```
+
+**9. Enable offline map**
+
+Key advantage of Nutiteq SDK is that you can select from wide variety of base map sources: you can use online or offline maps, different API-s (tiles, WMS), vector or raster sources and files, in-house, free OpenStreetMap or commercial map providers, you can use and even mix different map projections. With Google API you always must use their maps, with their mandatory branding and advertising. And their map source does not support offline maps.
+
+Above we used a free OpenStreetMap online map source, tiles provided by MapQuest. This is simple to get started, and you can use same source even for commercial apps.
