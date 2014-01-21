@@ -6,7 +6,7 @@ Following are steps made for an app which uses Google Map v2 Maps with Fragment 
  - show a line on map
 
 Additional features provided by Nutiteq SDK:
- - offline map source: users will have city map bundled with application and app does not require online connection for basic use. This is important for the target group: public transportation users.
+ - **offline map**: users will have city map bundled with application, therefore app does not require online connection for basic use. This is important for certain user groups who do not have data plan.
 
 ## Steps
 
@@ -29,7 +29,68 @@ Nutiteq SDK does not provide compatibility layer to Google Maps API, and some pr
 
 **4. Initialize map**
 
-**TODO**
+Nutiteq code:
+```java
+        // Nutiteq SDK
+        // enable logging for troubleshooting - optional
+        Log.enableAll();
+        Log.setTag("myMapApp");
+        
+        // Nutiteq MapView initialization and adding to layout
+        // You could also put MapView to Layout as any other View
+        mapView = new MapView(getActivity());
+        mapView.setLayoutParams(new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
+
+        // create internal settings for MapView
+        mapView.setComponents(new Components());
+
+        // Create base layer, online source here from MapQuest Open Tiles
+        RasterDataSource dataSource = new HTTPRasterDataSource(new EPSG3857(), 0, 18, "http://otile1.mqcdn.com/tiles/1.0.0/osm/{zoom}/{x}/{y}.png");
+        RasterLayer baseLayer = new RasterLayer(dataSource, 1);
+        mapView.getLayers().setBaseLayer(baseLayer);
+
+               // Activate some mapview options to make it smoother - optional
+        mapView.getOptions().setPreloading(true);
+        mapView.getOptions().setSeamlessHorizontalPan(true);
+        mapView.getOptions().setTileFading(true);
+        mapView.getOptions().setKineticPanning(true);
+        mapView.getOptions().setDoubleClickZoomIn(true);
+        mapView.getOptions().setDualClickZoomOut(true);
+
+        // set sky bitmap - optional, default - white
+        mapView.getOptions().setSkyDrawMode(Options.DRAW_BITMAP);
+        mapView.getOptions().setSkyOffset(4.86f);
+        mapView.getOptions().setSkyBitmap(
+            UnscaledBitmapLoader.decodeResource(getResources(),
+                R.drawable.sky_small));
+
+        // Map background, visible if no map tiles loaded - optional, default - white
+        mapView.getOptions().setBackgroundPlaneDrawMode(Options.DRAW_BITMAP);
+        mapView.getOptions().setBackgroundPlaneBitmap(
+            UnscaledBitmapLoader.decodeResource(getResources(),
+                R.drawable.background_plane));
+        mapView.getOptions().setClearColor(Color.WHITE);
+       
+      // add MapView as child of a LinearLayout container:
+        final LinearLayout mapContainer = (LinearLayout) v.findViewById(R.id.map_container);
+        mapContainer.addView(mapView);
+   }
+
+    // you have to start and stop map processes with the Fragment:
+    @Override
+    public void onStart() {
+      super.onStart();
+      mapView.startMapping();
+    }
+
+    @Override
+    public void onStop() {
+      mapView.stopMapping();
+      super.onStop();
+    }
+
+```
+
 
 **5. Adding Markers to map.** This does not require any bigger structural changes, just method signatures and parameters are different.
 
