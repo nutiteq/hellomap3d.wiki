@@ -37,7 +37,7 @@ Nutiteq code:
         Log.setTag("myMapApp");
         
         // Nutiteq MapView initialization and adding to layout
-        // You could also put MapView to Layout as any other View
+        // You could also define MapView with a Layout as any other View
         mapView = new MapView(getActivity());
         mapView.setLayoutParams(new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
 
@@ -49,7 +49,7 @@ Nutiteq code:
         RasterLayer baseLayer = new RasterLayer(dataSource, 1);
         mapView.getLayers().setBaseLayer(baseLayer);
 
-               // Activate some mapview options to make it smoother - optional
+        // Activate some mapview options to make it smoother - optional
         mapView.getOptions().setPreloading(true);
         mapView.getOptions().setSeamlessHorizontalPan(true);
         mapView.getOptions().setTileFading(true);
