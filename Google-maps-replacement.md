@@ -213,7 +213,7 @@ public class MapFragment extends Fragment{
 } // end of MapFragment
 ```
 
-8. **Set map center location (camera)**
+**8. Set map center location (camera)**
 
 a) In Google code you would use moveCamera or animateCamera:
 ```java
