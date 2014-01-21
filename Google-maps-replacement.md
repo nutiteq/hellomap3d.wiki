@@ -217,7 +217,7 @@ public class MapFragment extends Fragment{
 
 a) In Google code you would use moveCamera or animateCamera:
 ```java
-  getMap().moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(latitude, longitude), ZOOM_STREET_LEVEL));
+    getMap().moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(latitude, longitude), ZOOM_STREET_LEVEL));
 ```
 b) In Nutiteq code there is setFocusPoint:
 ```java
@@ -228,5 +228,6 @@ b) In Nutiteq code there is setFocusPoint:
 
 * If you want to **animate Camera** then add additional (last one) _duration_ parameter value to mapView.setFocusPoint or  mapView.setZoom methods. Value is in milliseconds, 500 would be similar to default Google speed.
 * If you want to animate camera to given area (to newLatLngBounds in Google terms) instead of center point, then find out bound coordinates in map layer projection which are (usually) not latitude and longitude - use _projection.fromWgs84()_ as given above and then:
-
+```java
     mapView.setBoundingBox(new Bounds(xMin, yMax, xMax, yMin), true, 500);
+```
