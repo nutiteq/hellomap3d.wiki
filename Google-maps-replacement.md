@@ -160,8 +160,8 @@ b) Nutiteq SDK, with samples how to customize styles:
 
 **7. Map event listeners:** touches and map movements
  - This is most complex part, the only place where you need a bit structural changes. Nutiteq SDK MapListener is not Interface, it is Abstract Class, so you cannot implement it, and you have to extend this.
- - In our sample case MapFragment itself was implementing MapListeners (GoogleMap.OnMarkerClickListener etc). As MapFragment extends Fragment, then it cannot extend Nutiteq MapListener and we need to use separate class MapEventListener (which extends MapListener). It can a private class, inside same .java file.
- - If your new listener is separate public Class, then you do not have direct access to the class members, as you would have with interface implementation. Passing needed members (including Fragment itself) as constructor parameters would be standard way. If it is nested class, then you can use fully qualified name: MapFragment.this.variableName instead of just variableName as you would have with Interface implementation.
+ - In our sample case MapFragment itself was implementing MapListeners (GoogleMap.OnMarkerClickListener etc). As MapFragment extends Fragment, then it cannot extend Nutiteq MapListener and we need to use separate class MapEventListener (which extends MapListener). It can a private inner class, inside same .java file.
+ - If your new listener is separate public Class, then you do not have direct access to the class members, as you would have with interface implementation. Passing needed members (including Fragment itself) as constructor parameters would be standard way. If it is inner (nested) class, then you can use fully qualified name: _MapFragment.this.variableName_ to access outer class members, instead of just _variableName_ as you would have with Interface implementation.
 
 Example:
 a) Map Marker click event listener with Google maps:
