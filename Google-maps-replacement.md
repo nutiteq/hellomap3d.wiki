@@ -1,10 +1,9 @@
 Following are steps made for an app which uses Google Map v2 Maps with Fragment to Nutiteq SDK. Map functionality is:
  - show interactive background map
  - show user (GPS) location on map
- - show bus stops as points on map
- - select bus stop, show tooltip with stop name
- - show selected bus route as line on map
- - filter stops for selected route
+ - show markers on map
+ - select a marker, show tooltip with name
+ - show a line on map
 
 Additional features provided by Nutiteq SDK:
  - offline map source: users will have city map bundled with application and app does not require online connection for basic use. This is important for the target group: public transportation users.
@@ -28,8 +27,11 @@ Nutiteq SDK does not provide compatibility layer to Google Maps API, and some pr
  - In this case we replace "extends SupportMapFragment" with "extends Fragment".
 
 
+**4. Initialize map**
 
-**4. Adding Markers to map.** This does not require any bigger structural changes, just method signatures and parameters are different.
+**TODO**
+
+**5. Adding Markers to map.** This does not require any bigger structural changes, just method signatures and parameters are different.
 
 a) Google code has a lot of default values, so the code will be shorter:
 
@@ -88,12 +90,12 @@ b) Nutiteq SDK, with samples how to customize styles:
 
 
 
-**5. Adding Line to map**
+**6. Adding Line to map**
 
  similar to markers
 
 
-**6. Map event listeners:** touches and map movements
+**7. Map event listeners:** touches and map movements
  - This is most complex part, the only place where you need a bit structural changes. Nutiteq SDK MapListener is not Interface, it is Abstract Class, so you cannot implement it, and you have to extend this.
  - In our sample case MapFragment itself was implementing MapListeners (GoogleMap.OnMarkerClickListener etc). As MapFragment extends Fragment, then it cannot extend Nutiteq MapListener and we need to use separate class MapEventListener (which extends MapListener). It can a private class, inside same .java file.
  - If your new listener is separate public Class, then you do not have direct access to the class members, as you would have with interface implementation. Passing needed members (including Fragment itself) as constructor parameters would be standard way. If it is nested class, then you can use fully qualified name: MapFragment.this.variableName instead of just variableName as you would have with Interface implementation.
