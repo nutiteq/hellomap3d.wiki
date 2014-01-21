@@ -58,6 +58,8 @@ Nutiteq code:
         mapView.getOptions().setDualClickZoomOut(true);
 
         // set sky bitmap - optional, default - white
+        // NB! you need background_plane.png and sky_small.png files with proper size - 
+        //    use samples from Nutiteq sample apps
         mapView.getOptions().setSkyDrawMode(Options.DRAW_BITMAP);
         mapView.getOptions().setSkyOffset(4.86f);
         mapView.getOptions().setSkyBitmap(
