@@ -3,7 +3,7 @@
 * [nutiteq-3d-sdk-2.3.0.jar](https://repository-nutiteq.forge.cloudbees.com/release/com/nutiteq/nutiteq-3d-sdk/2.3.0/nutiteq-3d-sdk-2.3.0.jar) - SDK
 * [nutiteq-3d-sdk-2.3.0-javadoc.jar](https://repository-nutiteq.forge.cloudbees.com/release/com/nutiteq/nutiteq-3d-sdk/2.3.0/nutiteq-3d-sdk-2.3.0-javadoc.jar) - API Javadoc
 * [Browse javadoc](http://nutiteq.github.com/hellomap3d/javadoc/)
-* **Maven**:
+* **Maven** pom.xml:
 
 ```xml
 	<repositories>
@@ -22,6 +22,33 @@
             ...
 	</dependencies>
 ```
+* **build.gradle** (Android Studio)
+```
+    repositories {
+        mavenCentral()
+// Nutiteq open access repository
+		maven {
+		        url "http://repository-nutiteq.forge.cloudbees.com/release/"
+		    }
+    }
+}
+
+dependencies {
+    // Nutiteq SDK itself, mandatory
+    compile "com.nutiteq:nutiteq-3d-sdk:2.3.0"
+
+    // additional dependencies for advanced layers
+    compile "com.google.code.gson:gson:2.2.3"
+    compile "com.jhlabs:javaproj-noawt:1.0.7"
+    compile "com.google.protobuf:protobuf-java:2.4.1"
+    compile "org.mapsforge.android:mapsforge-map:0.3.0"
+    compile "com.samskivert:jmustache:1.5"
+    compile "com.graphhopper:graphhopper:0.1.1"
+    compile "com.vividsolutions:jts:1.13"
+    compile "com.android.support:support-v4:18.0.+"
+}
+```
+
 
 ### Dependencies
 * For basic usage nutiteq-3d-sdk-2.3.0.jar is enough, no additional dependencies are needed
