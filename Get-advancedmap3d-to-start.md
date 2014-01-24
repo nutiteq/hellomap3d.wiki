@@ -14,9 +14,11 @@ If you have problems with Maven or Gradle, and/or just want to get it running as
 ## With Android Studio (and Gradle)
 This should be quite plug and play:
 
-1. Make sure you have the latest Android Studio and also latest Gradle (1.10 +) installed
-1. Start Android Studio, in Welcome screen select **Check Out from Version Control**, select GIT and give URL `https://github.com/nutiteq/hellomap3d.git`
-1. It will take few minutes to download the project, and you should have two working modules: HelloMap3D for simple app and AdvancedMap3D for many advanced samples.
+1. Make sure you have the latest Android Studio (tested with 0.4.3) and also latest Gradle (1.10 +) installed
+1. Start Android Studio, in Welcome screen select **Check Out from Version Control**, select **GIT** and give URL `https://github.com/nutiteq/hellomap3d.git`
+1. Grab a coffee- it will take few minutes to download the project.
+1. Select **Open project** when asked right after checkout, in _Import Project_ screen check that Gradle path is correct
+1. Finally you should have two working modules: **HelloMap3D** for simple app and **AdvancedMap3D** for many advanced samples.
 
 
 ## With Maven and Eclipse
