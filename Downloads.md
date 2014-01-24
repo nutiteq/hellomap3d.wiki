@@ -4,6 +4,7 @@
 * [nutiteq-3d-sdk-2.3.0-javadoc.jar](https://repository-nutiteq.forge.cloudbees.com/release/com/nutiteq/nutiteq-3d-sdk/2.3.0/nutiteq-3d-sdk-2.3.0-javadoc.jar) - API Javadoc
 * [Browse javadoc](http://nutiteq.github.com/hellomap3d/javadoc/)
 * **Maven**:
+
 ```xml
 	<repositories>
 		<repository>
