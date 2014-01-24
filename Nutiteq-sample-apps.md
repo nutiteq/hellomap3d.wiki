@@ -4,7 +4,7 @@
 
 ### AdvancedMap3D
 * Shows many advanced Layers and features
-* [[Get AdvancedMap3D to start|Get AdvancedMap3D to start]] - how to run it with or without Maven, some troubleshooting tips
+* [[Get AdvancedMap3D to start|Get AdvancedMap3D to start]] - how to run it with Eclipse or Android Studio
 
 ### Apps by Nutiteq from Google Play Store
 * [Offline Maps 3D](https://play.google.com/store/apps/details?id=com.nutiteq.app.nutimap3d) - offline maps for various countries, with basic 3D building blocks
