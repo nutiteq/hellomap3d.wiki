@@ -11,6 +11,6 @@ This wiki is the guide to get started with [Nutiteq] (http://www.nutiteq.com/) 3
 1. [Downloads](wiki/Downloads)
 1. [Get Started](wiki/Get Started)
 1. [Nutiteq sample apps](wiki/Nutiteq sample apps)
-1. [Common tasks](wiki/Common tasks) - Online/Offline Layers, Vector data, Routing, finetuning etc
+1. [Common tasks](wiki/Common tasks) - Online/Offline Layers, Vector data, Routing, geocoding, event handling, performance fine-tuning etc
 1. [Support and discussions](wiki/Support and discussions)
 1. [License](wiki/License)
