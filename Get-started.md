@@ -5,7 +5,7 @@ Expected result: http://youtu.be/WzqpEBjx6jg
 
 ###  Step-by-step guide
 
-This is how you can add map to your own app.
+This is how you can add map **to your own app**.
 
 1. **Define your application main layout** as **res/layout/main.xml**, so it has map element:
 ```xml
