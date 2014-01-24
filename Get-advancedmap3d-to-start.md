@@ -21,7 +21,7 @@ This should be quite plug and play:
 
 ## With Maven and Eclipse
 
-If you have not installed any Maven tools, then following steps should get you started:
+If you have not installed Maven tools and Eclipse plugins, then following steps should get you started:
  1. Make sure you have following Eclipse plug-ins. For Eclipse Kepler you can install easily both from Eclipse Marketplace:
 * **m2e - Maven integration for Eclipse**. This includes embedded Maven, which should be enough
 * **Android Configurator for M2E**. 
