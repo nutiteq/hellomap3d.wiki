@@ -8,6 +8,7 @@ Expected result: http://youtu.be/WzqpEBjx6jg
 This is how you can add map **to your own app**.
 
 1. **Define your application main layout** as **res/layout/main.xml**, so it has map element:
+
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -23,6 +24,7 @@ This is how you can add map **to your own app**.
 ```
 
 2. **Create map object**. Now we can define MapView type of member in your main activity class, load layout and load the MapView from layout. The object is created now.
+
 ```java
 public class HelloMap3DActivity extends Activity {
 
@@ -38,6 +40,7 @@ public class HelloMap3DActivity extends Activity {
 ```
 
 3. **Initialize and start map**. Map object itself does not work right away. Three steps are needed here as minimum: (a) define map configuration package, which is put in Components object, (b) define base map layer and finally (c) tell map object to start map activities (downloading threads etc). 
+
 ```java
       // define new configuration holder object
       mapView.setComponents(new Components());
