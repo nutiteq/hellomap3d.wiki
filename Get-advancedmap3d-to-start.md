@@ -11,6 +11,13 @@ If you have problems with Maven or Gradle, and/or just want to get it running as
  6. **Copy all .jar files from _extlibs_ folder to _libs_** folder of the project. This provides all dependencies, including Nutiteq SDK itself, and layer-specific dependencies
  7. Start the app
 
+## With Android Studio (and Gradle)
+This should be quite plug and play:
+1. Make sure you have the latest Android Studio and also latest Gradle (1.10 +) installed
+1. Start Android Studio, in Welcome screen select **Check Out from Version Control**, select GIT and give URL `https://github.com/nutiteq/hellomap3d.git`
+1. It will take few minutes to download the project, and you should have two working modules: HelloMap3D for simple app and AdvancedMap3D for many advanced samples.
+
+
 ## With Maven and Eclipse
 
 If you have not installed any Maven tools, then following steps should get you started:
