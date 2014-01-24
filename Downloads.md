@@ -22,7 +22,8 @@
             ...
 	</dependencies>
 ```
-* **build.gradle** (Android Studio)
+* **build.gradle** (Android Studio):
+
 ```
     repositories {
         mavenCentral()
