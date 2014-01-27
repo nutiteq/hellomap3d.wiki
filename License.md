@@ -1,4 +1,4 @@
-All the sample code in this project is free under MIT license.
+All the sample source code in this project is free under MIT license.
 
 There are following license options for **Nutiteq 3D maps SDK** core:
 
