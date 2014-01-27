@@ -13,6 +13,7 @@ Usage notes:
 * Not all GDAL drivers are compiled in, the ones which require additional dependencies (e.g. online data like WMS, or online databases) are therefore not available. If you really need some of these, then we could take a look if this is fixable.
 * We have tried out only small list of test files (GeoTIFF, NOAA KAP/BSB), other formats and raster encodings may or may not work. Please post to the nutiteq-dev list if your data did not work, and give us your data sample.
 * Currently included drivers:
+
 ```
 VRT (Virtual Raster)
 GTiff (GeoTIFF)
