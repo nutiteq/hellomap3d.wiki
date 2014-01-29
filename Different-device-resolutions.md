@@ -82,17 +82,22 @@ If you use DefaultLabels, then you have similar problem, texts are quite hard to
 There are two elements in this label: title and description. You should set increased font size for both:
 
 ```java
-   LabelStyle labelStyle = 
-      LabelStyle.builder()
-             .setEdgePadding(24)
-             .setLinePadding(12)
-             .setTitleFont(Typeface.create("Arial", Typeface.BOLD), 32)
-             .setDescriptionFont(Typeface.create("Arial", Typeface.NORMAL), 32)
-             .build();
+ // get relative scale from Activity
+ final float scale = getResources().getDisplayMetrics().density;
+ // style for marker labels
+   LabelStyle labelStyle = LabelStyle.builder()
+                       .setBackgroundColor(Color.BLACK)
+                       .setTitleColor(Color.WHITE)
+                       .setEdgePadding((int) (12 * scale))
+                       .setLinePadding((int) (12 * scale)) // not used here
+                       .setTipSize((int) (15 * scale))
+                       .setTitleFont(Typeface.create("Arial", Typeface.BOLD), 19 * scale)
+                       .setDescriptionFont(Typeface.create("Arial", Typeface.NORMAL), 17 * scale) 
+                       .build();
         
    Label markerLabel = new DefaultLabel("San Francisco", "Here is a marker", labelStyle);
 
-  // ... now crete Marker with the markerLabel
+  // ... now create Marker with the markerLabel
 ```
 
 In your case you may want to adjust the size based on real DPI, or use sample [from this stackoverflow question](http://stackoverflow.com/questions/3061930/how-to-set-unit-for-paint-settextsize), knowing that setTextSize is used from Paint.
@@ -104,9 +109,20 @@ The result:
 ## Text sizes
 
 For vector texts on map there is simply texts size parameter _TextStyle.setSize(),_ so you may want to adjust it based on DPI.
+```java
+ // get relative scale from Activity
+ final float scale = getResources().getDisplayMetrics().density;
+ // style for marker labels
+        TextStyle textStyle = TextStyle.builder()
+            .setSize((int) (16 * scale))
+            .setOffset2DY(0.2f).setColor(Color.BLACK)
+            .build();
+  // ... now you can create Text with the textStyle
+```
+
 
 ## Marker sizes
 
-To set Marker size use _MarkerStyle.setSize()_ parameter. This size is in OpenGL units, not in pixels, and one size should remain quite same for different resolution screens, something between 0.5 and 1.0 should work fine. You may want to adjust this size based on physical screen size, not DPI, so it is smaller on small screens where too big screen portion would be taken otherwise.
+To set Marker size use _MarkerStyle.setSize()_ parameter, but this size is in OpenGL units, not in pixels, and therefore generally **no Marker size adjustment is needed** for different resolution screens, something between 0.5 and 1.0 should work fine always. You may want to adjust this size based on physical screen size, not DPI, so it is smaller on small screens where too big screen portion would be taken otherwise.
 
 Use higher resolution images, at least 64x64 pixels, so it looks good on XXHDPI screen also. We suggest to use **UnscaledBitmapLoader.decodeResource()** method, as in code samples to avoid Android builder to downscale the image. Put the image to _drawable_ folder, without density selection.
