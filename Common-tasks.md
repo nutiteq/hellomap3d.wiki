@@ -5,6 +5,7 @@ A lot of of more advanced samples and map data layers are in AdvancedMap3D appli
 * [[GPSAnimation|Show animated GPS location]] - Show animated GPS location, size depends on accuracy
 * [[VectorObjects]] - Add lines, polygons and points to map
 * [[Animated marker]] - animate markers, or any other objects on map
+* [[Draw circle]] - for GPS "my location" for example
 
 ### MapView manipulations
 * [[BasicConfiguration|Set MapView options]] - caching and other options for smoother UX
