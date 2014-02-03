@@ -275,14 +275,14 @@ Above we used a free OpenStreetMap online map data source, in sample above the m
 Offline maps involves additional map data which needs to be added to the application. Nutiteq SDK supports different caching levels for this, and you can pick according to your needs:
 
 1. no map data is pre-loaded, online tiles are persistently cached
-1. map data is bundled with application APK, as raw image resources. APK has size limit of 50MB
+1. **map data is bundled with application APK**, as raw image resources. APK has size limit of 50MB
 1. map data is bundled as asset file, in MBTiles or MapsForge format. Also APK total size limit applies.
 1. map data is APK extension file. With this there is no APK size limit.
 1. map data is downloaded by application with user request, or automatically during first app startup.
 
 If the map data is single package (options 3. to 5. above) then application needs to copy data to device, to application data folder or SDCARD  (so-called external storage). Nutiteq SDK itself does not provide functions for this, this needs to be handled by application. Also you would need to make sure that the data is deleted with application uninstall. 
 
-If map data package is not too big (say about 20MB and 2000 map tiles) then the easiest way would be to bundle maps as raw image resources; this increases APK size, but there is no extra copy of data as the map tiles are loaded directly from APK. If the map tiles are with name pattern t{zoom}_{x}_{y}.png, then copy them to /res/raw folder and change map data source definition line to use _PackagedRasterDataSource_:
+If map data package is not too big (say about 20MB and 2000 map tiles) then the easiest way would be to bundle maps as raw image resources, this is option 2. above. This increases APK size, but there is no extra copy of data as the map tiles are loaded directly from APK. If the map tiles are with name pattern t{zoom}_{x}_{y}.png, then copy them to /res/raw folder and change map data source definition line to use _PackagedRasterDataSource_:
 
 ```java
 //  Replace online datasource with Packaged raster
@@ -291,14 +291,9 @@ If map data package is not too big (say about 20MB and 2000 map tiles) then the 
           baseLayer = new RasterLayer(dataSource, 1);
           mapView.getLayers().setBaseLayer(baseLayer);
 ```
-
-
 See following pages for other map sources:
 * [[Tile Sources]] - various online map types
 * [[Offline map tiles]] - more info about offline map options
-
-
-
 
 **10. Troubleshoot and have fun**
 
