@@ -305,7 +305,83 @@ See following pages for other map sources:
 * [[Tile Sources]] - various online map types
 * [[Offline map tiles]] - more info about offline map options
 
-**10. Troubleshoot and have fun**
+**10. My Location** indicator
+a) Google has built-in, simple to use, but not much configurable My Location animated indicator, and built-in button for it. You would enable this with just one line of code:
+```java
+   map.setMyLocationEnabled(true);
+```
+
+b) Nutiteq SDK does not have it, as by design it gives full control to the application. This means own decisions about layout and styles, and more code. Here are two features: animated location circle, and a UI button which jumps map to GPS location.
+
+1. Animated location circle. Here are relevant lines of code, from HelloMap3D project. Basically it draws a circle-shaped Line to a GeometryLayer, and changes vertex coordinates based on user location and location accuracy.
+
+```java
+  onCreate{
+       // 1. Create MapView layer for location circle
+        locationLayer = new GeometryLayer(mapView.getLayers().getBaseProjection());
+        mapView.getComponents().layers.addLayer(locationLayer);
+
+        // 2. add GPS My Location functionality as a separate class
+        final MyLocationCircle locationCircle = new MyLocationCircle(locationLayer);
+        initGps(locationCircle);
+        
+        // 3. Run animation to update location circle
+        locationTimer = new Timer();
+        locationTimer.scheduleAtFixedRate(new TimerTask() {
+            @Override
+            public void run() {
+                locationCircle.update(mapView.getZoom());
+            }
+        }, 0, 50);
+   }
+
+    protected void initGps(final MyLocationCircle locationCircle) {
+        final Projection proj = mapView.getLayers().getBaseLayer().getProjection();
+        
+        locationListener = new LocationListener() {
+            @Override
+            public void onLocationChanged(Location location) {
+                 locationCircle.setLocation(proj, location);
+                 locationCircle.setVisible(true);
+                     
+                 // recenter automatically to GPS point
+                 // TODO in real app this can be annoying for user, you should turn it off when user has moved map after recenter
+                 mapView.setFocusPoint(mapView.getLayers().getBaseProjection().fromWgs84(location.getLongitude(), location.getLatitude()), 500);
+            }
+
+            @Override
+            public void onStatusChanged(String provider, int status, Bundle extras) {
+                Log.debug("GPS onStatusChanged "+provider+" to "+status);
+            }
+
+            @Override
+            public void onProviderEnabled(String provider) {
+                Log.debug("GPS onProviderEnabled");
+            }
+
+            @Override
+            public void onProviderDisabled(String provider) {
+                Log.debug("GPS onProviderDisabled");
+            }
+        };
+        
+        LocationManager locationManager = (LocationManager) this.getSystemService(Context.LOCATION_SERVICE);
+        List<String> providers = locationManager.getProviders(true);
+        for(String provider : providers){
+            locationManager.requestLocationUpdates(provider, 10000, 100, locationListener);
+        }
+
+    }
+
+```
+The referred MyLocationCircle.java can be taken from HelloMap3D project: https://github.com/nutiteq/hellomap3d/blob/master/HelloMap3D/src/com/nutiteq/hellomap/MyLocationCircle.java
+
+2. Adding button to the top of map.
+
+
+
+
+**11. Troubleshoot and have fun**
 
 If you have issues, comments and improvement ideas, please post to nutiteq-dev list, all Nutiteq SDK users are welcome here.
 * email: nutiteq-dev@googlegroups.com
