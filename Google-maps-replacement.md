@@ -193,7 +193,7 @@ b) Nutiteq SDK code:
 ```
 
 **7. Map event listeners:** touches and map movements
- - This is most complex part, the only place where you need a bit structural changes. Nutiteq SDK MapListener is not Interface, it is Abstract Class, so you cannot implement it, and you have to extend this.
+ - This is most complex part here, the only place where you need a bit structural changes. Nutiteq SDK MapListener is not Interface, it is Abstract Class, so you cannot implement it, and you have to extend this.
  - In our sample case MapFragment itself was implementing MapListeners (GoogleMap.OnMarkerClickListener etc). As MapFragment extends Fragment, then it cannot extend Nutiteq MapListener and we need to use separate class MapEventListener (which extends MapListener). It can a private inner class, inside same .java file.
  - If your new listener is separate public Class, then you do not have direct access to the class members, as you would have with interface implementation. Passing needed members (including Fragment itself) as constructor parameters would be standard way. If it is inner (nested) class, then you can use fully qualified name: _MapFragment.this.variableName_ to access outer class members, instead of just _variableName_ as you would have with Interface implementation.
 
@@ -270,5 +270,40 @@ b) In Nutiteq code there is setFocusPoint:
 
 Key advantage of Nutiteq SDK is that you can select from wide variety of base map sources: you can use online or offline maps, different API-s (tiles, WMS), vector or raster sources and files, in-house, free OpenStreetMap or commercial map providers, you can use and even mix different map projections. With Google API you always must use their maps, with their mandatory branding and advertising. And their map source does not support offline maps.
 
-Above we used a free OpenStreetMap online map data source, specifically map tiles provided by MapQuest. This is simple to get started, and in fact you can use same source for free, even for commercial apps. But we can also replace this with offline source.
+Above we used a free OpenStreetMap online map data source, in sample above the map tiles are provided by MapQuest. This is simple to get started, and in fact you can use same source for free, even for commercial apps. 
 
+Offline maps involves additional map data which needs to be added to the application. Nutiteq SDK supports different caching levels for this, and you can pick according to your needs:
+
+1. no map data is pre-loaded, online tiles are persistently cached
+1. map data is bundled with application APK, as raw image resources. APK has size limit of 50MB
+1. map data is bundled as asset file, in MBTiles or MapsForge format. Also APK total size limit applies.
+1. map data is APK extension file. With this there is no APK size limit.
+1. map data is downloaded by application with user request, or automatically during first app startup.
+
+If the map data is single package (options 3. to 5. above) then application needs to copy data to device, to application data folder or SDCARD  (so-called external storage). Nutiteq SDK itself does not provide functions for this, this needs to be handled by application. Also you would need to make sure that the data is deleted with application uninstall. 
+
+If map data package is not too big (say about 20MB and 2000 map tiles) then the easiest way would be to bundle maps as raw image resources; this increases APK size, but there is no extra copy of data as the map tiles are loaded directly from APK. If the map tiles are with name pattern t{zoom}_{x}_{y}.png, then copy them to /res/raw folder and change map data source definition line to use _PackagedRasterDataSource_:
+
+```java
+//  Replace online datasource with Packaged raster
+//          RasterDataSource dataSource = new HTTPRasterDataSource(new EPSG3857(), 0, 18, "http://otile1.mqcdn.com/tiles/1.0.0/osm/{zoom}/{x}/{y}.png");
+          PackagedRasterDataSource dataSource = new PackagedRasterDataSource(new EPSG3857(), 0, 17, "t{zoom}_{x}_{y}", getActivity());
+          baseLayer = new RasterLayer(dataSource, 1);
+          mapView.getLayers().setBaseLayer(baseLayer);
+```
+
+
+See following pages for other map sources:
+* [[Tile Sources]] - various online map types
+* [[Offline map tiles]] - more info about offline map options
+
+
+
+
+**10. Troubleshoot and have fun**
+
+If you have issues, comments and improvement ideas, please post to nutiteq-dev list, all Nutiteq SDK users are welcome here.
+* email: nutiteq-dev@googlegroups.com
+* web forum: https://groups.google.com/forum/#!forum/nutiteq-dev
+
+We also private support and customisation services. Please email sales@nutiteq.com for info.
