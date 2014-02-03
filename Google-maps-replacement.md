@@ -292,6 +292,7 @@ If map data package is not too big (say about 20MB and 2000 map tiles) then the 
           mapView.getLayers().setBaseLayer(baseLayer);
 ```
 Files in project res/raw should look like following:
+
 ![Project sample](https://dl.dropboxusercontent.com/u/3573333/public_web/Screenshot%202014-02-03%2010.13.30.png)
 
 See following pages for other map sources:
