@@ -8,11 +8,11 @@ Here we replace _Google Map v2 for Android_ (with _SupportMapFragment_) to Nutit
 Additional features provided by Nutiteq SDK:
  - **offline map**: users will have city map bundled with application, therefore app does not require online connection for basic use. This is important for certain user groups who do not have data plan.
 
-## Steps
+## Replacing Google Maps with 10 steps
 
-The application had map functionality in own class, MapFragment.java
+This application had map functionality in own class, MapFragment.java, this is usually good pattern and it makes also Google Maps replacing easier.
 
-Nutiteq SDK does not provide compatibility layer to Google Maps API, and some principles are a bit different, so there is no plug-and-play replacement. However, several things are simpler
+Note that Nutiteq SDK does not provide direct compatibility layer to Google Maps API, and some API principles are a bit different. Therefore, API calls need to be changed, but very basic things are still the same: you have map view with interactive browsing built-in, your application-specific objects (markers and others) to be added on it and events to be handled.
 
 **1. Remove imports to Google Maps**
  - remove imports from java file, all _import com.google.android.gms.maps_...
@@ -30,8 +30,20 @@ Nutiteq SDK does not provide compatibility layer to Google Maps API, and some pr
 **4. Initialize map**
 
 Here I start with online map source to show fast results. I'll change it with offline map layer source later.
-Nutiteq map setup needs some explicit definitions, which are hidden in Google Maps:
+Nutiteq map setup needs some explicit definitions, which are hidden in Google Maps. Map setup is in own method setupMapView:
+
 ```java
+
+    // class member for map view
+    MapView mapView;
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+       View mainView = inflater.inflate(R.layout.fragment_map, container, false);
+       initMap(mainView);
+    }
+
+    private void setupMapView(View parentView) {
         // Nutiteq SDK
         // enable logging for troubleshooting - optional
         Log.enableAll();
@@ -76,7 +88,7 @@ Nutiteq map setup needs some explicit definitions, which are hidden in Google Ma
        
       // add MapView in code as child of a LinearLayout container
       //   as alternative you could define MapView directly in your layout
-        final LinearLayout mapContainer = (LinearLayout) v.findViewById(R.id.map_container);
+        final LinearLayout mapContainer = (LinearLayout) parentView.findViewById(R.id.map_container);
         mapContainer.addView(mapView);
    }
 
@@ -95,7 +107,7 @@ Nutiteq map setup needs some explicit definitions, which are hidden in Google Ma
 
 ```
 
-**5. Adding Markers to map.** This does not require any bigger structural changes, just method signatures and parameters are different.
+**5. Adding Markers to map.** This does not require any bigger structural changes, just method signatures and parameters are different. Note that Google Maps _InfoWindow_ is called _Label_ in Nutiteq terms.
 
 a) Google code has a lot of default values, so the code will look shorter:
 
@@ -151,12 +163,34 @@ b) Nutiteq SDK, with samples how to customize styles:
        mapView.selectVectorElement(marker); 
 ```
 
-
-
 **6. Adding Line to map**
 
- similar to markers
+a) Google maps code:
+```java
+  // line coordinates are in ArrayList<LatLng> lineCoords
+            PolylineOptions options = new PolylineOptions();
+            options.color(getResources().getColor(R.color.map_route_color));
+            for(LatLng latLng : lineCoords) {
+                options.add(latLng);
+            }
+            getMap().addPolyline(options);
+```
 
+b) Nutiteq SDK code:
+
+```java
+   // define style for line
+       LineStyle routeLineStyle = LineStyle.builder().setColor(getResources().getColor(R.color.map_route_color)).setWidth(0.1f).build();
+
+   // Create layer for Line geometries and add it to MapView
+        GeometryLayer routeLineLayer = new GeometryLayer(mapView.getLayers().getBaseProjection().);
+        mapView.getLayers().addLayer(routeLineLayer);
+
+   // Create line and add it to layer
+   // line coordinates are in ArrayList<MapPos> lineCoords
+        Line routeLine = new Line(lineCoords, null, routeLineStyle, null); 
+        routeLineLayer.add(routeLine);
+```
 
 **7. Map event listeners:** touches and map movements
  - This is most complex part, the only place where you need a bit structural changes. Nutiteq SDK MapListener is not Interface, it is Abstract Class, so you cannot implement it, and you have to extend this.
