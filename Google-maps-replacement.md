@@ -164,6 +164,10 @@ b) Nutiteq SDK, with samples how to customize styles:
        mapView.selectVectorElement(marker); 
 ```
 
+**Performance note**: Markers in Nutiteq SDK are Billboards, standing bitmaps, which will "stand up"  when you tilt the map view. On non-tilted it looks just same as Point object, which lays down on the ground. Rendering of Markers is technically significantly more expensive, as you can define that Markers will not be overlapping. So if you want just points on map, and do not use map tilting (2.5D view), then we suggest to use Point object instead of Markers. It is easy to switch them:
+* The styles and object constructors are very similar to Marker and Point objects, so search-replace Marker with Point
+* Use GeometryLayer instead of MarkerLayer where to put Points (there is no PointLayer)
+
 **6. Adding Line to map**
 
 a) Google maps code:
