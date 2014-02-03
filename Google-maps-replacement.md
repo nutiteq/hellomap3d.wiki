@@ -1,9 +1,9 @@
-Following are steps made for an app which uses Google Map v2 Maps with Fragment to Nutiteq SDK. Map functionality is:
+Here we replace _Google Map v2 for Android_ (with _SupportMapFragment_) to Nutiteq SDK. Map functionality is here quite common:
  - show interactive background map
  - show user (GPS) location on map
  - show markers on map
- - select a marker, show tooltip with name
- - show a line on map
+ - select a marker, **show Info Window** with object name
+ - **show a line** on map
 
 Additional features provided by Nutiteq SDK:
  - **offline map**: users will have city map bundled with application, therefore app does not require online connection for basic use. This is important for certain user groups who do not have data plan.
@@ -15,22 +15,22 @@ The application had map functionality in own class, MapFragment.java
 Nutiteq SDK does not provide compatibility layer to Google Maps API, and some principles are a bit different, so there is no plug-and-play replacement. However, several things are simpler
 
 **1. Remove imports to Google Maps**
- - remove imports from java file, all import com.google.android.gms.maps...
- - this will start to show all lines which need to be changed as errors in your IDE
+ - remove imports from java file, all _import com.google.android.gms.maps_...
+ - this will reveal quickly all the lines which need to be changed in your IDE
 
 **2. Clean up Manifest file**
- - remove Google Maps references from AndroidManifest.xml file, no need to add anything about Nutiteq there. Minimum is Internet permission.
- - then your app will be installable to Android devices without Google Maps / Google Services.
+ - Remove Google Maps references from _AndroidManifest.xml_ file, no need to add anything about Nutiteq there. Only requirement is INTERNET uses-permission.
+ - Your app will be installable to Android devices without Google Maps / Google Services.
 
-**3. Remove extending SupportMapFragment (or MapActivity)**
- - Nutiteq SDK does not require you to extend specific Fragment or Activity, you can just base on general Activity of Fragment, or use your own base class. Nutiteq MapView is like just any view, can work in more or less any context.
- - In this case we replace "extends SupportMapFragment" with "extends Fragment".
+**3. Remove _extends SupportMapFragment_ (or MapActivity)** from your map fragment/activity
+ - Nutiteq SDK does not require you to extend specific Fragment or Activity, you can just base on general Activity of Fragment, or use your own base class. Nutiteq MapView is like just any View and you can define it in Layout.
+ - In this case we replace "extends SupportMapFragment" with plain "extends Fragment".
 
 
 **4. Initialize map**
 
-I'm impatient, so currently I use online map source. I'll change it with offline map layer source later.
-Nutiteq code:
+Here I start with online map source to show fast results. I'll change it with offline map layer source later.
+Nutiteq map setup needs some explicit definitions, which are hidden in Google Maps:
 ```java
         // Nutiteq SDK
         // enable logging for troubleshooting - optional
@@ -50,7 +50,7 @@ Nutiteq code:
         RasterLayer baseLayer = new RasterLayer(dataSource, 1);
         mapView.getLayers().setBaseLayer(baseLayer);
 
-        // Activate some mapview options to make it smoother - optional
+        // Activate some mapview options to make map smoother
         mapView.getOptions().setPreloading(true);
         mapView.getOptions().setSeamlessHorizontalPan(true);
         mapView.getOptions().setTileFading(true);
@@ -58,9 +58,9 @@ Nutiteq code:
         mapView.getOptions().setDoubleClickZoomIn(true);
         mapView.getOptions().setDualClickZoomOut(true);
 
-        // set sky bitmap - optional, default - white
-        // NB! you need background_plane.png and sky_small.png files with proper size - 
-        //    use samples from Nutiteq sample apps
+        // set sky bitmap
+        // NB! you need background_plane.png and sky_small.png files in res/drawable folder 
+        //  start with samples from https://github.com/nutiteq/hellomap3d/tree/master/HelloMap3D/res/drawable 
         mapView.getOptions().setSkyDrawMode(Options.DRAW_BITMAP);
         mapView.getOptions().setSkyOffset(4.86f);
         mapView.getOptions().setSkyBitmap(
@@ -74,7 +74,8 @@ Nutiteq code:
                 R.drawable.background_plane));
         mapView.getOptions().setClearColor(Color.WHITE);
        
-      // add MapView as child of a LinearLayout container:
+      // add MapView in code as child of a LinearLayout container
+      //   as alternative you could define MapView directly in your layout
         final LinearLayout mapContainer = (LinearLayout) v.findViewById(R.id.map_container);
         mapContainer.addView(mapView);
    }
@@ -94,10 +95,9 @@ Nutiteq code:
 
 ```
 
-
 **5. Adding Markers to map.** This does not require any bigger structural changes, just method signatures and parameters are different.
 
-a) Google code has a lot of default values, so the code will be shorter:
+a) Google code has a lot of default values, so the code will look shorter:
 
 ```java
        MarkerOptions options = new MarkerOptions();
@@ -137,7 +137,6 @@ b) Nutiteq SDK, with samples how to customize styles:
 
         // define location in real layer projection. NB! coordinates are here X and Y, which are swapped from to Google lat,long order
         MapPos pos = mapView.getLayers().getBaseProjection().fromWgs84(-0.1f, 57.2f);
-
 
         // define Label, which is same as InfoWindow in Google terms
         // second line string can be null, or multi-line
