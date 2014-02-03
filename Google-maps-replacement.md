@@ -291,6 +291,9 @@ If map data package is not too big (say about 20MB and 2000 map tiles) then the 
           baseLayer = new RasterLayer(dataSource, 1);
           mapView.getLayers().setBaseLayer(baseLayer);
 ```
+Files in project res/raw should look like following:
+![Eclipse layout for res/raw tile drawables](https://www.dropbox.com/s/f78s9023vgfet4u/Screenshot%202014-02-03%2010.13.30.png)
+
 See following pages for other map sources:
 * [[Tile Sources]] - various online map types
 * [[Offline map tiles]] - more info about offline map options
