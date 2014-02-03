@@ -1,4 +1,7 @@
 A lot of of more advanced samples and map data layers are in AdvancedMap3D application, which is also in the same GIT repository as simple HelloMap.
+### Upgrading from other SDKs
+* [[Google maps replacement]]
+* [[Upgrading from Nutiteq MGMaps SDK 1.x|Upgrade-from-SDK-1x]]
 
 ### Objects on map
 * [[BasicMarker|Add a clickable marker to map]] - Add a clickable marker to map
@@ -14,7 +17,6 @@ A lot of of more advanced samples and map data layers are in AdvancedMap3D appli
 * Setting [[Constraints]] to map manipulation (zoom, area, tilt, rotation)
 * [[Different device resolutions]] - how to handle huge variation of DPI on Android
 * [[Map calculations]] - screen to geo, geo to screen etc
-* [[Upgrading from Nutiteq MGMaps SDK 1.x|Upgrade-from-SDK-1x]]
  
 ### Map Layers
 #### Raster
