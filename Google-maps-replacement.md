@@ -1,4 +1,4 @@
-Here we replace _Google Map v2 for Android_ (with _SupportMapFragment_) to Nutiteq SDK. It took about 1 man-day work from us, with quite common map functionality:
+Here we replace _Google Map v2 for Android_ (with _SupportMapFragment_) to Nutiteq SDK. It took about **one man-day work** from us, with quite common map functionality:
 
  - show interactive background map
  - show user (GPS) location on map
