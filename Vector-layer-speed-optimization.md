@@ -74,3 +74,14 @@ If you have big datasets (100,000+ objects), especially with very detailed and h
 ### 10. Split complex polygons
 
 Sometimes you may have really big polygons - hundreds of thousands of vertexes per single polygon. Prime example could be shoreline or whole country boundary. For these it is suggested to split polygon to squares, so you would have many much simpler polygons. If you need to render outline differently, then use original polygon outline, convert it to polyline and render as polyline layer. As example (or for real use) take a look to [OpenStreetMap coastline data](https://wiki.openstreetmap.org/wiki/Coastline#Rendering). 
+
+### 11. Use simpler linestyles
+
+LineStyle has parameter lineJoin, which means how polylines are added together. Nicer line joins are important for wide lines, but they require more GPU rendering processing power. Default line join is BEVEL_LINEJOIN, but if you define lineStyle with simpler NO_LINEJOIN then you may see performance improvement íf there is big number of lines in display. Code:
+```java
+        LineStyle lineStyle = LineStyle.builder()
+                .setWidth(0.05f)
+                .setLineJoinMode(LineStyle.NO_LINEJOIN)
+                .setColor(Color.BLUE)
+                .build();
+```
