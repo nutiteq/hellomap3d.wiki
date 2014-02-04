@@ -65,7 +65,7 @@ Spatialite layer has online simplification of data: number of vertexes is reduce
         dataSource.setAutoSimplify(2, metrics.widthPixels);
 ```
 
-Autosimplification makes rendering faster, but all the detailed vertexes still needed to be loaded from source data, so it has its limits. To make it even faster with the cost of data size increase see next point - pre-simplification.
+Similar method which makes it even faster, but with the cost of data size increase see next point - pre-simplification.
 
 ### 9. Pre-simplify data for lower zooms
 
