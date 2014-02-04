@@ -32,27 +32,29 @@ c) Object will be shown from zoom 10 to 12
         pointStyleSet.setZoomStyle(13, null); // reset style from zoom 13
 ```
 
-### 4. Show limited number of objects
-
-DataSources for GIS data (OGR and Spatialite) have method _setMaxElements()_ where you should set upper limit of objects which are shown in any given time. Good number depends on object type: with Point it can be few thousands (say 5000), with polygons and polylines it depends - for complex data it should be smaller (say 1000), for simpler data bigger (say 3000). What really matters is number of object segments, but this counter does not go to this details for sake of speed. This filter takes just first given N objects (rows) from dataset, depending on data layout it could be evenly distributed pseudo-random sample, or something different.
-
-### 5. Filter data based on object class
+### 4. Filter data based on object class
 
 Show only data what is relevant for the view, this is also good to make view user-friendly. Make sure to add normal (non-spatial) index to the fields which are used in the filter!
 
-### 6. Split data to separate tables
+### 5. Split data to separate tables
 
 It may be useful to split data, based on display zoom and object classes, or even regions to separate classes. This is always faster than using indexes
 
+### 6. Show limited number of objects
+
+DataSources for GIS data (OGR and Spatialite) have method _setMaxElements()_ where you should set upper limit of objects which are shown in any given time. Good number depends on object type: with Point it can be few thousands (say 5000), with polygons and polylines it depends - for complex data it should be smaller (say 1000), for simpler data bigger (say 3000). What really matters is number of object segments, but this counter does not go to this details for sake of speed. This filter takes just first given N objects (rows) from dataset, depending on data layout it could be evenly distributed pseudo-random sample, or something different.
+
+Note that AdvancedMap vector datasource samples have predefined object number limitation, in fact you have to define some upper number there, so if you really need to test your device with millions of objects in single view, just define very big value there.
+
 ## Point data
 
-### Use Points instead of Markers
+### 7. Use Points instead of Markers
 
 If you don not need 2.5D view of point objects with Billboard-style display, and view overlapping checks, then use Points. Especially view overlapping checks are expensive, so Point rendering is several times faster, and suggested for bigger datasets than few hundreds of objects.
 
 ## Line and polygon data
 
-### Use automatic simplification
+### 8. Use automatic simplification
 
 Spatialite layer has online simplification of data: number of vertexes is reduced automatically, keeping object shapes similar for given zoom level. Negative effect is that after quick zoom in you might notice that you will still see old, simplified object, and after brief moment this will be replaced by another, more detailed line or polygon. Automatic simplification is easy to turn on:
 ```java
@@ -65,10 +67,10 @@ Spatialite layer has online simplification of data: number of vertexes is reduce
 
 Autosimplification makes rendering faster, but all the detailed vertexes still needed to be loaded from source data, so it has its limits. To make it even faster with the cost of data size increase see next point - pre-simplification.
 
-### Pre-simplify data for lower zooms
+### 9. Pre-simplify data for lower zooms
 
 If you have big datasets (100,000+ objects), especially with very detailed and high-vertex polylines or polygon, then pre-generalization for lower zooms could help a lot. This means that for lower zoom levels you will show one table where data is simplified (generalised), and for more detailed zooms you will show technically different datasource (table in database, or shapefile), which has same data with less or no generalisation. So you have more layers with zoom-dependent display (see above). For pre-generalisation you can use Spatialite built-in st_simplify() function, or for other data formats like Shapefile I would suggest to try [ogr2ogr](http://www.gdal.org/ogr2ogr.html) with -simplify flag.
 
-### Split complex polygons
+### 10. Split complex polygons
 
 Sometimes you may have really big polygons - hundreds of thousands of vertexes per single polygon. Prime example could be shoreline or whole country boundary. For these it is suggested to split polygon to squares, so you would have many much simpler polygons. If you need to render outline differently, then use original polygon outline, convert it to polyline and render as polyline layer. As example (or for real use) take a look to [OpenStreetMap coastline data](https://wiki.openstreetmap.org/wiki/Coastline#Rendering). 
