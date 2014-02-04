@@ -189,7 +189,7 @@ b) Nutiteq SDK code:
        LineStyle routeLineStyle = LineStyle.builder().setColor(getResources().getColor(R.color.map_route_color)).setWidth(0.1f).build();
 
    // Create layer for Line geometries and add it to MapView
-        GeometryLayer routeLineLayer = new GeometryLayer(mapView.getLayers().getBaseProjection().);
+        GeometryLayer routeLineLayer = new GeometryLayer(mapView.getLayers().getBaseProjection());
         mapView.getLayers().addLayer(routeLineLayer);
 
    // Create line and add it to layer
