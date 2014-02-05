@@ -6,7 +6,7 @@ a) Nutiteq provided
 * Offline package size: e.g. Chicago city source data is 14GB in KMZ format, but only 1.3GB in Nutiteq package
 * The data is licensed per user and/or per region basis, and it depends on your application. Please email sales@nutiteq.com for more information.
 
-Here is sample screenshot of TomTom LOD4 city with Nutiteq SDK:
+Sample: TomTom LOD4 city with Nutiteq SDK:
 ![Chicago](https://dl.dropboxusercontent.com/u/3573333/public_web/3chicago-device-2013-09-24-174240.png)
 
 b) Use your own data sources
