@@ -21,12 +21,12 @@ A lot of of more advanced samples and map data layers are in AdvancedMap3D appli
 ### Map Layers
 #### Raster
 * [[Tile Sources]] - select base map, streets or satellites based on terms and needs
-* [[Data sources]] is general data source management API, useful for advanced and custom data sources
 * [[WMS map layer]] - useful for GIS people. It requests WMS map by tiles, so you can have server-side caching in addition to client caching (which is done for tiles anyway).
 * [[GDAL layer]] - use [GDAL library](http://www.gdal.org/) to read raster data from wide range of different data formats (e.g. GeoTIFF, BSB etc)
 * [[Combined tile sources]] - combination of offline (packaged) map and online tiles
 * [[Offline map tiles]] - how to use offline maps with MBTiles, and other built-in source options
 * [[MapBox layer]] uses [MapBox](http://mapbox.com/) tiles with UTFGrid tooltips and legend
+* [[Data sources]] API is general data source management API, useful for advanced and custom data sources
 
 #### Vector
 * [[Vector layer speed optimization]] - some hints to speed up vector layers with hundreds of thousands and more objects
