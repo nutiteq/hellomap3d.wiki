@@ -3,7 +3,10 @@ The most important measure for data size for rendering is number of graphical pr
 ## General hints
 ### 1. Use spatial indexes
 
-Make sure your dataset has spatial indexes. Spatialite has built-in functions for this. For Shapefiles you can use MapServer .qix or ESRI .sbn / .sbx indexes, see [OGR Shp page](http://www.gdal.org/ogr/drv_shapefile.html) for some hints.
+Make sure your dataset has spatial indexes. Spatialite has built-in functions for this. For Shapefiles you can use MapServer .qix or ESRI .sbn / .sbx indexes, for shapefile:
+```
+ogrinfo buildings.shp -sql "CREATE SPATIAL INDEX ON buildings"
+```
 
 ### 2. Avoid live processing
 
