@@ -126,7 +126,8 @@ Code sample:
 Usage notes:
 * Do not try to show thousands of objects at once. Reasonable limit could be 500 or so, especially for complex objects like Polygons and Lines which have a lot of vertexes.
 * Show vector data in higher zooms only, this also limits load of rendering
-* This layer implementation does not do (yet) automatic reprojection, so source data must be in same projection as BaseMapLayer.
+* This layer implementation does automatic reprojection, but it works faster if source data is in same projection as BaseMapLayer.
+* With big polygon and polyline datasets use generalized layer copies for lower zoom levels.
 * For bigger datasets (tens of thousands of objects or more) make sure that it has spatial index. For example Shapefiles should have qix file, or native Shapefile index. To generate index with OGR tools use:
 ```
 ogrinfo buildings.shp -sql "CREATE SPATIAL INDEX ON buildings"
