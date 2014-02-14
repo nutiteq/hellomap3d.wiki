@@ -50,7 +50,7 @@ Nutiteq SDK is map agnostic, it means that you can technically use any map sourc
 |<i> mapView.getLayers().setBaseLayer(new TMSMapLayer(new EPSG3857(), 0, 20, 1,
                 "http://otile1.mqcdn.com/tiles/1.0.0/osm/", "/", ".png"));
 </i>
-|<a href="http://otile1.mqcdn.com/tiles/1.0.0/map/15/5240/12661.jpg"><img src="http://otile1.mqcdn.com/tiles/1.0.0/map/15/5240/12661.jpg"/></a>
+|<a href="http://open.mapquest.com"><img src="http://otile1.mqcdn.com/tiles/1.0.0/map/12/654/1583.jpg"/></a>
 |Free. Please place “Tiles Courtesy of MapQuest ” on your page, or in the copyright area of the map and link the word “MapQuest” to http://www.mapquest.com. 
 |-
 |<a href="http://developer.mapquest.com/web/products/open/map">MapQuest Open Aerial</a>
