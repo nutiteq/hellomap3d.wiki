@@ -85,12 +85,13 @@ Nutiteq SDK is map agnostic, it means that you can technically use any map sourc
 | Free to use. Source: <a href="http://www.thunderforest.com/transport/">Thunderforest</a>
 |}
 
-Note: the code given in the table show how to construct a data source for map tiles. In order to use the data source, use the following code:
+
+Note: the code given in the table shows how to construct a tile data source. In order to use this data source, the following template can be used:
 
 <i>mapView.getLayers().setBaseLayer(new RasterLayer(dataSource, id))</i>
 
 
-where <i>dataSource</i> is the data source construction code from the table and <i>id</i> is a unique id for each layer.
+where <i>dataSource</i> is assigned with construction code from the table and <i>id</i> is a unique id for each layer.
 
 ==References==
 
