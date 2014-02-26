@@ -5,7 +5,6 @@ A lot of of more advanced samples and map data layers are in AdvancedMap3D appli
 
 ### Objects on map
 * [[BasicMarker|Add a clickable marker to map]] - Add a clickable marker to map
-* [[GPSAnimation|Show animated GPS location]] - Show animated GPS location, size depends on accuracy
 * [[VectorObjects]] - Add lines, polygons and points to map
 * [[Animated marker]] - animate markers, or any other objects on map
 * [[Draw circle]] - for GPS "my location" for example
