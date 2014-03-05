@@ -1,8 +1,8 @@
 Here we replace _Google Map v2 for Android_ (with _SupportMapFragment_) to Nutiteq SDK. It took no more than about one man-day work from us, with quite common map functionality:
 
- - show interactive background map
- - show user (GPS) location on map
- - show markers on map
+ - show interactive background map with OpenStreetMap
+ - show **user (GPS) location** on map
+ - show **markers on map**
  - select a marker, **show Info Window** with object name
  - **show a line** on map
 
