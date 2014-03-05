@@ -19,9 +19,11 @@ Note that Nutiteq SDK does not provide direct compatibility layer to Google Maps
  - remove imports from java file, all _import com.google.android.gms.maps_...
  - this will reveal quickly all the lines which need to be changed in your IDE
 
-**2. Clean up Manifest file**
+**2. Change project configuration**
  - Remove Google Maps references from _AndroidManifest.xml_ file, no need to add anything about Nutiteq there. Only requirement is INTERNET uses-permission.
  - Your app will be installable to Android devices without Google Maps / Google Services.
+ - Change project target from "Google API" to generic Android. Anything above version 9 (2.3) is fine.
+ - Add Nutiteq SDK to your project. See [Downloads](Downloads) how you can do it with dependency management (Maven or Gradle/Android Studio) or directly with jar file.
 
 **3. Remove _extends SupportMapFragment_ (or MapActivity)** from your map fragment/activity
  - Nutiteq SDK does not require you to extend specific Fragment or Activity, you can just base on general Activity of Fragment, or use your own base class. Nutiteq MapView is like just any View and you can define it in Layout.
