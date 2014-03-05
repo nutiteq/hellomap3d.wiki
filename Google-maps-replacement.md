@@ -204,6 +204,7 @@ b) Nutiteq SDK code:
  - If your new listener is separate public Class, then you do not have direct access to the class members, as you would have with interface implementation. Passing needed members (including Fragment itself) as constructor parameters would be standard way. If it is inner (nested) class, then you can use fully qualified name: _MapFragment.this.variableName_ to access outer class members, instead of just _variableName_ as you would have with Interface implementation.
 
 Example:
+
 a) Map Marker click event listener with Google maps:
 
 ```java
