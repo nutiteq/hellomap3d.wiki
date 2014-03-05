@@ -377,9 +377,7 @@ b) Nutiteq SDK does not have it, as by design it gives full control to the appli
 ```
 The referred MyLocationCircle.java can be taken from HelloMap3D project: https://github.com/nutiteq/hellomap3d/blob/master/HelloMap3D/src/com/nutiteq/hellomap/MyLocationCircle.java
 
-2. Adding button to the top of map.
-
-
+You probably want to add a "My Location" button to the top of map. You can use Android usual view system, and RelativeLayout to overlay two views, with a Button on top of MapView. Click on button initializes GPS.
 
 
 **11. Troubleshoot and have fun**
