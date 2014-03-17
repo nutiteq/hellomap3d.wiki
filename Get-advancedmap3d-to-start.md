@@ -8,8 +8,10 @@ If you have problems with Maven or Gradle, and/or just want to get it running as
  3. Select project: AdvancedMap3D, master branch.
  4. Add android-support-v4.jar as external library to the project. See http://stackoverflow.com/questions/18299898/the-import-android-support-cannot-be-resolved for a guide
  5. if asked, select the highest Android API version what you have installed. Suggested is 4.4 (API level 19) 
- 6. **Copy all .jar files from _extlibs_ folder to _libs_** folder of the project. This provides all dependencies, including Nutiteq SDK itself, and layer-specific dependencies
+ 6. **Copy all files and directories from _extlibs_ folder to _libs_** folder of the project. This provides all dependencies, including Nutiteq SDK itself, and layer-specific dependencies. *
  7. Start the app
+
+* - You can reduce APK size and development time a lot if you exclude mips and x86 subdirectories unless you really need them.
 
 ## With Android Studio (and Gradle)
 This should be quite plug and play:
@@ -33,5 +35,19 @@ If you have not installed Maven tools and Eclipse plugins, then following steps 
  4. Under project context menu select Maven > Update project...
  5. Build project
 
-Note that Some version combinations of Maven might not build Android projects on OSX. According to https://code.google.com/p/maven-android-plugin/issues/detail?id=395 should install older Maven version 3.0.5 instead of 3.1.1. Maven integration for Eclipse has currently 3.0.4 Maven which should work fine.
+**Notes:**
 
+1. Some version combinations of Maven might not build Android projects on OSX. According to https://code.google.com/p/maven-android-plugin/issues/detail?id=395 should install older Maven version 3.0.5 instead of 3.1.1. Maven integration for Eclipse has currently 3.0.4 Maven which should work fine.
+
+2. Eclipse Maven Android plug-in does not copy native libraries (OGR, GDAL, Spatialite, Proj.4) automatically, due to m2e-android limitation ([issue 44](https://github.com/rgladwell/m2e-android/issues/44)). You have two options to fix this:
+
+ a) manually copy extlibs/armeabi to libs/armeabi of the project, or
+
+ b) use command-line maven commands (in project root folder) to build and install app:
+
+```sh
+# build
+mvn clean package
+# install to attached device
+mvn install android:deploy
+```
