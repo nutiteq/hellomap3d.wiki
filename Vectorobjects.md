@@ -1,4 +1,5 @@
 To add Vector objects you need to:
+
 1. Create **GeometryLayer** and add it to MapView
 2. Define styles for objects
 3. Define objects
