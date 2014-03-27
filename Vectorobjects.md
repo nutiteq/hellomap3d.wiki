@@ -7,7 +7,7 @@ To add Vector objects you need to:
 
 Note that all the Geometry objects are immutable (except DynamicMarker).
 
-## Define styles
+## 1. Define styles
 ```java
         // define minimum zoom for vector style visibility. If 0, then objects are visible with any zoom.
         int minZoom = 10;
@@ -30,11 +30,12 @@ Note that all the Geometry objects are immutable (except DynamicMarker).
         StyleSet<PolygonStyle> polygonStyleSet = new StyleSet<PolygonStyle>(null);
         polygonStyleSet.setZoomStyle(minZoom, polygonStyle);
 ```
-## Create Point and add to layer
+## 2. Define vector objects
+### a) Create Point and add to layer
 ```java
     geomLayer.add(new Point(this.proj.fromWgs84(20.465881f,44.809122f),  new DefaultLabel("Zagreb"), pointStyle, null));
 ```
-## Create Lines with some predefined coordinates
+### b) Create Lines with some predefined coordinates
 ```java
         // define 2 lines as WGS84 coordinates in an array.
         double[][][] lCoordss = {{{0,0},{0,51},{22,51}},{{2,2},{2,50},{24,50}}};
@@ -49,7 +50,7 @@ Note that all the Geometry objects are immutable (except DynamicMarker).
             geomLayer.add(new Line(lPoses, new DefaultLabel("Line"), lineStyleSet, null));
         }
 ```
-## Create and add Polygon
+### c) Create and add Polygon
  It is very similar to Line case, except first and last coordinate must match, and you need to use PolygonStyle instead of LineStyle. Polygon can also have one or more holes.
 ```java
         // add polygon with a hole. Inner hole coordinates must be entirely within.
@@ -73,7 +74,7 @@ Note that all the Geometry objects are immutable (except DynamicMarker).
         geomLayer.add(new Polygon(outerPoses, holes, new DefaultLabel("Polygon"), polygonStyleSet, null));
 ```
 
-## Create layer and add to map
+## 3. Create layer and add to map
 ```java
    GeometryLayer geomLayer = new GeometryLayer(proj);
    mapView.getLayers().addLayer(geomLayer);
