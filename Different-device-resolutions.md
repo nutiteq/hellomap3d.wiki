@@ -14,17 +14,7 @@ There are two ways to solve this problem: using special tiles, or rescale existi
 
 Some tile sources support "high resolution" or "retina" tile versions, which look nicer in most smartphones (except LDPI), so we suggest to use these. Note that the actual resolution of the tiles is still technically the same: they are 256x256 pixels, but they have larger styles (especially texts) to be better rendered with higher DPI screen.
 
-a) **MapBox tiles** can be configured for 2x tiles in map settings. Nutiteq account has variations for "normal" and "retina" tiles for both Streets and Satellite tilesets, so you just use different map ID:
-* `nutiteq.map-78tlnlmb` - Satellite retina
-* `nutiteq.map-f0sfyluv` - Satellite non-retina
-* `nutiteq.map-aasha5ru` - Streets retina
-* `nutiteq.map-j6a1wkx0` - Streets non-retina
-
-```java
-    // MapBox Streets for Retina
-    mapView.getLayers().setBaseLayer(new TMSMapLayer(proj, 0, 19, 123,
-        "http://api.tiles.mapbox.com/v3/nutiteq.map-aasha5ru/", "/", ".png"));
-```
+a) **MapBox tiles** can be configured for 2x tiles in map settings. For example Nutiteq account has variations for "normal" and "retina" tiles for both Streets and Satellite tilesets, so you just use different map ID.
 
 Non-retina vs retina tiles with MapBox Satellite:
 
