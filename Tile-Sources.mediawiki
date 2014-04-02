@@ -14,13 +14,13 @@ Nutiteq SDK is map agnostic, it means that you can technically use any map sourc
 |Free for limited use. See <a href="http://wiki.openstreetmap.org/wiki/Tile_usage_policy">tile usage policy</a>.
 |-
 |<a href="http://www.mapbox.com">MapBox Streets</a>
-|<i> new MBOnlineRasterDataSource(new EPSG3857(), 0, 19, "nutiteq", "map-j6a1wkx0");
+|<i> new MBOnlineRasterDataSource(new EPSG3857(), 0, 19, "YOUR_MAPBOX_USER", "map-YOUR_MAPBOX_ID");
 </i>
 |<a href="http://a.tiles.mapbox.com/v3/nutiteq.map-j6a1wkx0/page.html"><img src="http://api.tiles.mapbox.com/v3/nutiteq.map-j6a1wkx0/14/8801/5373.png"/></a>
 |<a href='http://mapbox.com/about/maps' target='_blank'>MapBox Terms & Feedback</a>. Please <a href="http://www.mapbox.com">create your map</a> to use own account and map IDs.
 |-
 |<a href="http://www.mapbox.com">MapBox Satellite</a>
-|<i> new MBOnlineRasterDataSource(new EPSG3857(), 0, 19, "nutiteq", "map-f0sfyluv");
+|<i> new MBOnlineRasterDataSource(new EPSG3857(), 0, 19, "YOUR_MAPBOX_USER", "map-YOUR_MAPBOX_ID");
 </i>
 |<a href="http://a.tiles.mapbox.com/v3/nutiteq.map-f0sfyluv/page.html"><img src="http://api.tiles.mapbox.com/v3/nutiteq.map-f0sfyluv/17/65490/43588.png"/></a>
 |<a href='http://mapbox.com/about/maps' target='_blank'>MapBox Terms & Feedback</a>. Please <a href="http://www.mapbox.com">create your map</a> to use own account and map IDs.
