@@ -18,6 +18,8 @@ A lot of of more advanced samples and map data layers are in AdvancedMap3D appli
 * [[Map calculations]] - screen to geo, geo to screen etc
  
 ### Map Layers
+* Many layers given below are in own project: https://github.com/nutiteq/advancedlayers
+
 #### Raster
 * [[Tile Sources]] - select base map, streets or satellites based on terms and needs
 * [[WMS map layer]] - useful for GIS people. It requests WMS map by tiles, so you can have server-side caching in addition to client caching (which is done for tiles anyway).
