@@ -1,10 +1,11 @@
 ## Built-in data sources
-Nutiteq SDK core has a few offline map layers built-in. 
+Nutiteq SDK core has a few offline map data sources built-in. DataSource describes from where map image tiles are loaded and it is given as constructor parameter to RasterLayer.
 
 ### PackagedMapLayer
 **PackagedMapLayer** is a raster layer that reads map tiles bundled in the app project /res/raw/ folder. It is very easy to use: just copy the map tiles to /res/raw of your application project, and add the layer like this:
 ```java
-  PackagedMapLayer packagedMapLayer = new PackagedMapLayer(projection, 0, 4, 1313, "t", this);
+  RasterDataSource dataSource = new PackagedRasterDataSource(new EPSG3857(), 0, 3, "t{zoom}_{x}_{y}", getApplicationContext());
+  RasterLayer packagedMapLayer = new RasterLayer(dataSource, 16);
   mapView.getLayers().setBaseLayer(packagedMapLayer);
 
 ```
@@ -20,8 +21,8 @@ Nutiteq SDK core has a few offline map layers built-in.
 * Get tile files somehow to your device external storage. You may want to use [APK expansion files](http://developer.android.com/google/play/expansion-files.html) of Google Play store, use DropBox API or some other method. The packages can be quite large: hundreds of megabytes, and you would have thousands of files, which makes management of them a bit complex.
 * Add the layer in the application (as base map here), specify folder from where to load the files:
 ```java
-        StoredMapLayer storedMapLayer = new StoredMapLayer(projection, 256, 0,
-                17, 13, "OpenStreetMap", "/mnt/sdcard/maps/");
+        StoredRasterDataSource dataSource = new StoredRasterDataSource(new EPSG3857(), 256, 0, 17, "OpenStreetMap", "/mnt/sdcard/maps/");
+        RasterLayer storedMapLayer = new RasterLayer(dataSource, 135);
         mapView.getLayers().setBaseLayer(storedMapLayer);
 ```
 
@@ -36,8 +37,9 @@ Following layers are as source code in [AdvancedMap3D project](https://github.co
 
 ```java
         try {
-            MBTilesMapLayer dbLayer = new MBTilesMapLayer(proj, 0, 19, 1113, "/sdcard/mymaps.mbtiles", this);
-            mapView.getLayers().addLayer(dbLayer);
+            MBTilesRasterDataSource dataSource = new MBTilesRasterDataSource(new EPSG3857(), 0, 19, "/sdcard/mymaps.mbtiles", false, this);
+            RasterLayer mbLayer = new RasterLayer(dataSource, file.hashCode());
+            mapView.getLayers().addLayer(mbLayer);
         } catch (IOException e) {
             // means usually that given .mbtiles file is not found or cannot be opened as sqlite database
             Log.error(e.getLocalizedMessage());
