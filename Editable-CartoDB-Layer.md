@@ -4,8 +4,9 @@ See [[Editable MapView]] for general steps of editable MapView and editable laye
 
 * Your CartoDB account data (account name and key)
 * SQL templates for select, insert, update and delete. Most probably you need to care about table name there only, otherwise it is same as in sample code. But you can add here extra logic, like updating several tables with one update, add PostGIS functions etc.
-* Styles for all used geometry types
 * Multigeometry - saves data as MULTI* elements. Note that currently Nutiteq SDK does not keep multipolygon/line elements, during data reading it decomposes them to simple elements. Therefore EditableCartoDbDataSource **does not show MULTI* elements** (e.g. MultiPolygons) which have more than 1 component.
+
+Note that EditableCartoDbDataSource is itself an abstract class and requires user to define actual methods for building element styles and labels. The example below uses same style for all elements.
 
 Core code snippets - replace ALL_CAPS constants with your values :
 ```java
