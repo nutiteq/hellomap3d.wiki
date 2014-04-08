@@ -3,9 +3,10 @@ See [[Editable MapView]] for general steps of editable MapView and editable laye
 **EditableSpatialiteLayer** has following special arguments:
 
 * Spatialite connection helper instance
+* Geometry column name
 * Additional table columns to be added to userData
-* Maximum number of loaded objects
-* Styles for all used geometry types
+
+The class itself is abstract class and requires user to define own implementations for style and label factory methods.
 
 This layer uses **custom SQLite native library**, not Android built-in SQLite which does not support spatial operations. Following steps are needed to install this to your project:
 
