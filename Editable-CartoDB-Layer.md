@@ -1,11 +1,11 @@
 See [[Editable MapView]] for general steps of editable MapView and editable layer creation.
 
-**EditableCartoDbVectorLayer** takes several special arguments: 
+**EditableCartoDbDataSource** takes several special arguments: 
 
 * Your CartoDB account data (account name and key)
 * SQL templates for select, insert, update and delete. Most probably you need to care about table name there only, otherwise it is same as in sample code. But you can add here extra logic, like updating several tables with one update, add PostGIS functions etc.
 * Styles for all used geometry types
-* Multigeometry - saves data as MULTI* elements. Note that currently Nutiteq SDK does not keep multipolygon/line elements, during data reading it decomposes them to simple elements. Therefore EditableCartoDbVectorLayer **does not show MULTI* elements** (e.g. MultiPolygons) which have more than 1 component.
+* Multigeometry - saves data as MULTI* elements. Note that currently Nutiteq SDK does not keep multipolygon/line elements, during data reading it decomposes them to simple elements. Therefore EditableCartoDbDataSource **does not show MULTI* elements** (e.g. MultiPolygons) which have more than 1 component.
 
 Core code snippets - replace ALL_CAPS constants with your values :
 ```java
@@ -20,18 +20,18 @@ Core code snippets - replace ALL_CAPS constants with your values :
       int minZoom = 5;	 // minimal zoom to show the vector data
       int color = Color.BLUE;
 	
-      StyleSet<PointStyle> pointStyleSet = new StyleSet<PointStyle>();
+      final StyleSet<PointStyle> pointStyleSet = new StyleSet<PointStyle>();
       Bitmap pointMarker = UnscaledBitmapLoader.decodeResource(getResources(), R.drawable.point);
       PointStyle pointStyle = PointStyle.builder().setBitmap(pointMarker).setSize(0.05f).setColor(color).setPickingSize(0.2f).build();
       pointStyleSet.setZoomStyle(minZoom, pointStyle);
 
-      StyleSet<LineStyle> lineStyleSet = new StyleSet<LineStyle>();
+      final StyleSet<LineStyle> lineStyleSet = new StyleSet<LineStyle>();
       LineStyle lineStyle = LineStyle.builder().setWidth(0.05f).setColor(color).build();
       lineStyleSet.setZoomStyle(minZoom, lineStyle);
 
       // polygons are a bit transparent.
       PolygonStyle polygonStyle = PolygonStyle.builder().setColor(color & 0x80FFFFFF).setLineStyle(lineStyle).build();
-      StyleSet<PolygonStyle> polygonStyleSet = new StyleSet<PolygonStyle>(null);
+      final StyleSet<PolygonStyle> polygonStyleSet = new StyleSet<PolygonStyle>(null);
       polygonStyleSet.setZoomStyle(minZoom, polygonStyle);
 
 
@@ -45,7 +45,33 @@ Core code snippets - replace ALL_CAPS constants with your values :
       String updateSql = "UPDATE "+table+" SET the_geom=ST_Transform(!geom!, 4326), name=!name! WHERE cartodb_id=!id!";
       String deleteSql = "DELETE FROM "+table+" WHERE cartodb_id=!id!";
 
-      EditableCartoDbVectorLayer cartoDbLayer = new EditableCartoDbVectorLayer(mapView.getLayers().getBaseProjection(), account, apiKey, querySql, insertSql, updateSql, deleteSql, multiGeometry, pointStyleSet, lineStyleSet, polygonStyleSet, this);
+      EditableCartoDbDataSource dataSource =
+        new EditableCartoDbDataSource (mapView.getLayers().getBaseProjection(), account, apiKey, querySql, insertSql, updateSql, deleteSql, multiGeometry) {
+            @Override
+            protected Label createLabel(Map<String, String> userData) {
+                StringBuffer labelTxt = new StringBuffer();
+                for (Map.Entry<String, String> entry : userData.entrySet()){
+                    labelTxt.append(entry.getKey() + ": " + entry.getValue() + "\n");
+                }
+                return new DefaultLabel("Data:", labelTxt.toString());
+            }
+
+            @Override
+            protected StyleSet<PointStyle> createPointStyleSet(Map<String, String> userData, int zoom) {
+                return pointStyleSet;
+            }
+
+            @Override
+            protected StyleSet<LineStyle> createLineStyleSet(Map<String, String> userData, int zoom) {
+                return lineStyleSet;
+            }
+
+            @Override
+            protected StyleSet<PolygonStyle> createPolygonStyleSet(Map<String, String> userData, int zoom) {
+                return polygonStyleSet;
+            }
+      };
+      EditableCartoDbVectorLayer cartoDbLayer = new EditableGeometryLayer(dataSource);
       mapView.getLayers().addLayer(cartoDbLayer);
 
 // 4. Save data.
