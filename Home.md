@@ -12,6 +12,6 @@ This wiki is the guide to get started with [Nutiteq] (http://www.nutiteq.com/) 3
 1. [Get Started](wiki/Get Started)
 1. [Nutiteq sample apps](wiki/Nutiteq sample apps)
 1. [AdvancedLayers project](https://github.com/nutiteq/advancedlayers) - many advanced layers are in own project
-1. [Common tasks](wiki/Common tasks) - Online/Offline Layers, Vector data, Routing, geocoding, event handling, Labels, 3D, map data editing, performance fine-tuning etc
+1. [Common tasks](wiki/Common tasks) - Recipes for Online/Offline Layers, Vector data, Routing, Geocoding, event handling, Labels, 3D, map data editing, performance fine-tuning etc
 1. [Support and discussions](wiki/Support and discussions)
 1. [License](wiki/License)
