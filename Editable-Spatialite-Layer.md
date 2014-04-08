@@ -6,7 +6,7 @@ See [[Editable MapView]] for general steps of editable MapView and editable laye
 * Geometry column name
 * Additional table columns to be added to userData
 
-The class itself is abstract class and requires user to define own implementations for style and label factory methods.
+The class itself is abstract and requires user to define own implementations for style and label factory methods.
 
 This layer uses **custom SQLite native library**, not Android built-in SQLite which does not support spatial operations. Following steps are needed to install this to your project:
 
