@@ -1,12 +1,12 @@
 ## Introduction
-AdvancedMap project has **com.nutiteq.editable.EditableMapView** class, which is extension of MapView for interactivity on map. Specifically it has logics of editing of vector elements: points, markers, lines, polygons. It is done in top of core SDK with no special functions or changes in the core or MapView itself.
+AdvancedMap project has **com.nutiteq.editable.EditableMapView** class, which is extension of MapView for interactivity on map. Specifically it has logic of editing of vector elements: points, markers, lines, polygons. It is implemented on top of core SDK (with no changes in the core or MapView itself).
 
-There are several sample app Activities for data editing:
+There are two sample app Activities for data editing:
 
 * **Editable CartoDB** - edit data in CartoDB table, using their online API. Sample is with some Nutiteq test tables.
-* **Editable Spatialite**-  select Spatialite file, one table from it, and edit the data. This is sample for offline editing.
+* **Editable Vector File** -  this sample requires user to select a Shapefile or Spatialite file, one table from it, and edit the data. This is a sample for offline editing.
 
-Basic editing logics for polygons, lines and points is same for both, see following video:
+Basic editing implementation for polygons, lines and points is same for both, see following video:
 
 <a href="http://vimeo.com/69880880">![Editing video sample](https://dl.dropboxusercontent.com/u/3573333/public_web/vimeo_editview.png)</a>
 
@@ -20,7 +20,8 @@ Configure map settings and base layer (usually a raster layer), as in usual app.
 
 ### 3. Add editable layer
 
-AdvancedMap has two ready-made sample implementations: [[Editable CartoDB Layer]] and [[Editable Spatialite Layer]]. You can create own layer implementations, see next chapter about this.
+Instead of GeometryLayer, EditableGeometryLayer with special editable data source has to be used.
+AdvancedMap has three ready-made editable datasources: CartoDB data source, OGR (Shapefile) data source and Spatialite datasource. It is easy to create own data source implementations, see next chapter about this.
 
 ### 4. Define EditableMapView.EditEventListener
 
@@ -44,11 +45,16 @@ Editable view uses special overlay layer for displaying control points that can 
 
 Overlay layer is created/removed dynamically by EditableMapView object. It is important to always call EditableMapView.stopMapping when Activity receives onStop event - otherwise the duplicate overlay layers can be created after device orientation changes.
 
-## Create editable Vector Layer
+## Create custom editable vector data source
 
-Minimum requirements editable vector layer implementation:
+**EditableVectorDataSource** is a simple interface built on top of normal vector data source:
 
-1. extend EditableGeometryDbLayer
-1. Implement data read methods: queryElements to get data, and getDataExtent to get extent
-1. Implement data write methods: insertElement, updateElement, deleteElement for to your storage
-1. Implement some additional methods: cloneUserData, createLabel
+```java
+public interface EditableVectorDataSource<T extends VectorElement> extends VectorDataSource<T> {
+	long insertElement(T element);
+	void updateElement(long id, T element);
+	void deleteElement(long id);
+}
+```
+
+It is recommended to first create a non-editable data source and then extend the class by implementing additional editable vector data source methods.
