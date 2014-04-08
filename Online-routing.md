@@ -1,5 +1,7 @@
 For online routing there are couple of backend implementations. CloudMade is based on XML response, MapQuest provides JSON data, which is much clearer to parse. All the backend servers provide their specific additional data, and somewhat different logics, so you probably want to modify these server API implementations.
 
+**Update 2014 March:** CloudMade API service is deprecated since May 2014, we suggest to use Mapquest instead.
+
 Both routing samples in AdvancedMap3D sources require that you click on two locations on map (start and end point), and it shows route as Line (click on line to see route lenght) and turn points as markers (click on marker shows turn instructions).
  
 ## MapQuest Directions API
@@ -65,60 +67,5 @@ See AdvancedMap3D sample app has **MapQuestRouteActivity**.
 
        // finally load and add turn marker images - takes time (some seconds) as these are loaded online
         directionsService.startRoutePointMarkerLoading(markerLayer, MARKER_SIZE);
-    }
-```
-
-## CloudMade routing API
-
-General usage pattern is same as with MapQuest. See **CloudMadeRouteActivity.java** in AdvancedMap3D app. Important differences:
-
-1. CloudMade tiles supports 2x tiles which are nice in high-resolution (HDPI etc) devices. Which is most Android devices. The texts are larger and better readable. So map tile definition for CloudMade would be:
-```java
-	// use special style for high-density devices
-		DisplayMetrics metrics = new DisplayMetrics();
-		getWindowManager().getDefaultDisplay().getMetrics(metrics);
-		String cloudMadeStyle = "997";
-
-		if(metrics.densityDpi == DisplayMetrics.DENSITY_HIGH){
-		    cloudMadeStyle  = "997@2x";
-		}
-		
-        TMSMapLayer mapLayer = new TMSMapLayer(new EPSG3857(), 0, 18, 0,
-                "http://b.tile.cloudmade.com/"+CLOUDMADE_KEY+"/"+cloudMadeStyle+"/256/", "/", ".png");
-        mapView.getLayers().setBaseLayer(mapLayer);
-```
-2. Calling CloudMade routing service is similar to MapQuest, just some route-specific parameters are a bit different:
-```java
-	@Override
-    public void showRoute(final double fromLat, final double fromLon,
-            final double toLat, final double toLon) {
-
-        Log.debug("calculating path " + fromLat + "," + fromLon + " to "
-                + toLat + "," + toLon);
-
-        Projection proj = mapView.getLayers().getBaseLayer().getProjection();
-        stopMarker.setMapPos(proj.fromWgs84(toLon, toLat));
-
-        CloudMadeDirections directionsService = new CloudMadeDirections(this, new MapPos(fromLon, fromLat), new MapPos(toLon, toLat), CloudMadeDirections.ROUTE_TYPE_CAR, CloudMadeDirections.ROUTE_TYPE_MODIFIER_FASTEST, CLOUDMADE_KEY, proj);
-        directionsService.route();
-    }
-```
-3. CloudMade marker images for turn instructions are hardcoded to application, so no need to download them and showing route result is faster:
-```java
-    @Override
-    public void routeResult(Route route) {
-        
-        if(route.getRouteResult() != Route.ROUTE_RESULT_OK){
-            Toast.makeText(this, "Route error", Toast.LENGTH_LONG).show();
-            return;
-        }
-        
-        routeLayer.clear();
-        routeLayer.add(route.getRouteLine());
-        Log.debug("route line points: "+route.getRouteLine().getVertexList().size());
-//        Log.debug("route line: "+route.getRouteLine().toString());
-        markerLayer.addAll(CloudMadeDirections.getRoutePointMarkers(routeImages, MARKER_SIZE, route.getInstructions()));
-        mapView.requestRender();
-        Toast.makeText(this, "Route "+route.getRouteSummary(), Toast.LENGTH_LONG).show();
     }
 ```
