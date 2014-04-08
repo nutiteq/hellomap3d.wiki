@@ -2,7 +2,7 @@ See [[Editable MapView]] for general steps of editable MapView and editable laye
 
 **EditableSpatialiteLayer** has following special arguments:
 
-* Spatialite connection: file path, table name, column
+* Spatialite connection helper instance
 * Additional table columns to be added to userData
 * Maximum number of loaded objects
 * Styles for all used geometry types
@@ -15,9 +15,17 @@ This layer uses **custom SQLite native library**, not Android built-in SQLite wh
 Core code snippets - replace ALL_CAPS constants with your values:
 ```java
     // 1. create stylesets. You may need just one of them
+    final StyleSet<PointStyle> pointStyleSet = new StyleSet<PointStyle>();
     PointStyle pointStyle = PointStyle.builder().setColor(Color.GREEN).setSize(0.2f).build();
+    pointStyleSet.setZoomStyle(0, pointStyle);
+
+    final StyleSet<LineStyle> lineStyleSet = new StyleSet<LineStyle>();
     LineStyle lineStyle = LineStyle.builder().setWidth(0.1f).setColor(Color.BLUE).build();
+    lineStyleSet.setZoomStyle(0, lineStyle);
+
+    final StyleSet<PolygonStyle> polygonStyleSet = new StyleSet<PolygonStyle>();
     PolygonStyle polygonStyle = PolygonStyle.builder().setColor(Color.BLUE | Color.GREEN).build();
+    polygonStyleSet.setZoomStyle(0, polygonStyle);
 
     // 2. define data source parameters
     String dbPath = "YOUR_DB_FILE_PATH";
@@ -25,14 +33,32 @@ Core code snippets - replace ALL_CAPS constants with your values:
     String geomColumn = "YOUR_GEOMETRY_COLUMN_NAME";
     // define array of columns what you need later to be shown, usually objects have "name" column
     String[] userDataColumns = new String[]{"name"};
-    // here if more than 500 objects are in given view, then these will be hidden, until user zooms in enough
-    int maxObjects = 500;
 
     // 3. create editable layer. 
-    dbEditableLayer = new EditableSpatialiteLayer(new EPSG3857(), dbPath, tableName,
-    		geomColumn, userDataColumns, maxObjects, new StyleSet<PointStyle>(pointStyle), 
-    		new StyleSet<LineStyle>(lineStyle), 
-    		new StyleSet<PolygonStyle>(polygonStyle), this);
+    EditableSpatialiteDataSource dataSource = new EditableSpatialiteDataSource(
+       new EPSG3857(), new SpatialLiteDbHelper(dbPath),
+       tableName, geomColumn, userDataColumns, null) {
+            @Override
+            protected Label createLabel(Map<String, String> userData) {
+                return null; // no label
+            }
+
+            @Override
+            protected StyleSet<PointStyle> createPointStyleSet(Map<String, String> userData, int zoom) {
+                return pointStyleSet;
+            }
+
+            @Override
+            protected StyleSet<LineStyle> createLineStyleSet(Map<String, String> userData, int zoom) {
+                return lineStyleSet;
+            }
+
+            @Override
+            protected StyleSet<PolygonStyle> createPolygonStyleSet(Map<String, String> userData, int zoom) {
+                return polygonStyleSet;
+            }
+    };
+    EditableGeometryLayer dbEditableLayer = new EditableGeometryLayer(dataSource);
     mapView.getLayers().addLayer(dbEditableLayer);
 
     // 4. It is often useful to zoom map automatically to data extent
