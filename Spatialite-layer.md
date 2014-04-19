@@ -75,8 +75,8 @@ Following code shows usage of the layer, with several tables in one view:
         getWindowManager().getDefaultDisplay().getMetrics(metrics);
         dataSource.setAutoSimplify(2, metrics.widthPixels);
 
+        // create and add layer to map
         GeometryLayer spatialiteLayer = new GeometryLayer(dataSource);
-
         mapView.getLayers().addLayer(spatialiteLayer);
 
         // finally zoom mapView to map data extents
