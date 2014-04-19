@@ -1,12 +1,4 @@
-AdvancedMap3D includes pre-compiled version of [Spatialite](https://www.gaia-gis.it/fossil/libspatialite/home) (version 3.0) native library.
-
-Spatialite requires following components:
-
-1. JNI Java wrapper for SQLite: [jsqlite package](https://github.com/nutiteq/hellomap3d/tree/master/AdvancedMap3D/src/main/java/jsqlite). Note that the API is different from Android built-in SQLite API.
-2. Pre-built arm library **libproj.so**, should be in your project [libs/armeabi](https://github.com/nutiteq/hellomap3d/tree/master/AdvancedMap3D/libs/armeabi) folder. 
-3. VectorLayer for Nutiteq 3D SDK: [SpatialiteLayer.java](https://github.com/nutiteq/hellomap3d/blob/master/AdvancedMap3D/src/main/java/com/nutiteq/layers/vector/SpatialiteLayer.java)
-4. Database helper class: [SpatialLiteDb.java](https://github.com/nutiteq/hellomap3d/blob/master/AdvancedMap3D/src/main/java/com/nutiteq/layers/vector/SpatialLiteDb.java) opens database, requests list of table spatial metadata and enables BBOX-based queries with projection transformations if needed
-5. Database file used in following sample code: [Romainan OSM dataset (284 MB)](https://www.dropbox.com/s/j4aahjo7whkzx2r/romania_sp3857.sqlite), or Italian sample database with different projection [test-2.3.sqlite (8 MB)](https://dl.dropboxusercontent.com/u/3573333/public_web/test-2.3.sqlite).
+AdvancedLayers includes already pre-compiled version of [Spatialite](https://www.gaia-gis.it/fossil/libspatialite/home) native library with dependencies (sqlite and proj.4).
 
 Following code shows usage of the layer, with several tables in one view:
 
@@ -15,14 +7,21 @@ Following code shows usage of the layer, with several tables in one view:
         int minZoom = 10;
 
         // open database connection, query metadata
-        SpatialLiteDb spatialLite = new SpatialLiteDb(dbPath);
-        Map<String, DBLayer> dbMetaData = spatialLite.qrySpatialLayerMetadata();
+        try {
+            spatialLite = new SpatialLiteDbHelper(dbPath);
+        } catch (IOException e) {
+            Log.error(e.getLocalizedMessage());
+            Toast.makeText(this, "ERROR "+e.getLocalizedMessage(), Toast.LENGTH_LONG).show();
+            return;
+        }
+        dbMetaData = spatialLite.qrySpatialLayerMetadata();
 
-        // print spatial tables, their geometry columns
-       for (String layerKey : dbMetaData.keySet()) {
-            DBLayer layer = dbMetaData.get(layerKey);
+        ArrayList<String> tables = new ArrayList<String>();
+
+        for (String layerKey : dbMetaData.keySet()) {
+            SpatialLiteDbHelper.DbLayer layer = dbMetaData.get(layerKey);
             Log.debug("layer: " + layer.table + " " + layer.type + " geom:"
-                    + layer.geomColumn+ " SRID:"+layer.srid);
+                    + layer.geomColumn+ " SRID: "+layer.srid);
         }
 
         // define styles for all 3 object types: point, line and polygon
@@ -41,31 +40,53 @@ Following code shows usage of the layer, with several tables in one view:
         StyleSet<PolygonStyle> polygonStyleSet = new StyleSet<PolygonStyle>(null);
 		polygonStyleSet.setZoomStyle(minZoom, polygonStyle);
 
-        // define layers - one layer per table
-        SpatialiteLayer spatialiteLayerPt = new SpatialiteLayer(proj, dbPath, "pt_tourism",
-                "GEOMETRY", new String[]{"name"}, 500, pointStyleSet, null, null);
+        // define datasource for Spatialite. Here you define also labels and styles for elements.
+        // replace TABLE_NAME and GEOMETRY_COLUMN_NAME for your table name and column name
+        SpatialiteDataSource dataSource = new SpatialiteDataSource(new EPSG3857(), spatialLite, "TABLE_NAME", "GEOMETRY_COLUMN_NAME", null, null) {
+            @Override
+            protected Label createLabel(Map<String, String> userData) {
+                  // create popup label for object based on attribute values - here just add all table fields
+                  StringBuffer labelTxt = new StringBuffer();
+                  for(Map.Entry<String, String> entry : userData.entrySet()){
+                      labelTxt.append(entry.getKey() + ": " + entry.getValue() + "\n");
+                  }
+                  return new DefaultLabel("Data:", labelTxt.toString(), labelStyle);
 
-        mapView.getLayers().addLayer(spatialiteLayerPt);
+            }
 
-        SpatialiteLayer spatialiteLayerLn = new SpatialiteLayer(proj, dbPath, "ln_railway",
-                "GEOMETRY", new String[]{"sub_type"}, 500, null, lineStyleSet, null);
+            // to make styles depending on object attributes use userData (see createLabel)
+            @Override
+            protected StyleSet<PointStyle> createPointStyleSet(Map<String, String> userData, int zoom) {
+                return pointStyleSet;
+            }
 
-        mapView.getLayers().addLayer(spatialiteLayerLn);
+            @Override
+            protected StyleSet<LineStyle> createLineStyleSet(Map<String, String> userData, int zoom) {
+                return lineStyleSet;
+            }
 
-        SpatialiteLayer spatialiteLayerHw = new SpatialiteLayer(proj, dbPath, "ln_highway",
-               "GEOMETRY", new String[]{"name"}, 500, null, lineStyleSetHw, null);
+            @Override
+            protected StyleSet<PolygonStyle> createPolygonStyleSet(Map<String, String> userData, int zoom) {
+                return polygonStyleSet;
+            }
+        };
 
-        mapView.getLayers().addLayer(spatialiteLayerHw);
+        // do not load more than 1000 objects - avoid memory overflow. you can load more points, less polygons
+        dataSource.setMaxElements(1000);
 
-        SpatialiteLayer spatialiteLayerPoly = new SpatialiteLayer(proj, dbPath, "pg_boundary",
-                "GEOMETRY", new String[]{"name"}, 500, null, null, polygonStyleSet);
+        // define 2 pixel accuracy (based on screen width) for automatic polygon/line simplification
+        DisplayMetrics metrics = new DisplayMetrics();
+        getWindowManager().getDefaultDisplay().getMetrics(metrics);
+        dataSource.setAutoSimplify(2, metrics.widthPixels);
 
-        // define pixels and screen width for automatic polygon/line simplification in database level
-        spatialiteLayerPoly.setAutoSimplify(2,screenWidth);
+        GeometryLayer spatialiteLayer = new GeometryLayer(dataSource);
 
-        mapView.getLayers().addLayer(spatialiteLayerPoly);
+        mapView.getLayers().addLayer(spatialiteLayer);
+
+        // finally zoom mapView to map data extents
+        Envelope extent = spatialiteLayer.getDataExtent();
+        mapView.setBoundingBox(new Bounds(extent.minX, extent.maxY, extent.maxX, extent.minY), false);
 
 ```
 
 <img src="https://dl.dropboxusercontent.com/u/3573333/public_web/spatialite-romaniaosm.png" alt="Drawing" height="600px"/> &nbsp;
-<img src="https://dl.dropboxusercontent.com/u/3573333/public_web/spatialite-italydata-3d.png" alt="Drawing" height="600px"/>
