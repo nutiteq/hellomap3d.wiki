@@ -26,19 +26,15 @@ Following code shows usage of the layer, with several tables in one view:
 
         // define styles for all 3 object types: point, line and polygon
 	StyleSet<PointStyle> pointStyleSet = new StyleSet<PointStyle>();
-        Bitmap pointMarker = UnscaledBitmapLoader.decodeResource(getResources(), R.drawable.point);
-        PointStyle pointStyle = PointStyle.builder().setBitmap(pointMarker).setSize(0.05f).setColor(Color.BLACK).build();
+        PointStyle pointStyle = PointStyle.builder().setSize(0.05f).setColor(Color.BLACK).build();
 	pointStyleSet.setZoomStyle(minZoom, pointStyle);
 
 	StyleSet<LineStyle> lineStyleSet = new StyleSet<LineStyle>();
         lineStyleSet.setZoomStyle(minZoom, LineStyle.builder().setWidth(0.1f).setColor(Color.GREEN).build());
 
-	StyleSet<LineStyle> lineStyleSetHw = new StyleSet<LineStyle>();
-        lineStyleSetHw.setZoomStyle(minZoom, LineStyle.builder().setWidth(0.07f).setColor(Color.GRAY).build());
-
         PolygonStyle polygonStyle = PolygonStyle.builder().setColor(Color.BLUE).build();
         StyleSet<PolygonStyle> polygonStyleSet = new StyleSet<PolygonStyle>(null);
-		polygonStyleSet.setZoomStyle(minZoom, polygonStyle);
+	polygonStyleSet.setZoomStyle(minZoom, polygonStyle);
 
         // define datasource for Spatialite. Here you define also labels and styles for elements.
         // replace TABLE_NAME and GEOMETRY_COLUMN_NAME for your table name and column name
