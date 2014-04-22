@@ -26,11 +26,11 @@ Nutiteq SDK core has a few offline map data sources built-in. DataSource describ
         mapView.getLayers().setBaseLayer(storedMapLayer);
 ```
 
-## AdvancedMap3D open source layers
-Following layers are as source code in [AdvancedMap3D project](https://github.com/nutiteq/hellomap3d/tree/master/AdvancedMap3D)
+## AdvancedLayers open source layers
+Following layers are as source code in separate [AdvancedLayers project](https://nutiteq.github.io/advancedlayers). Include this to your project to use them - see readme in the project.
 
 ### MBTilesMapLayer
-[MBTiles](http://mapbox.com/developers/mbtiles/) support is included as source code in the AdvancedMap3D project. Usage is very similar to StoredMapLayer, the key difference is that with MBTiles uses SQLite database format, so you have just one file to be downloaded and managed. Some tools to create MBTiles packages:
+[MBTiles](http://mapbox.com/developers/mbtiles/) support is included as source code in the AdvancedLayers project. Usage is very similar to StoredMapLayer, the key difference is that with MBTiles uses SQLite database format, so you have just one file to be downloaded and managed. Some tools to create MBTiles packages:
 * Use [MOBAC](http://mobac.sourceforge.net) to download from free sources
 * [MBUtil](https://github.com/mapbox/mbutil) enables to create mbtiles from/to TMS-style tile folders
 * [TileMill](http://mapbox.com/tilemill/) is wonderful open source generator of very nice map packages, in MBTiles format. It enables to add interaction with UTFGrid tooltips.
@@ -47,7 +47,7 @@ Following layers are as source code in [AdvancedMap3D project](https://github.co
         }
 
 ```
-See **MBTilesMapActivity** in AdvancedMap3D project to see how interaction using UTFGrid can be created.
+See **MBTilesMapActivity.java** in AdvancedMap3D project to see how interaction using UTFGrid can be created.
 
 ### Other data sources
 Following data sources can be also used as offline data sources:
