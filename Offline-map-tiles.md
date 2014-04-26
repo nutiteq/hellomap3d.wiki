@@ -15,22 +15,11 @@ Nutiteq SDK core has a few offline map data sources built-in. DataSource describ
 * Here is a basic [online tool to create tile packages](http://dev.nutiteq.ee/jarmaps/). It creates zip file what you need to uncompress and put *.png files to /res/raw
 * Sample data is also included in AdvancedMap3D project.
 
-### StoredMapLayer
-**StoredMapLayer** reads map tiles from device storage, from given folder, where map tiles are in MGMaps file format. See [StoredMapLayer javadoc](http://nutiteq.github.com/hellomap3d/javadoc/com/nutiteq/rasterlayers/StoredMapLayer.html) for details. You need to do following:
-* Create map package: define your zoom levels, area and get set of subdirectories with map tiles as result. I suggest to bundle 64 map tiles to single file (.mgm file). My favorite tool for it is [MOBAC](http://mobac.sourceforge.net), but [in MGMaps page](http://mgmaps.com/cache/) you'll have some command-line tools for it also.
-* Get tile files somehow to your device external storage. You may want to use [APK expansion files](http://developer.android.com/google/play/expansion-files.html) of Google Play store, use DropBox API or some other method. The packages can be quite large: hundreds of megabytes, and you would have thousands of files, which makes management of them a bit complex.
-* Add the layer in the application (as base map here), specify folder from where to load the files:
-```java
-        StoredRasterDataSource dataSource = new StoredRasterDataSource(new EPSG3857(), 256, 0, 17, "OpenStreetMap", "/mnt/sdcard/maps/");
-        RasterLayer storedMapLayer = new RasterLayer(dataSource, 135);
-        mapView.getLayers().setBaseLayer(storedMapLayer);
-```
-
 ## AdvancedLayers open source layers
 Following layers are as source code in separate [AdvancedLayers project](https://nutiteq.github.io/advancedlayers). Include this to your project to use them - see readme in the project.
 
-### MBTilesMapLayer
-[MBTiles](http://mapbox.com/developers/mbtiles/) support is included as source code in the AdvancedLayers project. Usage is very similar to StoredMapLayer, the key difference is that with MBTiles uses SQLite database format, so you have just one file to be downloaded and managed. Some tools to create MBTiles packages:
+### MBTiles Layer
+[MBTiles](http://mapbox.com/developers/mbtiles/) support is included as source code in the AdvancedLayers project. MBTiles uses SQLite database format, so you have just one file to be downloaded and managed. Some tools to create MBTiles packages:
 * Use [MOBAC](http://mobac.sourceforge.net) to download from free sources
 * [MBUtil](https://github.com/mapbox/mbutil) enables to create mbtiles from/to TMS-style tile folders
 * [TileMill](http://mapbox.com/tilemill/) is wonderful open source generator of very nice map packages, in MBTiles format. It enables to add interaction with UTFGrid tooltips.
@@ -48,6 +37,17 @@ Following layers are as source code in separate [AdvancedLayers project](https:/
 
 ```
 See **MBTilesMapActivity.java** in AdvancedMap3D project to see how interaction using UTFGrid can be created.
+
+### MGM format StoredMapDataSource
+StoredMapDataSource (former StoredMapLayer) reads map tiles from device storage, from given folder, where map tiles are in MGMaps file format. See [StoredMapDataSource javadoc](http://nutiteq.github.io/advancedlayers/apidocs/com/nutiteq/datasources/raster/StoredRasterDataSource.html) for details. You need to do following:
+* Create map package: define your zoom levels, area and get set of subdirectories with map tiles as result. I suggest to bundle 64 map tiles to single file (.mgm file). My favorite tool for it is [MOBAC](http://mobac.sourceforge.net), but [in MGMaps page](http://mgmaps.com/cache/) you'll have some command-line tools for it also.
+* Get tile files somehow to your device external storage. You may want to use [APK expansion files](http://developer.android.com/google/play/expansion-files.html) of Google Play store, use DropBox API or some other method. The packages can be quite large: hundreds of megabytes, and you would have thousands of files, which makes management of them a bit complex.
+* Add the layer in the application (as base map here), specify folder from where to load the files:
+```java
+        StoredRasterDataSource dataSource = new StoredRasterDataSource(new EPSG3857(), 256, 0, 17, "OpenStreetMap", "/mnt/sdcard/maps/");
+        RasterLayer storedMapLayer = new RasterLayer(dataSource, 135);
+        mapView.getLayers().setBaseLayer(storedMapLayer);
+```
 
 ### Other data sources
 Following data sources can be also used as offline data sources:
