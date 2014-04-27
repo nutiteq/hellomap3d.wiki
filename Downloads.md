@@ -65,4 +65,4 @@ dependencies {
 * Maven repo URL: http://repository-nutiteq.forge.cloudbees.com/snapshot/
 
 ### Sample app APK
-* AdvancedMap3D sample app, pre-built - [AdvancedMap3D-23rc.apk](https://dl.dropboxusercontent.com/u/3573333/public_web/sdk_preview/AdvancedMap3D-23rc.apk)
+* AdvancedMap3D sample app, pre-built - [AdvancedMap3D-SNAPSHOT.apk](https://dl.dropboxusercontent.com/u/3573333/public_web/sdk_preview/AdvancedMap3D-1.0-SNAPSHOT.apk)
