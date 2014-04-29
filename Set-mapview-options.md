@@ -44,11 +44,15 @@ Here are some optional, but useful additional configurations.
         mapView.getOptions().setTextureMemoryCacheSize(40 * 1024 * 1024);
         mapView.getOptions().setCompressedMemoryCacheSize(8 * 1024 * 1024);
         
-        // define online map persistent caching. 
+        // turn on persistent caching for particular layer, it is off by default
+        mapLayer.setPersistentCaching(true);
+
+        // define online map persistent caching
         mapView.getOptions().setPersistentCachePath(
                  this.getDatabasePath("mapcache").getPath());
         // set persistent raster cache limit to 100MB. Use any value you feel appropriate
         mapView.getOptions().setPersistentCacheSize(100 * 1024 * 1024);
+
 ```
 
 * Define **initial map view** coordinates. Here is perspective (2.5D) view.
