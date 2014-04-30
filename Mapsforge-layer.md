@@ -30,6 +30,6 @@ Mapsforge generates map based on same 256-pixel map tiles in EPSG:3857 as common
 
 5. NB! Do not increase raster task pool size, **Mapsforge does not support multi-threading** and it will crash with weird errors (_index out of bounds_ etc):
 ```java
-	// do NOT use value over default=1 below, if you use Mapsforge!
+	// do NOT use value over 1 (also default) here, if you use Mapsforge!
         mapView.getOptions().setRasterTaskPoolSize(1);
 ```
