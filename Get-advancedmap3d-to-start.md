@@ -39,7 +39,11 @@ If you have not installed Maven tools and Eclipse plugins, then following steps 
 
 1. Some version combinations of Maven might not build Android projects on OSX. According to https://code.google.com/p/maven-android-plugin/issues/detail?id=395 should install older Maven version 3.0.5 instead of 3.1.1. Maven integration for Eclipse has currently 3.0.4 Maven which should work fine.
 
-2. Eclipse Maven Android plug-in does not copy native libraries (OGR, GDAL, Spatialite, Proj.4) automatically, due to m2e-android limitation ([issue 44](https://github.com/rgladwell/m2e-android/issues/44)). You have two options to fix this:
+1. If GIT cloning does not work or takes too much time, try to download [sources as zip](https://github.com/nutiteq/hellomap3d/archive/master.zip), unzip and import the projects to Eclipse.
+
+1. If you have checked out both AdvancedLayers and AdvancedMap3D project sources in your workspace, then it has happened that AdvancedMap3D project compiles fine but gives runtime **exception with some class missing**, and does not start. It turns out that Maven tries to build APK with the project in workspace and not with the library jar file, but does not include AdvancedLayers classes to the APK. It looks like a bug in Android build tools or Android Maven plugin. Simplest remedy is to close AdvancedLayers project in Eclipse - then AdvancedMap3D will build against jar in Maven repo and the APK will be complete.
+
+1. Eclipse Maven Android plug-in does not copy native libraries (OGR, GDAL, Spatialite, Proj.4) automatically, due to m2e-android limitation ([issue 44](https://github.com/rgladwell/m2e-android/issues/44)). You have two options to fix this:
 
  a) manually copy extlibs/armeabi to libs/armeabi of the project, or
 
@@ -51,5 +55,3 @@ mvn clean package
 # install to attached device
 mvn install android:deploy
 ```
-
-3. If you have checked out both AdvancedLayers and AdvancedMap3D project sources in your workspace, then it has happened that AdvancedMap3D project compiles fine but gives runtime **exception with some class missing**, and does not start. It turns out that Maven tries to build APK with the project in workspace and not with the library jar file, but does not include AdvancedLayers classes to the APK. It looks like a bug in Android build tools or Android Maven plugin. Simplest remedy is to close AdvancedLayers project in Eclipse - then AdvancedMap3D will build against jar in Maven repo and the APK will be complete.
