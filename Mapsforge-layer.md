@@ -28,8 +28,3 @@ Mapsforge generates map based on same 256-pixel map tiles in EPSG:3857 as common
 
 4. Run your app, and make sure you are in location which is covered by the .map file. You should see map tiles rendered on the fly. It is not probably faster than online tiles, maybe even slower, but whole country map fits to your pocket.
 
-5. NB! Do not increase raster task pool size, **Mapsforge does not support multi-threading** and it will crash with weird errors (_index out of bounds_ etc):
-```java
-	// do NOT use value over 1 (also default) here, if you use Mapsforge!
-        mapView.getOptions().setRasterTaskPoolSize(1);
-```
