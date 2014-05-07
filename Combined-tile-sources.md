@@ -24,7 +24,7 @@ Another case could be that you want to use offline map tile (e.g. bundled map ti
    // Only if tile is not found from packaged datasource, then do online request.
         RasterDataSource offlineDataSource = new PackagedRasterDataSource(new EPSG3857(), 0, 5, "t{zoom}_{x}_{y}", getApplicationContext());
         RasterDataSource onlineDataSource = new HTTPRasterDataSource(new EPSG3857(), 6, 20, "http://otile1.mqcdn.com/tiles/1.0.0/osm/{zoom}/{x}/{y}.png");
-	RasterDataSource dataSource = new FallbackRasterDataSource(offlineDataSource, onlineDataSource);
+        RasterDataSource dataSource = new FallbackRasterDataSource(offlineDataSource, onlineDataSource);
         RasterLayer layer = new RasterLayer(dataSource, id);
 ```
 
