@@ -22,10 +22,16 @@ Another case could be that you want to use offline map tile (e.g. bundled map ti
 
 ```java
    // Only if tile is not found from packaged datasource, then do online request.
+
+     // 1. define individual data sources
         RasterDataSource offlineDataSource = new PackagedRasterDataSource(new EPSG3857(), 0, 5, "t{zoom}_{x}_{y}", getApplicationContext());
         RasterDataSource onlineDataSource = new HTTPRasterDataSource(new EPSG3857(), 6, 20, "http://otile1.mqcdn.com/tiles/1.0.0/osm/{zoom}/{x}/{y}.png");
+
+     // 2. define combined data source
         RasterDataSource dataSource = new FallbackRasterDataSource(offlineDataSource, onlineDataSource);
-        RasterLayer layer = new RasterLayer(dataSource, id);
+
+     // 3. create layer, add to map
+        mapView.getLayers().addLayer(new RasterLayer(dataSource, id));
 ```
 
 If you have full data coverage for some (e.g. lower) zooms in PackagedDataSource, then the previous approach - separating layers by zoom levels would be a bit faster. But for some other cases fallback is good strategy. 
