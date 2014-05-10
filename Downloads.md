@@ -62,7 +62,7 @@ dependencies {
 
 ### Development snapshots
 * [nutiteq-3d-sdk-snapshot.jar](https://repository-nutiteq.forge.cloudbees.com/snapshot/com/nutiteq/nutiteq-3d-sdk/snapshot/nutiteq-3d-sdk-snapshot.jar) - latest development snapshot. [javadoc](https://repository-nutiteq.forge.cloudbees.com/snapshot/com/nutiteq/nutiteq-3d-sdk/snapshot/nutiteq-3d-sdk-snapshot-javadoc.jar)
-* Maven repo URL: http://repository-nutiteq.forge.cloudbees.com/snapshot/
+* Maven repo URL: http://repository-nutiteq.forge.cloudbees.com/snapshot/ , version _snapshot_
 
 ### Sample app APK
 * AdvancedMap3D sample app, pre-built - [AdvancedMap3D-SNAPSHOT.apk](https://dl.dropboxusercontent.com/u/3573333/public_web/sdk_preview/AdvancedMap3D-1.0-SNAPSHOT.apk)
