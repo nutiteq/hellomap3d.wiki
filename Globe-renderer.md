@@ -30,8 +30,7 @@ Globe rendering requires considerably more resources that flat rendering. There 
 The number of visible raster tiles varies depending on latitude. Near poles tiles are more compressed, thus more textures are needed and performance is somewhat lower. 
 
 # Suitable tilesets
-Most available tilesets use EPSG3857 projection, which does not cover poles. If poles should be textured, 
-EPSG4326 tilesets are recommended.
+Most available tilesets use EPSG3857 projection, which works but it has some performance penalty and they  do not cover poles. So if possible then EPSG4326 tilesets are recommended.
 
 Here are some MBTiles format tilesets, which are in EPSG4326:
 
@@ -43,6 +42,9 @@ a) From [Natural Earth](http://www.naturalearthdata.com/downloads/10m-raster-dat
 b) From [NASA Blue Marble NG](http://visibleearth.nasa.gov/view.php?id=73776), similar resolution but nicer:
 * https://db.tt/8retYF38 - Blue Marble NG (2004 August)
 * https://db.tt/GyUSujKu - NASA Visible Earth: Night Lights 2012 
+
+c) Others:
+ * [TileMill Geography class] (https://dl.dropboxusercontent.com/u/3573333/mapdata/global_mbtiles/geography-class_world.mbtiles)
 
 ![Globe packages](https://dl.dropboxusercontent.com/u/3573333/public_web/globes.png)
 
