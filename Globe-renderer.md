@@ -44,11 +44,11 @@ b) From [NASA Blue Marble NG](http://visibleearth.nasa.gov/view.php?id=73776), s
 * https://db.tt/GyUSujKu - NASA Visible Earth: Night Lights 2012 
 
 c) Others:
- * [TileMill Geography class] (https://dl.dropboxusercontent.com/u/3573333/mapdata/global_mbtiles/geography-class_world.mbtiles)
+ * [TileMill Geography class] (https://dl.dropboxusercontent.com/u/3573333/mapdata/global_mbtiles/geography-class_world.mbtiles) - it is EPSG3857
 
 ![Globe packages](https://dl.dropboxusercontent.com/u/3573333/public_web/globes.png)
 
- Usage as base layer: 
+ Usage as base layer. Note that projection is EPSG4326 here: 
 
 ```java
         try {
