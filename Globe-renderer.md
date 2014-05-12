@@ -32,7 +32,7 @@ The number of visible raster tiles varies depending on latitude. Near poles tile
 # Suitable tilesets
 Most available tilesets use EPSG3857 projection, which works but it has some performance penalty and they  do not cover poles. So if possible then EPSG4326 tilesets are recommended.
 
-Here are some MBTiles format tilesets, which are in EPSG4326:
+Here are some MBTiles format tilesets (zoom range 0-5), which are in EPSG4326:
 
 a) From [Natural Earth](http://www.naturalearthdata.com/downloads/10m-raster-data/10m-natural-earth-2/)
 
