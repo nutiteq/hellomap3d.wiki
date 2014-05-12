@@ -1,5 +1,3 @@
-<img src = "https://dl.dropboxusercontent.com/u/3573333/3d/nutiteq_sdk_globe_airplane.png" width="240" align="right">
-
 Starting from 2.3 release, Nutiteq SDK supports globe map rendering. This is implemented as special render projection. It is simple to use and requires minimal changes in code in most cases. To switch to globe rendering mode, simply specify spherical render projection option:
 
 ```
