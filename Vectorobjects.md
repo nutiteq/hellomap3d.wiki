@@ -30,7 +30,14 @@ Note that all the Geometry objects are immutable (except DynamicMarker).
         StyleSet<PolygonStyle> polygonStyleSet = new StyleSet<PolygonStyle>(null);
         polygonStyleSet.setZoomStyle(minZoom, polygonStyle);
 ```
-## 2. Define vector objects
+
+## 2. Create layer and add to map
+```java
+   GeometryLayer geomLayer = new GeometryLayer(proj);
+   mapView.getLayers().addLayer(geomLayer);
+```
+
+## 3. Define vector objects and add to Layer
 ### a) Create Point and add to layer
 ```java
     geomLayer.add(new Point(this.proj.fromWgs84(20.465881f,44.809122f),  new DefaultLabel("Zagreb"), pointStyle, null));
@@ -72,10 +79,4 @@ Note that all the Geometry objects are immutable (except DynamicMarker).
         holes.add(innerPoses);
         
         geomLayer.add(new Polygon(outerPoses, holes, new DefaultLabel("Polygon"), polygonStyleSet, null));
-```
-
-## 3. Create layer and add to map
-```java
-   GeometryLayer geomLayer = new GeometryLayer(proj);
-   mapView.getLayers().addLayer(geomLayer);
 ```
