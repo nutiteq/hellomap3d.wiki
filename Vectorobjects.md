@@ -5,8 +5,6 @@ To add Vector objects you need to:
 3. Define objects
 4. Add objects to your layer
 
-Note that all the Geometry objects are immutable (except DynamicMarker).
-
 ## 1. Define styles
 ```java
         // define minimum zoom for vector style visibility. If 0, then objects are visible with any zoom.
