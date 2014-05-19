@@ -1,4 +1,8 @@
-Nutiteq SDK supports different map projections for both vector and raster data but makes certain assumptions for raster tilesets. The main assumption is that origin of map tiles corresponds to the center of the bounds of the projection. The second assumption is about the relationship between projection bounds and root tile configuration (for example, for 1 root tile for EPSG3857, 2 root tiles for EPSG4326). For custom projections/custom tiles these assumptions could be limiting, but this could be usually overcome by redefining bounds of the projection. 
+Nutiteq SDK supports different map projections for both vector and raster data but makes certain assumptions for raster tilesets:
+
+* The main assumption is that origin of map tiles corresponds to the center of the bounds of the projection. * The second assumption is about the relationship between projection bounds and root tile configuration (for example, for 1 root tile for EPSG3857, 2 root tiles for EPSG4326).
+
+For custom projections/custom tiles these assumptions could be limiting, but this could be usually overcome by redefining bounds of the projection. 
 
 com.nutiteq.utils.TileUtils class has helper method for calculating projection bounds based on 2 points on actual tiles. For example,
 
