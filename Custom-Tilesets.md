@@ -9,7 +9,10 @@ For custom projections/custom tiles these assumptions could be limiting, but thi
 com.nutiteq.utils.TileUtils class has helper method for calculating projection bounds based on 2 points on actual tiles. For example,
 
 ```java
-Bounds tileBounds = com.nutiteq.utils.TileUtils.ProjectionBounds(new MapTile(12, 18, 6, 0), 35, 130, new MapPos(67751.185, 228789.73), new MapTile(54, 2, 6, 0), 218, 24, new MapPos(242684.185, 161586.73));
+Bounds tileBounds = com.nutiteq.utils.TileUtils.ProjectionBounds(
+   new MapTile(12, 18, 6, 0), 35, 130, new MapPos(67751.185,  228789.73),
+   new MapTile(54,  2, 6, 0), 218, 24, new MapPos(242684.185, 161586.73)
+);
 Projection projection = new EPSG31370(tileBounds);
 ```
 
