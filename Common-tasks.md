@@ -54,6 +54,9 @@ A lot of of more advanced samples and map data layers are in AdvancedMap3D appli
   *  [[Editable CartoDB Layer]]  - specifics for CartoDB online editing
   *  [[Editable Spatialite Layer]] - specifics for Spatialite offline editing
 
+### Projections
+* [[Custom Tilesets]] - how to use/configure bounds for custom tilesets / custom projections
+
 ### 3D specific
 * [[Globe renderer]]
 * [[3D City data]]
