@@ -41,6 +41,7 @@ a) From [Natural Earth](http://www.naturalearthdata.com/downloads/10m-raster-dat
 
 b) From [NASA Blue Marble NG](http://visibleearth.nasa.gov/view.php?id=73776), similar resolution but nicer:
 * https://db.tt/8retYF38 - Blue Marble NG (2004 August)
+* https://db.tt/ZgUY4kQA - Blue Marble NG (2004 August), more zooms (0..7) and 2x smaller file using webp. Requires Android 4.0+
 * https://db.tt/GyUSujKu - NASA Visible Earth: Night Lights 2012 
 
 c) Others:
