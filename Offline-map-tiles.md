@@ -25,9 +25,10 @@ Following layers are as source code in separate [AdvancedLayers project](https:/
 * [TileMill](http://mapbox.com/tilemill/) is wonderful open source generator of very nice map packages, in MBTiles format. It enables to add interaction with UTFGrid tooltips.
 
 Following code assumes that you already have MBTiles file in your external storage. There are several ways to get it there:
-a) Download it from your own online server as per user request or automatically with app start, perhaps using Download Manager.
-b) Use Application Expansion File, so the file is hosted by by Play Store. [See official info](https://developer.android.com/google/play/expansion-files.html). You get free hosting, but less flexibility compared to plain http server or CDN.
-c) Add the file to APK **assets** folder. You cannot open MBTiles (sqlite file) from APK directly, so you must copy it with first application start. [See code sample](http://stackoverflow.com/a/23864784/391594) . The limit is max size of APK (50 MB).
+
+* Download it from your own online server as per user request or automatically with app start, perhaps using Download Manager.
+* Use Application Expansion File, so the file is hosted by by Play Store. [See official info](https://developer.android.com/google/play/expansion-files.html). You get free hosting, but less flexibility compared to plain http server or CDN.
+* Add the file to APK **assets** folder. You cannot open MBTiles (sqlite file) from APK directly, so you must copy it with first application start. [See code sample](http://stackoverflow.com/a/23864784/391594) . The limit is max size of APK (50 MB).
 
 
 ```java
