@@ -4,7 +4,7 @@
   * [nutiteq-3d-sdk-2.3.1.jar](https://repository-nutiteq.forge.cloudbees.com/release/com/nutiteq/nutiteq-3d-sdk/2.3.1/nutiteq-3d-sdk-2.3.1.jar) - SDK
   * [nutiteq-3d-sdk-2.3.1-javadoc.jar](https://repository-nutiteq.forge.cloudbees.com/release/com/nutiteq/nutiteq-3d-sdk/2.3.1/nutiteq-3d-sdk-2.3.1-javadoc.jar) - API Javadoc
   * [Browse javadoc](http://nutiteq.github.com/hellomap3d/javadoc/)
-* **New 12.05.2014**: 2.3.2 Release Candidate [nutiteq-3dsdk-build341-232RC.jar](https://dl.dropboxusercontent.com/u/3573333/public_web/sdk_preview/nutiteq-3dsdk-build341-232RC.jar) 
+* **Updated 02.06.2014**: 2.3.2 Release Candidate 1 [nutiteq-3dsdk-build341-232RC1.jar](https://dl.dropboxusercontent.com/u/3573333/public_web/sdk_preview/nutiteq-3dsdk-build341-232RC1.jar) 
 
 * Xamarin component
   * Download [Nutiteq Maps SDK for Xamarin](http://components.xamarin.com/view/NutiteqMapsSDK) directly to your Xamarin IDE
