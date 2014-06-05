@@ -43,7 +43,7 @@ Nutiteq map setup needs some explicit definitions, which are hidden in Google Ma
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
        View mainView = inflater.inflate(R.layout.fragment_map, container, false);
-       initMap(mainView);
+       setupMapView(mainView);
     }
 
     private void setupMapView(View parentView) {
