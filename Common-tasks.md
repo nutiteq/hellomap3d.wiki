@@ -31,7 +31,6 @@ A lot of of more advanced samples and map data layers are in AdvancedMap3D appli
 
 #### Vector
 * [[Vector layer speed optimization]] - some hints to speed up vector layers with hundreds of thousands and more objects
-* [[CustomMarkerLayer|Custom Vector layer with Markers]] - sample custom layer with Marker objects. Data is loaded on-line, based on tiles (so it is cacheable in both server and client side).
 * [[Mapsforge layer]] - use [Mapsforge](http://code.google.com/p/mapsforge/) open source library to generate maps from offline vector data.
 * [[OGR layer]] - use [OGR library](http://www.gdal.org/ogr/) to read vector data from variety of file formats like ESRI Shapefiles, S-57, SDTS, Mapinfo mid/mif and TAB
 * [[Spatialite layer]] - SQLite-based offline data storage
