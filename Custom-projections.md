@@ -49,6 +49,6 @@ and it prints to logcat:
 
 Which is same as the test location, with sub-mm accuracy.
 
-5) Use it. Usage depends for what exactly do you want to use it: is it raster or vector layer, is it base or overlay and what is datasource. Some datasources (e.g. Spatialite and vector files) can for same data files detect and reproject data automatically to the layer's projection. For others you need to define data projection, and you can give the proj object as defined above. For some internally most complicated cases, like using custom projection as base raster layer you may need to **adjust projection bounds** (to fit with your real tiling bounds), otherwise it may give problems. 
+5) Use it. Usage depends for what exactly do you want to use it: is it raster or vector layer, is it base or overlay and what is datasource. Some datasources (e.g. Spatialite and vector files) can for same data files detect and reproject data automatically to the layer's projection. For others you need to define data projection, and you can give the proj object as defined above. 
 
-### Adjust projection bounds
+For some internally most complicated cases, like using custom projection as base raster layer with tiles you may need to **adjust projection bounds** (to fit with your real tiling bounds), otherwise it may give problems. See [Custom Tilesets] page how to define and calibrate bounds.
