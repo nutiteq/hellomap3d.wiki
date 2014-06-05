@@ -16,6 +16,7 @@ A lot of of more advanced samples and map data layers are in AdvancedMap3D appli
 * Setting [[Constraints]] to map manipulation (zoom, area, tilt, rotation)
 * [[Different device resolutions]] - how to handle huge variation of DPI on Android
 * [[Map calculations]] - screen to geo, geo to screen etc
+* [[Custom projections]] - how to use different projections according to your map data
  
 ### Map Layers
 * Many layers given below are in own project: https://github.com/nutiteq/advancedlayers
