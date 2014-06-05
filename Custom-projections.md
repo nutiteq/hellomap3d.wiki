@@ -13,7 +13,7 @@ Nutiteq SDK allows to use different map projections for your data, e.g. local pr
 
 Nutiteq SDK has built-in definitions for the most common EPSG:4326 (WGS84) and EPSG:3857 (Google Spherical Mercator), in _com.nutiteq.projections_ package. Most raster background maps use EPSG:3857. There is no need to use any external library for these projections.
 
-For customization _com.nutiteq.projections_ package is abstract class _**Projection**_ ([javadoc](http://nutiteq.github.io/hellomap3d/javadoc/com/nutiteq/projections/Projection.html)). This is the one you need to extend to use different projections, implementing mapPosToWgs() and wgsToMapPos() methods. 
+For customization _com.nutiteq.projections_ package is abstract class _**Projection**_ ([javadoc](http://nutiteq.github.io/hellomap3d/javadoc/com/nutiteq/projections/Projection.html)). This is the one you need to extend to use different projections, though this is highly technical and it is better to use JavaProj or Proj.4 based wrappers from AdvancedLayers project. 
 
 ### Projection engines in AdvancedLayers project
 
