@@ -1,8 +1,8 @@
 Simple map object labels (DefaultLabel class) provide limited features (labels are essentially bitmaps). You can set their text, detect click on them, but this is it. For more complex case, you can use ViewLabel class  to embed any Android view into the label. Probably the most useful case would be to embed WebView into the label. There are several ways how to accomplish this.
 
-## A) Use ViewLabel
+## Use ViewLabel with view or layout
 
-ViewLabel takes takes Android view (e.g. WebView) as argument, and you can in principle use any Views here.
+ViewLabel takes takes any Android view (e.g. WebView) or layout (e.g. LinearLayout) as argument.
 
 ```java
         WebView webView = new WebView(this); 
@@ -15,12 +15,13 @@ ViewLabel takes takes Android view (e.g. WebView) as argument, and you can in pr
             }
         });
         // It is important to set size, exception will come otherwise
+        webView.measure(400, 400); 
         webView.layout(0, 0, 400, 300);
         webView.loadUrl("http://www.android.com");
         Label label = new ViewLabel("Android!", webView, new Handler());
 ```
 
-## B) Use Android standard Layout tools 
+## Use Android standard Layout tools 
 
 You can also add new view to your screen and control the contents from MapListener events (click on vector object, or click on Label).
 
