@@ -47,11 +47,13 @@ If you have not installed Maven tools and Eclipse plugins, then following steps 
 
  a) manually copy extlibs/armeabi to libs/armeabi of the project, or
 
- b) use command-line maven commands (in project root folder) to build and install app:
+ b) use command-line maven commands in the project root folder to build, install and run app (or use _Eclipse Run as Maven build_ with same targets):
 
 ```sh
 # build
 mvn clean package
 # install to attached device
 mvn install android:deploy
+# start the app on device
+mvn android:run
 ```
