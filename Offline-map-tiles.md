@@ -23,6 +23,8 @@ Following layers are as source code in separate [AdvancedLayers project](https:/
 * Use [MOBAC](http://mobac.sourceforge.net) to download from free sources
 * [MBUtil](https://github.com/mapbox/mbutil) enables to create mbtiles from/to TMS-style tile folders
 * [TileMill](http://mapbox.com/tilemill/) is wonderful open source generator of very nice map packages, in MBTiles format. It enables to add interaction with UTFGrid tooltips.
+* [MapTiler](http://www.maptiler.com/) is nice utility for Mac, well worth a couple of bucks to support the developer
+* [Portable Basemap Server](https://geopbs.codeplex.com/) - free utility for Windows, loads data not only from various commercial servers and custom sources, but also from ESRI formats. Works mainly as WMTS server, but can create MBTiles as extra feature.
 
 Following code assumes that you already have MBTiles file in your external storage. There are several ways to get it there:
 
