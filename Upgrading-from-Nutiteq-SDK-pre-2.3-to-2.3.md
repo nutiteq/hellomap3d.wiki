@@ -5,15 +5,19 @@ Nutiteq SDK 2.3 introduced data sources and deprecated most built-in specialized
 Pre 2.3
 
 ```java
-RasterLayer layer = new TMSMapLayer(proj, minZoom, maxZoom, id, "http://tile.openstreetmap.org/", "/", ".png");
+RasterLayer layer = new TMSMapLayer(
+  proj, minZoom, maxZoom, id, "http://tile.openstreetmap.org/", "/", ".png"
+);
 ```
 
 2.3+:
 
 ```java
-RasterDataSource dataSource = new HTTPRasterDataSource(proj, minZoom, maxZoom, "http://tile.openstreetmap.org/{zoom}/{x}/{y}.png");
+RasterDataSource dataSource = new HTTPRasterDataSource(
+  proj, minZoom, maxZoom, "http://tile.openstreetmap.org/{zoom}/{x}/{y}.png"
+);
 RasterLayer layer = new HTTPRasterLayer(dataSource, id);
-layer.setPersistentCaching(true); // optional, by default all raster layers have compressed memory caching turned on and persistent caching turned off
+layer.setPersistentCaching(true); // optional
 ```
 
 If needed, TMSMapLayer class source code can be found in AdvancedLayers project.
