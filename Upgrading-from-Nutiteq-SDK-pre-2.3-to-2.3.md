@@ -2,7 +2,7 @@ Nutiteq SDK 2.3 introduced data sources and deprecated most built-in specialized
 
 ## Deprecated raster layers
 
-Pre 2.3
+pre 2.3 specialized raster layer code:
 
 ```java
 RasterLayer layer = new TMSMapLayer(
@@ -10,7 +10,7 @@ RasterLayer layer = new TMSMapLayer(
 );
 ```
 
-2.3+:
+2.3+ default raster layer with data source:
 
 ```java
 RasterDataSource dataSource = new HTTPRasterDataSource(
@@ -21,3 +21,5 @@ layer.setPersistentCaching(true); // optional
 ```
 
 If needed, TMSMapLayer class source code can be found in AdvancedLayers project.
+
+PackagedMapLayer can be converted to PackagedRasterDataSource and RasterLayer similarly (setting persistent caching is not needed and should be avoided). There is no built-in version of StoredRasterDataSource though, so if StoredMapLayer functionality is needed, its source can be taken from AdvancedLayers and integrated into the project.
