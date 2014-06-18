@@ -1,7 +1,8 @@
 A lot of of more advanced samples and map data layers are in AdvancedMap3D application, which is also in the same GIT repository as simple HelloMap.
-### Upgrading from other SDKs
+### Upgrading from other SDKs or older versions
 * [[Google maps replacement]]
 * [[Upgrading from Nutiteq MGMaps SDK 1.x|Upgrade-from-SDK-1x]]
+* [[Upgrading from Nutiteq SDK pre 2.3 to 2.3+]]
 
 ### Objects on map
 * [[BasicMarker|Add a clickable marker to map]] - Add a clickable marker to map
