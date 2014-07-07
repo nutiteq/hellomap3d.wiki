@@ -5,7 +5,7 @@
   * [nutiteq-3d-sdk-2.3.2-javadoc.jar](https://repository-nutiteq.forge.cloudbees.com/release/com/nutiteq/nutiteq-3d-sdk/2.3.2/nutiteq-3d-sdk-2.3.2-javadoc.jar) - API Javadoc
   * [Browse javadoc](http://nutiteq.github.com/hellomap3d/javadoc/)
 
-* Preview version - 2.4.0 (updated 29.06.14)
+* Preview version - 2.4.0 (updated 07.07.14)
   * Library: [nutiteq-3dsdk-2.4.0-preview.jar](https://dl.dropboxusercontent.com/u/3573333/public_web/sdk_preview/nutiteq-3dsdk-2.4.0-preview.jar)
   * Javadoc: [nutiteq-3dsdk-2.4.0-preview-javadoc.zip](https://dl.dropboxusercontent.com/u/3573333/public_web/sdk_preview/nutiteq-3dsdk-2.4.0-preview-javadoc.zip)
 
