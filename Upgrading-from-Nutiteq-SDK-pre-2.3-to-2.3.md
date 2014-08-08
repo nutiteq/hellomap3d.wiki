@@ -16,7 +16,7 @@ RasterLayer layer = new TMSMapLayer(
 RasterDataSource dataSource = new HTTPRasterDataSource(
   proj, minZoom, maxZoom, "http://tile.openstreetmap.org/{zoom}/{x}/{y}.png"
 );
-RasterLayer layer = new HTTPRasterLayer(dataSource, id);
+RasterLayer layer = new RasterLayer(dataSource, id);
 layer.setPersistentCaching(true); // optional
 ```
 
