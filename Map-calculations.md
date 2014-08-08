@@ -1,9 +1,9 @@
-1. From screen coordinates to geo coordinates (in layer projection):
+1. From screen coordinates to geo coordinates (in base layer projection):
 ```java
   MapPos worldPos = mapView.screenToWorld(screenX, screenY);
 ```
 
-2. From geo coordinates (in layer projection) to screen:
+2. From geo coordinates (in base layer projection) to screen:
 ```java
   MapPos screenPos = mapView.worldToScreen(mapX, mapY);
 ```
