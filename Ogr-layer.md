@@ -134,7 +134,7 @@ You can have object attribute and zoom-based styling. For example if you have li
                         return null;
                     // based on object attribute "type" give different style (for type=2). 
     //   Note that all values are Strings here
-                    if(userData.get("type").equals(“2")){
+                    if(userData.get("type").equals("2")){
                         return lineStyleSet2;
                     }else{
                         return lineStyleSet1;
