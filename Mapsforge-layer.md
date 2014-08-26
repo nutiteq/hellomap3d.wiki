@@ -3,7 +3,7 @@ Mapsforge (www.mapsforge.org) is open source vector map rendering library. Vecto
 ## Map generation
 Mapsforge generates map based on same 256-pixel map tiles in EPSG:3857 as common online map sources, therefore we can use this instead of loading map tiles online. AdvancedLayers has data source MapsforgeRasterDataSource. For using it as base map layer you need to define rendering theme/style (as xml file) and map data source (.map file). So the steps would be:
 
-1. Copy both data .map file to the **/mnt/sdcard** folder. You can just take your home country .map file from [Mapsforge FTP site](http://ftp.mapsforge.org/). For real application you probably want to create a proper manager/downloader for these, or bundle it in application assets folder.
+1. Copy both data .map file to the **/mnt/sdcard** folder. You can just take your home country .map file from [AndroidMaps](http://www.androidmaps.co.uk/). For real application you probably want to create a proper manager/downloader for these, or bundle it in application assets folder.
 
 2. Add [AdvancedLayers](http://nutiteq.github.io/advancedlayers/) dependency to your project.
 
