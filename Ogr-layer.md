@@ -122,8 +122,28 @@ Code sample:
         });
 
 ```
+## More complex styling
 
-Usage notes:
+You can have object attribute and zoom-based styling. For example if you have lines and want to have different styles based on table attributes, then you would have something like following (assuming you have defined class members for _lineStyleSets_ beforehand):
+
+```java
+                @Override
+                protected StyleSet<LineStyle> createLineStyleSet(Map<String, String> userData, int zoom) {
+                    // if zoom < 5 then do not show the objects at all
+                    if (zoom < 5) 
+                        return null;
+                    // based on object attribute "type" give different style (for type=2). 
+    //   Note that all values are Strings here
+                    if(userData.get("type").equals(“2")){
+                        return lineStyleSet2;
+                    }else{
+                        return lineStyleSet1;
+                    }
+                }
+```
+
+## Performance optimization
+
 * See performance optimization hints in [[Vector layer speed optimization]]
 * This layer implementation does automatic reprojection, but it works faster if source data is in same projection as BaseMapLayer.
 * With big polygon and polyline datasets use generalized layer copies for lower zoom levels.
@@ -131,7 +151,10 @@ Usage notes:
 ```
 ogrinfo buildings.shp -sql "CREATE SPATIAL INDEX ON buildings"
 ```
-* OGR supported drivers:
+## OGR supported drivers
+
+The list can be different (longer) depending on native side compilation options, especially extra libraries compiled in.
+
 ```
 ESRI Shapefile
 MapInfo File
