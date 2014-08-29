@@ -57,9 +57,9 @@ dependencies {
 
 ###  Release Candidate version
 * RC version - 2.4.0 RC0 (updated 29.8.14)
-  * Library: [nutiteq-3dsdk-2.4.0-RC0-build365.jar](https://dl.dropboxusercontent.com/u/3573333/public_web/sdk_preview/nutiteq-3dsdk-2.4.0-RC0-build365.jar)
+  * Library: [nutiteq-3dsdk-2.4.0-RC0-build366.jar](https://dl.dropboxusercontent.com/u/3573333/public_web/sdk_preview/nutiteq-3dsdk-2.4.0-RC0-build366.jar)
   * Javadoc: [nutiteq-3dsdk-2.4.0-preview-javadoc.zip](https://dl.dropboxusercontent.com/u/3573333/public_web/sdk_preview/nutiteq-3dsdk-2.4.0-preview-javadoc.zip)
-  * Compatible AdvancedLayers jar: [AdvancedLayers-1.0-SNAPSHOT-SDK2.4RC0.jar](https://dl.dropboxusercontent.com/u/3573333/public_web/sdk_preview/AdvancedLayers-1.0-SNAPSHOT-SDK2.4RC0.jar)
+  * Compatible AdvancedLayers jar: [AdvancedLayers-1.0-SNAPSHOT-SDK2.4RC0.jar](https://dl.dropboxusercontent.com/u/3573333/public_web/sdk_preview/AdvancedLayers-1.0-SNAPSHOT-SDK2.4RC1.jar)
 
 ### Dependencies
 * For basic usage nutiteq-3d-sdk-VER.jar is enough, no additional dependencies are needed
