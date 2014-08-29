@@ -57,7 +57,7 @@ dependencies {
 
 ###  Preview version
 * Preview version - 2.4.0 (updated 8.8.14)
-  * Library: [nutiteq-3dsdk-2.4.0-preview-build362.jar](https://dl.dropboxusercontent.com/u/3573333/public_web/sdk_preview/nutiteq-3dsdk-2.4.0-preview-build362.jar)
+  * Library: [nutiteq-3dsdk-2.4.0-RC0-build365.jar](https://dl.dropboxusercontent.com/u/3573333/public_web/sdk_preview/nutiteq-3dsdk-2.4.0-RC0-build365.jar)
   * Javadoc: [nutiteq-3dsdk-2.4.0-preview-javadoc.zip](https://dl.dropboxusercontent.com/u/3573333/public_web/sdk_preview/nutiteq-3dsdk-2.4.0-preview-javadoc.zip)
   * Compatible AdvancedLayers jar: [AdvancedLayers-1.0-SNAPSHOT-SDK2.4preview2.jar](https://dl.dropboxusercontent.com/u/3573333/public_web/sdk_preview/AdvancedLayers-1.0-SNAPSHOT-SDK2.4preview2.jar)
 
