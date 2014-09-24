@@ -78,3 +78,21 @@ To add Vector objects you need to:
         
         geomLayer.add(new Polygon(outerPoses, holes, new DefaultLabel("Polygon"), polygonStyleSet, null));
 ```
+d) Add Texts to the map
+```java
+        TextLayer textLayer = new TextLayer(proj);
+        // note that TextStyle has many more parameters, see javadoc
+        TextStyle smallTextStyle16 = TextStyle.builder()
+                .setSize(36)
+                .setAllowOverlap(false)
+                .setOrientation(TextStyle.GROUND_ORIENTATION)
+                .setAnchorY(TextStyle.CENTER)
+                .setColor(Color.BLACK)
+                .setOffset3DZ(0.01f)
+                .build();
+        Text text = new Text(proj.fromWgs84(20.466027f, 44.810537f),
+                "here comes a text", smallTextStyle16, null);
+        textLayer.add(text);
+
+        mapView.getLayers().addLayer(textLayer);
+```
