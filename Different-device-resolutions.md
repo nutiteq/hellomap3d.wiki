@@ -23,25 +23,6 @@ Non-retina vs retina tiles with MapBox Satellite:
 
 See **AdvancedMapActivity.java** in AdvancedMap for code sample.
 
-b) **CloudMade tiles** have also variation for high DPI devices, with string `@2x` after style ID. So the code which detects DPI and uses 2x tiles for any device with at least MEDIUM DPI:
-
-```java
-	// use special style for high-density devices
-	DisplayMetrics metrics = new DisplayMetrics();
-	getWindowManager().getDefaultDisplay().getMetrics(metrics);
-	String cloudMadeStyle = "997";
-
-	if(metrics.densityDpi >= DisplayMetrics.DENSITY_MEDIUM){
-	    cloudMadeStyle  += "@2x";
-	}
-		
-        TMSMapLayer mapLayer = new TMSMapLayer(new EPSG3857(), 0, 19, 321,
-                "http://b.tile.cloudmade.com/"+CLOUDMADE_KEY+"/"+cloudMadeStyle+"/256/", "/", ".png");
-        mapView.getLayers().setBaseLayer(mapLayer);
-```
-
-See **CloudMadeRoutingActivity.java** in AdvancedMap for code sample.
-
 
 ### Use "digital zoom"
 Sometimes you do not have higher DPI tiles available, e.g. with MapQuest tiles. For this case Nutiteq SDK has special method _mapView.getOptions().setTileZoomLevelBias()_ to enforce loading lower zoom (therefore lower resolution) tiles. This looks like tiles are "digitally zoomed" or rescaled 2x. You can turn it on with following code:
