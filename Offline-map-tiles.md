@@ -1,5 +1,5 @@
 ## Built-in data sources
-Nutiteq SDK core has a few offline map data sources built-in. DataSource describes from where map image tiles are loaded and it is given as constructor parameter to RasterLayer.
+Nutiteq SDK core has a few offline map data source options built-in. DataSource describes from where map image tiles are loaded and it is given as constructor parameter to RasterLayer.
 
 ### PackagedMapLayer
 **PackagedMapLayer** is a raster layer that reads map tiles bundled in the app project /res/raw/ folder. It is very easy to use: just copy the map tiles to /res/raw of your application project, and add the layer like this:
@@ -47,18 +47,7 @@ Following code assumes that you already have MBTiles file in your external stora
 ```
 See **MBTilesMapActivity.java** in AdvancedMap3D project to see how interaction using UTFGrid can be created.
 
-### MGM format StoredMapDataSource
-StoredMapDataSource (former StoredMapLayer) reads map tiles from device storage, from given folder, where map tiles are in MGMaps file format. See [StoredMapDataSource javadoc](http://nutiteq.github.io/advancedlayers/apidocs/com/nutiteq/datasources/raster/StoredRasterDataSource.html) for details. You need to do following:
-* Create map package: define your zoom levels, area and get set of subdirectories with map tiles as result. I suggest to bundle 64 map tiles to single file (.mgm file). My favorite tool for it is [MOBAC](http://mobac.sourceforge.net), but [in MGMaps page](http://mgmaps.com/cache/) you'll have some command-line tools for it also.
-* Get tile files somehow to your device external storage. You may want to use [APK expansion files](http://developer.android.com/google/play/expansion-files.html) of Google Play store, use DropBox API or some other method. The packages can be quite large: hundreds of megabytes, and you would have thousands of files, which makes management of them a bit complex.
-* Add the layer in the application (as base map here), specify folder from where to load the files:
-```java
-        StoredRasterDataSource dataSource = new StoredRasterDataSource(new EPSG3857(), 256, 0, 17, "OpenStreetMap", "/mnt/sdcard/maps/");
-        RasterLayer storedMapLayer = new RasterLayer(dataSource, 135);
-        mapView.getLayers().setBaseLayer(storedMapLayer);
-```
-
-### Other data sources
+### Other data sources for advanced cases
 Following data sources can be also used as offline data sources:
 * [Mapsforge map layer](Mapsforge-layer) reads and renders data in compressed vector files.
 * [GDAL layer](Gdal-layer) reads many different GIS file formats, like GeoTIFF etc
