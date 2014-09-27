@@ -49,5 +49,4 @@ See **MBTilesMapActivity.java** in AdvancedMap3D project to see how interaction 
 
 ### Other data sources for advanced cases
 Following data sources can be also used as offline data sources:
-* [Mapsforge map layer](Mapsforge-layer) reads and renders data in compressed vector files.
 * [GDAL layer](Gdal-layer) reads many different GIS file formats, like GeoTIFF etc
