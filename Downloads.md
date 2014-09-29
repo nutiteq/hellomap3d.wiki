@@ -1,8 +1,8 @@
 ###  SDK Releases
 
 * File downloads:
-  * [nutiteq-3d-sdk-2.3.2.jar](https://repository-nutiteq.forge.cloudbees.com/release/com/nutiteq/nutiteq-3d-sdk/2.3.2/nutiteq-3d-sdk-2.3.2.jar) - SDK
-  * [nutiteq-3d-sdk-2.3.2-javadoc.jar](https://repository-nutiteq.forge.cloudbees.com/release/com/nutiteq/nutiteq-3d-sdk/2.3.2/nutiteq-3d-sdk-2.3.2-javadoc.jar) - API Javadoc
+  * [nutiteq-3d-sdk-2.4.0.jar](https://repository-nutiteq.forge.cloudbees.com/release/com/nutiteq/nutiteq-3d-sdk/2.3.2/nutiteq-3d-sdk-2.4.0.jar) - SDK
+  * [nutiteq-3d-sdk-2.4.0-javadoc.jar](https://repository-nutiteq.forge.cloudbees.com/release/com/nutiteq/nutiteq-3d-sdk/2.3.2/nutiteq-3d-sdk-2.4.0-javadoc.jar) - API Javadoc
   * [Browse javadoc](http://nutiteq.github.com/hellomap3d/javadoc/)
 
 * Xamarin component
@@ -54,12 +54,6 @@ dependencies {
     compile "com.android.support:support-v4:18.0.+"
 }
 ```
-
-###  Release Candidate version
-* RC version - 2.4.0 RC0 (updated 29.8.14)
-  * Library: [nutiteq-3dsdk-2.4.0-RC0-build366.jar](https://dl.dropboxusercontent.com/u/3573333/public_web/sdk_preview/nutiteq-3dsdk-2.4.0-RC0-build366.jar)
-  * Javadoc: [nutiteq-3dsdk-2.4.0-preview-javadoc.zip](https://dl.dropboxusercontent.com/u/3573333/public_web/sdk_preview/nutiteq-3dsdk-2.4.0-preview-javadoc.zip)
-  * Compatible AdvancedLayers jar: [AdvancedLayers-1.0-SNAPSHOT-SDK2.4RC0.jar](https://dl.dropboxusercontent.com/u/3573333/public_web/sdk_preview/AdvancedLayers-1.0-SNAPSHOT-SDK2.4RC1.jar)
 
 ### Dependencies
 * For basic usage nutiteq-3d-sdk-VER.jar is enough, no additional dependencies are needed
