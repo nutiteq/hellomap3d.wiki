@@ -14,7 +14,7 @@
 * Text stroke width and color can be defined via TextStyle.setStrokeColor/setStrokeWidth
 * Texts attached to curved line geometry now follow the curve
 * Added BillBoardStyle.setOrientationFlip method, markers can be optionally flipped when turned backwards
-* Labels can be attached to texts (additional Text constructors), texts can be made clickable (TestStyle.setPickingMode)
+* Labels can be attached to texts (additional Text constructors), texts can be made clickable (TextStyle.setPickingMode)
 * OpenGL configuration can be now customized using MapView.setEGLConfigChooser
 * RenderProjection class has getTransform method and RenderProjection.Transform interface for optimized coordinate transformations
 * New MapTouchListener callback interface + Options.addMapTouchListener/removeMapTouchListener classes
