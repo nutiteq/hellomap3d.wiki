@@ -50,34 +50,38 @@ public class HelloMap3DActivity extends Activity {
 ...
 ```
 
- **4.** **Initialize and start map**. Map object itself does not work right away, as it does not have default map source. Two steps are needed here as minimum: (a) define base Projection, (b) define first (base) map layer. We use here vector-based map layer, configuration of it requires that you load and define style for it.
+ **4.** **Initialize and start map**. Map object itself does not work right away. Three steps are needed here as minimum: (a) define map configuration package, which is put in Components object, (b) define base map layer and finally (c) tell map object to start map activities (downloading threads etc). 
 
 ```java
-        // Set the base projection, that will be used for most MapView, MapEventListener and Options methods
-        EPSG3857 proj = new EPSG3857();
-        mapView.getOptions().setBaseProjection(proj);
+      // define new configuration holder object
+      mapView.setComponents(new Components());
 
+      // Define base layer. Here we use MapQuest open tiles which are free to use
+      // Almost all online maps use EPSG3857 projection.
+        // We use online data source for the tiles and the URL is given as template. 
+        RasterDataSource dataSource = new HTTPRasterDataSource(new EPSG3857(), 0, 18, "http://otile1.mqcdn.com/tiles/1.0.0/osm/{zoom}/{x}/{y}.png");
+        RasterLayer mapLayer = new RasterLayer(dataSource, 0);
+        mapView.getLayers().setBaseLayer(mapLayer);
+    }
 
-        // define base layer.
-        UnsignedCharVector styleBytes = AssetUtils.loadBytes("osmbright3d.zip");
-        if(styleBytes != null){
-            MBVectorTileStyleSet vectorTileStyleSet = new MBVectorTileStyleSet(styleBytes);
-            MBVectorTileDecoder vectorTileDecoder = new MBVectorTileDecoder(
-                    vectorTileStyleSet);
-            TileDataSource vectorTileDataSource = new HTTPTileDataSource(
-                    0, 14,
-                    "http://api.nutiteq.com/v1/nutiteq.mbstreets/{zoom}/{x}/{y}.vt?user_key=15cd9131072d6df68b8a54feda5b0496"
-                    );
+    // it is suggested to start and stop mapping in Activity lifecycle methods, as following:
 
-            VectorTileLayer baseLayer = new VectorTileLayer(
-                    vectorTileDataSource, vectorTileDecoder);
-            mapView.getLayers().add(baseLayer);
-        }else
-        {
-            Log.e(TAG, "vector style not found");
-        }
+    @Override
+    protected void onStart() {
+        super.onStart();
+        //Start the map - mandatory
+        mapView.startMapping();
+    }
+
+    @Override
+    protected void onStop() {
+        //Stop the map - mandatory to avoid problems with app restart
+        mapView.stopMapping();
+        super.onStop();
+    }
+
 
 
 ```
 
-After this you can start the application on your phone and it should show map. Congratulations!
+After this, if you are lucky, you can start the application on your phone and it should show map. Congratulations!
