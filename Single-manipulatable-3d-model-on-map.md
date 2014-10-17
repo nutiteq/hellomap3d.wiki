@@ -1,4 +1,4 @@
-Sometimes you wish to add individual 3D models on map. In following sample we add a car to map, inspired by http://earth-api-samples.googlecode.com/svn/trunk/demos/milktruck/index.html which was one day the favourite game for my kids.
+Sometimes you wish to add individual 3D models on map. In following sample we add a car to map, inspired by http://earth-api-samples.googlecode.com/svn/trunk/demos/milktruck/index.html .
 
 ![Milk truck screenshot](https://dl.dropbox.com/u/3573333/public_web/milktruck_screen.png)
 
