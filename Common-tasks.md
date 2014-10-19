@@ -61,11 +61,12 @@ A lot of of more advanced samples and map data layers are in AdvancedMap3D appli
 ### 3D specific
 * [[Globe renderer]]
 * [[3D City data]]
-* [[Polygon3D is simplest object to get started with 3D world|Polygons-with-3D-height]]
+* [[Polygon3D|Polygons-with-3D-height]] is the simplest object to get started with 3D world
 * [[NMLModelDbLayer enables to include KMZ/Collada models to map|NML-3D-Models-map-layer]]
 * [[OpenStreetMap buildings in 3D|Online-OSM-3D-buildings]]
 * [[Stereo display mode]] for HTC and LG Real3D screens
 * [[Single manipulatable 3D model on map]] load and show a small car
+* [[NML model samples]] - download some free sample 3D models
 
 ### General notes
 * Testing with emulator. To run the app you need latest (4.x) emulator ABI, and make sure that "GPU Emulation" feature is turned on, it is off by default for older emulators. Note that Android Emulator still does not support multi-touch gestures, so we suggest to use real device for testing.
