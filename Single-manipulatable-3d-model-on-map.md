@@ -1,5 +1,7 @@
 Sometimes you wish to add individual 3D models on map. In following sample we add a car to map, inspired by http://earth-api-samples.googlecode.com/svn/trunk/demos/milktruck/index.html .
 
+* [[NML model samples]] - download some more free sample 3D models
+
 ![Milk truck screenshot](https://dl.dropbox.com/u/3573333/public_web/milktruck_screen.png)
 
 1. Download SDK latest development snapshot
