@@ -57,12 +57,12 @@ Nutiteq SDK is map agnostic, it means that you can technically use any map sourc
 |<a href="http://www.microsoft.com/maps/product/terms.html">Commercial terms of Bing Maps API</a>. Must use <a href="http://msdn.microsoft.com/en-us/library/ff701716.aspx">Get Imagery Metadata Bing Service </a> to get supported URL parameters.
 |-
 |OpenCycleMap
-|<i>http://a.tile.opencyclemap.org/cycle/{zoom}/{x}/{y}.png">Code</a></i>
+|<i><a href="http://a.tile.opencyclemap.org/cycle/{zoom}/{x}/{y}.png">Code</a></i>
 |<a href="http://b.tile.opencyclemap.org/cycle/13/4092/2719.png"><img width="256" height="256" align="left" style="margin: 0px 20px;" src="http://b.tile.opencyclemap.org/cycle/13/4092/2719.png" alt=""/></a>
 | © <a href="http://www.opencyclemap.org">OpenCycleMap</a>
 |-
 |OpenCycleMap Transport
-|<i>http://a.tile2.opencyclemap.org/transport/{zoom}/{x}/{y}.png">Code</a></i>
+|<i><a href="http://a.tile2.opencyclemap.org/transport/{zoom}/{x}/{y}.png">Code</a></i>
 |<a href="http://a.tile2.opencyclemap.org/transport/16/35209/21491.png"><img width="256" height="256" align="left" style="margin: 0px 20px;" src="http://a.tile2.opencyclemap.org/transport/16/35209/21491.png" alt=""/></a>
 | Free to use. Source: <a href="http://www.thunderforest.com/transport/">Thunderforest</a>
 |}
