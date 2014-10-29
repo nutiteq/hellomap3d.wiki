@@ -7,7 +7,7 @@ Nutiteq SDK is map agnostic, it means that you can technically use any map sourc
 ! Terms
 |-
 |<a href="http://www.osm.org">OpenStreetMap Mapnik tiles</a>
-|<i>http://a.tile.openstreetmap.org/{zoom}/{x}/{y}</i>
+|<i><a href="http://a.tile.openstreetmap.org/{zoom}/{x}/{y}">URL</a></i>
 |<a href="http://b.tile.openstreetmap.org/15/5241/12661.png"><img src="http://b.tile.openstreetmap.org/15/5241/12661.png"/></a>
 |Free for limited use. See <a href="http://wiki.openstreetmap.org/wiki/Tile_usage_policy">tile usage policy</a>.
 |-
