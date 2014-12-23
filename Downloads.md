@@ -1,12 +1,12 @@
 ###  SDK Releases
 
 * File downloads:
-  * [nutiteq-3d-sdk-2.4.0.jar](https://repository-nutiteq.forge.cloudbees.com/release/com/nutiteq/nutiteq-3d-sdk/2.4.0/nutiteq-3d-sdk-2.4.0.jar) - SDK
-  * [nutiteq-3d-sdk-2.4.0-javadoc.jar](https://repository-nutiteq.forge.cloudbees.com/release/com/nutiteq/nutiteq-3d-sdk/2.4.0/nutiteq-3d-sdk-2.4.0-javadoc.jar) - API Javadoc
+  * [nutiteq-3d-sdk-2.4.1.jar](https://repository-nutiteq.forge.cloudbees.com/release/com/nutiteq/nutiteq-3d-sdk/2.4.1/nutiteq-3d-sdk-2.4.1.jar) - SDK
+  * [nutiteq-3d-sdk-2.4.1-javadoc.jar](https://repository-nutiteq.forge.cloudbees.com/release/com/nutiteq/nutiteq-3d-sdk/2.4.1/nutiteq-3d-sdk-2.4.1-javadoc.jar) - API Javadoc
   * [Browse javadoc](http://nutiteq.github.com/hellomap3d/javadoc/)
   * [[Changelog]]
 
-* Nutiteq SDK 3.0 beta - next version 
+* Nutiteq SDK 3.0 RC - next version 
   * Suggested for new projects. We do not add new features to 2.x SDK anymore
   * Major advantages: iOs support in addition to Android, fast and compact vector base map
   * iOS SDK 3.0 guide and sample: https://github.com/nutiteq/hellomap3d-ios
@@ -29,7 +29,7 @@
 		<dependency>
 			<groupId>com.nutiteq</groupId>
 			<artifactId>nutiteq-3d-sdk</artifactId>
-			<version>2.3.2</version>
+			<version>2.4.1</version>
 		</dependency>
             ...
 	</dependencies>
@@ -48,7 +48,7 @@
 
 dependencies {
     // Nutiteq SDK itself, mandatory
-    compile "com.nutiteq:nutiteq-3d-sdk:2.3.2"
+    compile "com.nutiteq:nutiteq-3d-sdk:2.4.1"
 
     // additional dependencies for advanced layers
     compile "com.google.code.gson:gson:2.2.3"
