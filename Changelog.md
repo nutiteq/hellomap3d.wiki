@@ -1,3 +1,7 @@
+### 2.4.1 - Released 23.12.14
+* Fixes related to latest Android tools and versions
+* Memory leak stability fix
+
 ### 2.4.0 - Released 29.09.14
 * Many fixes, optimizations and improvements
 
