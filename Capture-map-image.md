@@ -2,13 +2,8 @@ To capture bitmap add following code. It saves it to a file, you may do differen
 
 ```java
 mapView.getComponents().mapRenderers.getMapRenderer().captureRendering(new MapRenderListener() {
-
-            
             @Override
             public void onMapRendered(Bitmap bmp) {
-
-                
-
                 FileOutputStream out = null;
                 try {
                        out = new FileOutputStream("/sdcard/sdkimg.png");
@@ -20,8 +15,6 @@ mapView.getComponents().mapRenderers.getMapRenderer().captureRendering(new MapRe
                            out.close();
                        } catch(Throwable ignore) {}
                 }
-
-                
             }
         });
 ```
