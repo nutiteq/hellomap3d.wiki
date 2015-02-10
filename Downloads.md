@@ -12,7 +12,7 @@
   * Major advantages: iOs support in addition to Android, fast and compact vector base map
 
 * Xamarin component
-  * Download [Nutiteq Maps SDK for Xamarin](http://components.xamarin.com/view/NutiteqMapsSDK) directly to your Xamarin IDE (version 2.3.1)
+  * Download [Nutiteq Maps SDK for Xamarin](http://components.xamarin.com/view/NutiteqMapsSDK) directly to your Xamarin IDE (Includes Nutiteq SDK 2.3.1)
 
 * **Maven** pom.xml:
 
