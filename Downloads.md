@@ -6,14 +6,13 @@
   * [Browse javadoc](http://nutiteq.github.com/hellomap3d/javadoc/)
   * [[Changelog]]
 
-* Nutiteq SDK 3.0 RC - next version 
+* **Nutiteq SDK 3.0 - next version** 
+  * New Developer portal with vector map service (online and offline): https://developer.nutiteq.com
   * Suggested for new projects. We do not add new features to 2.x SDK anymore
   * Major advantages: iOs support in addition to Android, fast and compact vector base map
-  * iOS SDK 3.0 guide and sample: https://github.com/nutiteq/hellomap3d-ios
-  * Android SDK 3.0 guides and samples: https://github.com/nutiteq/hellomap3d-android
 
 * Xamarin component
-  * Download [Nutiteq Maps SDK for Xamarin](http://components.xamarin.com/view/NutiteqMapsSDK) directly to your Xamarin IDE
+  * Download [Nutiteq Maps SDK for Xamarin](http://components.xamarin.com/view/NutiteqMapsSDK) directly to your Xamarin IDE (version 2.3.1)
 
 * **Maven** pom.xml:
 
