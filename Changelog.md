@@ -1,3 +1,12 @@
+### 2.4.2 - Released 26.03.15
+* Fixed Layer.isInVisibleZoomRange not working causing layer visible zoom range to be ignored in some cases
+* Fixed texts and markers not appearing on screen when added to QuadTreeVectorDataSource while having base element attached
+* Added padding support for text background images
+* Fixed alignment issues with texts when both text background and icon were specified
+
+Known issue:
+* On certain rare cases map flickering can happen. Known conditions: Android 4.4, device: Samsung Tab 4 10.1 (and some others), Android build-tool versions 20.\*, 21.\*, up to 22.0.1. Workaround: use **older** Android build-tools, e.g. 19 instead of newest ones to build your app. It seems to be a bug in Android build-tools and/or certain Android device specific implementations.
+
 ### 2.4.1 - Released 23.12.14
 * Fixes related to latest Android tools and versions
 * Memory leak stability fix
