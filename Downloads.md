@@ -1,8 +1,8 @@
 ###  SDK Releases
 
 * File downloads:
-  * [nutiteq-3d-sdk-2.4.1.jar](https://repository-nutiteq.forge.cloudbees.com/release/com/nutiteq/nutiteq-3d-sdk/2.4.1/nutiteq-3d-sdk-2.4.1.jar) - SDK
-  * [nutiteq-3d-sdk-2.4.1-javadoc.jar](https://repository-nutiteq.forge.cloudbees.com/release/com/nutiteq/nutiteq-3d-sdk/2.4.1/nutiteq-3d-sdk-2.4.1-javadoc.jar) - API Javadoc
+  * [nutiteq-3d-sdk-2.4.2.jar](https://repository-nutiteq.forge.cloudbees.com/release/com/nutiteq/nutiteq-3d-sdk/2.4.2/nutiteq-3d-sdk-2.4.2.jar) - SDK
+  * [nutiteq-3d-sdk-2.4.2-javadoc.jar](https://repository-nutiteq.forge.cloudbees.com/release/com/nutiteq/nutiteq-3d-sdk/2.4.2/nutiteq-3d-sdk-2.4.2-javadoc.jar) - API Javadoc
   * [Browse javadoc](http://nutiteq.github.com/hellomap3d/javadoc/)
   * [[Changelog]]
 
@@ -28,7 +28,7 @@
 		<dependency>
 			<groupId>com.nutiteq</groupId>
 			<artifactId>nutiteq-3d-sdk</artifactId>
-			<version>2.4.1</version>
+			<version>2.4.2</version>
 		</dependency>
             ...
 	</dependencies>
@@ -47,7 +47,7 @@
 
 dependencies {
     // Nutiteq SDK itself, mandatory
-    compile "com.nutiteq:nutiteq-3d-sdk:2.4.1"
+    compile "com.nutiteq:nutiteq-3d-sdk:2.4.2"
 
     // additional dependencies for advanced layers
     compile "com.google.code.gson:gson:2.2.3"
