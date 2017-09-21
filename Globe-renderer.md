@@ -40,8 +40,8 @@ a) From [Natural Earth](http://www.naturalearthdata.com/downloads/10m-raster-dat
 * https://db.tt/PsG3MLLM - from NE2_HR_LC_SR_W.tif (no rivers and lakes)
 
 b) From [NASA Blue Marble NG](http://visibleearth.nasa.gov/view.php?id=73776), similar resolution but nicer:
-* https://db.tt/8retYF38 - Blue Marble NG (2004 August)
-* https://db.tt/ZgUY4kQA - Blue Marble NG (2004 August), more zooms (0..7) and 2x smaller file using webp. Requires Android 4.0+
+* [BlueMarble_WTB_200408_EPSG4326.mbtiles](https://www.dropbox.com/s/1sadoqhzlfra0xq/BlueMarble_WTB_200408_EPSG4326.mbtiles?dl=0) - Blue Marble NG (2004 August)
+* [BlueMarble_WTB_200408_webp_EPSG4326.mbtiles](https://www.dropbox.com/s/ynoogge9r6n6svx/BlueMarble_WTB_200408_webp_EPSG4326.mbtiles?dl=0) - Blue Marble NG (2004 August), more zooms (0..7) and 2x smaller file using webp. Requires Android 4.0+
 * https://db.tt/GyUSujKu - NASA Visible Earth: Night Lights 2012 
 
 c) Others:
