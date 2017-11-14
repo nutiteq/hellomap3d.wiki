@@ -1,8 +1,9 @@
 ###  SDK Releases
 
 * File downloads:
-  * [nutiteq-3d-sdk-2.4.2.jar](https://repository-nutiteq.forge.cloudbees.com/release/com/nutiteq/nutiteq-3d-sdk/2.4.2/nutiteq-3d-sdk-2.4.2.jar) - SDK
-  * [nutiteq-3d-sdk-2.4.2-javadoc.jar](https://repository-nutiteq.forge.cloudbees.com/release/com/nutiteq/nutiteq-3d-sdk/2.4.2/nutiteq-3d-sdk-2.4.2-javadoc.jar) - API Javadoc
+  * ~~[nutiteq-3d-sdk-2.4.2.jar](https://repository-nutiteq.forge.cloudbees.com/release/com/nutiteq/nutiteq-3d-sdk/2.4.2/nutiteq-3d-sdk-2.4.2.jar) - SDK~~
+  * ~~[nutiteq-3d-sdk-2.4.2-javadoc.jar](https://repository-nutiteq.forge.cloudbees.com/release/com/nutiteq/nutiteq-3d-sdk/2.4.2/nutiteq-3d-sdk-2.4.2-javadoc.jar) - API Javadoc~~
+  * [SDK Source](https://bitbucket.org/nutiteq/sdk_3d_android) - please build the SDK yourself
   * [Browse javadoc](http://nutiteq.github.com/hellomap3d/javadoc/)
   * [[Changelog]]
 
